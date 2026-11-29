@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryCard Duel ✦ La IA Musical</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+<style>
+:root{--bg:#060c16;--bg2:#0a1220;--felt:#082e14;--teal:#2dd4bf;--teal2:#0d9488;--gold:#f59e0b;--gold2:#d97706;--red:#ef4444;--text:#e2e8f0;--muted:#94a3b8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow:hidden;}
+.screen{display:none;width:100vw;height:100vh;height:calc(var(--vh,1vh)*100);overflow:hidden;}
+.screen.active{display:flex;}
+@keyframes shimmer{0%,100%{background-position:0%}50%{background-position:100%}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+@keyframes cardIn{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+/* LOGIN */
+#sc-login{flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#0d2a40 0%,#060c16 70%);}
+.logo-big{font-family:'Cinzel Decorative',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:900;background:linear-gradient(135deg,#2dd4bf,#f59e0b,#2dd4bf);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s ease infinite;text-align:center;}
+.logo-sub{font-family:'Cinzel',serif;color:var(--teal);font-size:.78rem;letter-spacing:.35em;text-transform:uppercase;margin:6px 0 28px;}
+.glass-box{background:rgba(13,148,136,.07);backdrop-filter:blur(20px);border:1px solid rgba(45,212,191,.2);border-radius:20px;padding:28px 32px;width:min(420px,92vw);box-shadow:0 24px 60px rgba(0,0,0,.6);}
+.auth-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;margin-bottom:18px;}
+.auth-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;font-weight:700;}
+.auth-name{font-family:'Cinzel',serif;font-size:.9rem;font-weight:600;}
+.auth-email{font-size:.7rem;color:var(--muted);margin-top:2px;}
+.inp{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 14px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s;margin-bottom:9px;}
+.inp:focus{border-color:var(--teal);}
+.btn-p{width:100%;height:48px;background:linear-gradient(135deg,#0d9488,#2dd4bf);border:none;border-radius:11px;color:#022c22;font-family:'Cinzel',serif;font-size:.9rem;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(45,212,191,.3);}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(45,212,191,.45);}
+.btn-p:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-s{width:100%;height:40px;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:9px;color:var(--muted);font-size:.82rem;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-s:hover{border-color:var(--teal);color:var(--teal);}
+.btn-rules{margin-top:16px;width:min(420px,92vw);height:42px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:11px;color:var(--gold);font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.08em;cursor:pointer;transition:all .2s;}
+.btn-rules:hover{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.45);transform:translateY(-1px);}
+.divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:.72rem;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07);}
+.auth-err{font-size:.72rem;color:var(--red);text-align:center;margin-bottom:8px;min-height:16px;}
+
+/* LOBBY */
+#sc-lobby{flex-direction:column;background:var(--bg2);}
+.top-bar{padding:13px 18px;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);border-bottom:1px solid rgba(45,212,191,.1);display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.bar-logo{font-family:'Cinzel Decorative',serif;font-size:.88rem;background:linear-gradient(135deg,var(--teal),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.scroll-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;}
+.sec-title{font-family:'Cinzel',serif;font-size:.72rem;color:var(--teal);letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px;}
+.cnt-pill{flex:1;height:36px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(0,0,0,.3);color:var(--muted);font-family:'Cinzel',serif;font-size:.95rem;cursor:pointer;transition:all .2s;}
+.cnt-pill:hover,.cnt-pill.sel{border-color:var(--teal);background:rgba(45,212,191,.12);color:var(--teal);}
+.pslot{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:10px 13px;transition:border-color .2s;}
+.pslot.on{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.05);}
+.pslot-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex-shrink:0;}
+.pslot-name{font-family:'Cinzel',serif;font-size:.82rem;font-weight:600;}
+.pslot-sub{font-size:.64rem;color:var(--muted);margin-top:1px;}
+.rm-btn{margin-left:auto;width:26px;height:26px;border-radius:7px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);color:#ef4444;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:all .2s;}
+.rm-btn:hover{background:rgba(239,68,68,.28);}
+.add-box{background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.09);border-radius:11px;padding:12px;}
+
+/* ADD-PLAYER TABS */
+.add-tabs-row{display:flex;gap:0;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.add-tab{flex:1;height:36px;background:transparent;border:none;color:var(--muted);font-size:.75rem;font-family:'Cinzel',serif;cursor:pointer;transition:all .2s;letter-spacing:.06em;}
+.add-tab:not(:last-child){border-right:1px solid rgba(255,255,255,.1);}
+.add-tab.sel{background:rgba(45,212,191,.12);color:var(--teal);}
+.add-tab:hover:not(.sel){background:rgba(255,255,255,.04);color:var(--text);}
+.player-search-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);margin-bottom:6px;transition:all .2s;}
+.player-search-item:hover{border-color:rgba(45,212,191,.2);background:rgba(45,212,191,.04);}
+.ps-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0;}
+.ps-name{font-family:'Cinzel',serif;font-size:.75rem;font-weight:600;}
+.ps-sub{font-size:.62rem;color:var(--muted);}
+.ps-add-btn{margin-left:auto;padding:4px 12px;border-radius:7px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.28);color:var(--teal);font-size:.68rem;font-family:'Cinzel',serif;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.ps-add-btn:hover{background:rgba(45,212,191,.22);}
+.ps-add-btn:disabled{opacity:.35;cursor:not-allowed;}
+.refresh-btn{width:30px;height:30px;border-radius:8px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.25);color:var(--teal);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.78rem;transition:all .2s;flex-shrink:0;}
+.refresh-btn:hover{background:rgba(45,212,191,.22);}
+.refresh-btn.spinning i{animation:spin .7s linear infinite;}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;flex-shrink:0;}
+.panel-empty{font-size:.72rem;color:var(--muted);padding:6px 2px;text-align:center;}
+.local-add-row{display:flex;gap:8px;align-items:center;}
+.local-add-row .inp{margin-bottom:0;flex:1;}
+.ai-difficulty-wrap{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;}
+.ai-difficulty-label{font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-family:'Cinzel',serif;}
+.ai-difficulty-row{display:flex;gap:8px;}
+.ai-diff-btn{flex:1;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.28);color:var(--muted);font-family:'Cinzel',serif;font-size:.7rem;cursor:pointer;transition:all .2s;}
+.ai-diff-btn:hover{border-color:rgba(45,212,191,.24);color:var(--text);}
+.ai-diff-btn.sel{background:rgba(45,212,191,.12);border-color:var(--teal);color:var(--teal);box-shadow:0 0 14px rgba(45,212,191,.15);}
+
+.bot-bar{padding:12px 16px;background:rgba(0,0,0,.5);border-top:1px solid rgba(45,212,191,.1);flex-shrink:0;}
+.odot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 2s ease infinite;flex-shrink:0;}
+
+/* SELECTION */
+#sc-select{flex-direction:column;background:var(--bg2);}
+.sel-hd{padding:16px 20px;background:rgba(0,0,0,.6);backdrop-filter:blur(15px);border-bottom:2px solid rgba(45,212,191,.25);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.sel-hd-title{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:800;color:var(--gold);letter-spacing:.05em;text-shadow:0 0 10px rgba(245,158,11,.3);text-transform:uppercase;}
+.sala-tabs{display:flex;overflow-x:auto;gap:5px;padding:7px 12px;flex-shrink:0;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.04);}
+.sala-tabs::-webkit-scrollbar{display:none;}
+.stab{flex-shrink:0;padding:4px 11px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:.72rem;cursor:pointer;transition:all .17s;white-space:nowrap;position:relative;}
+.stab.on{background:rgba(45,212,191,.13);border-color:var(--teal);color:var(--teal);}
+.stab.done{border-color:rgba(245,158,11,.45);color:var(--gold);}
+.stab.done::after{content:'✓';margin-left:3px;font-size:.62rem;}
+.c-grid{flex:1;overflow-y:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;align-content:start;}
+.c-grid::-webkit-scrollbar{width:3px;}
+.c-grid::-webkit-scrollbar-thumb{background:var(--teal2);border-radius:2px;}
+.mc{width:100%;aspect-ratio:2/3;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid rgba(255,255,255,.07);transition:all .2s;position:relative;display:flex;flex-direction:column;user-select:none;}
+.mc:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.5);}
+.mc.sel{border-color:var(--gold);box-shadow:0 0 18px rgba(245,158,11,.38);}
+.mc.sel::after{content:'✓';position:absolute;top:5px;right:6px;background:var(--gold);color:#000;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;z-index:10;}
+.mc-h{padding:6px 6px 3px;font-size:.55rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.88;}
+.mc-b{flex:1;padding:3px 6px;display:flex;flex-direction:column;justify-content:center;background:rgba(0,0,0,.34);}
+.mc-t{font-family:'Cinzel',serif;font-size:.62rem;font-weight:600;line-height:1.3;margin-bottom:2px;}
+.mc-s{font-size:.5rem;opacity:.58;font-style:italic;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.mc-q{display:flex;align-items:center;gap:2px;padding:3px 6px;background:rgba(0,0,0,.42);font-size:.5rem;}
+.mc-f{padding:3px 6px;background:rgba(0,0,0,.38);font-size:.49rem;letter-spacing:.04em;text-transform:uppercase;opacity:.68;}
+.sel-ft{padding:9px 14px;background:rgba(0,0,0,.5);border-top:1px solid rgba(45,212,191,.1);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.bnav{padding:8px 20px;background:linear-gradient(135deg,var(--teal2),var(--teal));border:none;border-radius:8px;color:#022c22;font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;letter-spacing:.05em;cursor:pointer;transition:all .2s;opacity:.3;pointer-events:none;}
+.bnav.rdy{opacity:1;pointer-events:all;}
+.bnav.rdy:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(45,212,191,.38);}
+
+/* VIDA DECK & MODAL */
+.vida-deck-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;}
+.vida-deck-card{width:68px;height:98px;border-radius:9px;cursor:pointer;position:relative;background:linear-gradient(135deg,#1a0800,#2d1500);border:2px solid rgba(245,158,11,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .25s cubic-bezier(0.4,0,0.2,1);z-index:10;}
+.vida-deck-card:hover{border-color:rgba(245,158,11,.7);box-shadow:0 0 22px rgba(245,158,11,.3);transform:translateY(-2px);}
+.vida-deck-card .vd-icon{font-size:1.4rem;filter:drop-shadow(0 0 6px rgba(245,158,11,.5));}
+.vida-deck-card .vd-count{font-family:'Cinzel',serif;font-size:.8rem;font-weight:700;color:var(--gold);}
+.vida-deck-card .vd-badge{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:.62rem;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(239,68,68,.4);border:1.5px solid var(--bg2);}
+
+/* CONTRA JUEGO DECK */
+.contra-deck-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;}
+.contra-deck-card{width:68px;height:98px;border-radius:9px;cursor:default;position:relative;background:linear-gradient(135deg,#060a28,#0d1a5e);border:2px solid rgba(96,165,250,.32);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .25s cubic-bezier(0.4,0,0.2,1);z-index:10;}
+.contra-deck-card .cd-icon{font-size:1.4rem;filter:drop-shadow(0 0 7px rgba(96,165,250,.55));}
+.contra-deck-card .cd-count{font-family:'Cinzel',serif;font-size:.8rem;font-weight:700;color:#60a5fa;}
+.contra-deck-card .cd-badge{position:absolute;top:-5px;right:-5px;background:#2563eb;color:#fff;font-size:.62rem;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(37,99,235,.5);border:1.5px solid var(--bg2);}
+.contra-deck-card.empty{opacity:.28;filter:grayscale(.7);}
+
+/* CONTRA ACTIVATION OVERLAY */
+@keyframes contraGlow{0%,100%{box-shadow:0 0 30px rgba(37,99,235,.3),0 0 60px rgba(37,99,235,.1)}50%{box-shadow:0 0 50px rgba(37,99,235,.6),0 0 90px rgba(37,99,235,.2)}}
+.contra-overlay{position:fixed;inset:0;z-index:180;background:rgba(0,0,10,.92);backdrop-filter:blur(12px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;}
+.contra-overlay.show{display:flex;}
+.contra-box{background:linear-gradient(160deg,#07091e,#060c16);border:2px solid rgba(96,165,250,.5);border-radius:22px;padding:26px 22px;width:min(580px,96vw);text-align:center;animation:contraGlow 2s ease-in-out infinite, cardIn .35s ease;position:relative;overflow:hidden;}
+.contra-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(37,99,235,.12),transparent 70%);pointer-events:none;}
+.contra-badge-top{display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,.15);border:1px solid rgba(96,165,250,.35);border-radius:20px;padding:4px 14px;font-size:.62rem;font-family:'Cinzel',serif;color:#93c5fd;letter-spacing:.1em;margin-bottom:12px;}
+.contra-title{font-family:'Cinzel Decorative',serif;font-size:1.05rem;color:#60a5fa;letter-spacing:.06em;margin-bottom:4px;text-shadow:0 0 20px rgba(96,165,250,.4);}
+.contra-subtitle{font-size:.76rem;color:var(--muted);margin-bottom:6px;line-height:1.45;}
+.contra-info{font-size:.68rem;color:#93c5fd;background:rgba(37,99,235,.1);border:1px solid rgba(96,165,250,.2);border-radius:8px;padding:6px 12px;margin-bottom:16px;line-height:1.4;}
+.contra-opp-label{font-family:'Cinzel',serif;font-size:.62rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.contra-opp-cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+.contra-card-target{cursor:pointer;transition:all .2s;position:relative;}
+.contra-card-target:hover .gc{transform:translateY(-8px);border-color:#60a5fa !important;box-shadow:0 0 22px rgba(96,165,250,.55);}
+.contra-card-target::after{content:'ANULAR';position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:.5rem;font-family:'Cinzel',serif;color:#60a5fa;letter-spacing:.08em;opacity:0;transition:opacity .2s;white-space:nowrap;}
+.contra-card-target:hover::after{opacity:1;}
+.contra-remaining{font-size:.64rem;color:#93c5fd;font-family:'Cinzel',serif;margin-bottom:14px;}
+.contra-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.contra-btn-skip{padding:9px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:9px;color:var(--muted);font-family:'Cinzel',serif;font-size:.75rem;cursor:pointer;transition:all .2s;}
+.contra-btn-skip:hover{border-color:rgba(255,255,255,.28);color:var(--text);}
+
+.life-modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;}
+.life-modal-overlay.show{display:flex;}
+.life-modal-box{background:rgba(4,12,8,.98);border:2px solid rgba(245,158,11,.4);border-radius:20px;padding:24px;width:min(700px,95vw);max-height:90vh;overflow-y:auto;text-align:center;box-shadow:0 0 50px rgba(0,0,0,.9);animation:cardIn .3s ease;}
+.life-modal-title{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold);margin-bottom:12px;letter-spacing:.1em;}
+.life-rules-box{background:rgba(255,255,255,.04);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:12px;margin-bottom:20px;text-align:left;font-size:.7rem;line-height:1.4;}
+.life-rules-box strong{color:var(--gold);font-family:'Cinzel',serif;}
+.life-modal-cards{display:flex;gap:12px;overflow-x:auto;padding:10px 5px;justify-content:center;flex-wrap:wrap;}
+.btn-modal-close{padding:10px 30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;color:var(--text);font-family:'Cinzel',serif;font-size:.8rem;cursor:pointer;transition:all .2s;}
+.rules-list{display:flex;flex-direction:column;gap:8px;text-align:left;font-size:.72rem;line-height:1.5;color:var(--text);}
+.rules-list .rule-line strong{color:var(--gold);font-family:'Cinzel',serif;}
+
+/* GAME */
+#sc-game{flex-direction:column;background:var(--felt);background-image:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.022) 0%,transparent 70%);overflow:hidden;position:relative;}
+.gbar{display:flex;align-items:center;justify-content:space-between;padding:6px 13px;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);border-bottom:1px solid rgba(45,212,191,.08);flex-shrink:0;z-index:20;gap:10px;}
+.gbar-logo{font-family:'Cinzel Decorative',serif;font-size:.76rem;background:linear-gradient(135deg,var(--teal),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.gbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.turn-pill{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:3px 11px;font-size:.72rem;}
+.gaction-btn{height:34px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.05em;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.gaction-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.22);}
+.gaction-btn.restart{border-color:rgba(45,212,191,.25);color:var(--teal);}
+.gaction-btn.restart:hover{background:rgba(45,212,191,.12);}
+.gaction-btn.leave{border-color:rgba(239,68,68,.28);color:#fca5a5;}
+.gaction-btn.leave:hover{background:rgba(239,68,68,.12);}
+@media (max-width: 820px){.gbar{align-items:flex-start;}.gbar-right{width:100%;justify-content:flex-start;}}
+.tdot{width:6px;height:6px;border-radius:50%;animation:pulse 1.5s ease infinite;}
+.board{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.opp-row{display:flex;align-items:center;gap:9px;padding:5px 11px;background:rgba(0,0,0,.22);border-bottom:1px solid rgba(255,255,255,.035);flex-shrink:0;}
+.opp-info{display:flex;flex-direction:column;min-width:80px;}
+.opp-n{font-family:'Cinzel',serif;font-size:.7rem;font-weight:600;}
+.opp-s{font-size:.6rem;color:var(--muted);margin-top:1px;}
+.opp-hand{display:flex;gap:3px;overflow:hidden;}
+.cb-mini{width:32px;height:46px;border-radius:5px;background:linear-gradient(135deg,#0c2d2a,#0a1f1e);border:1.5px solid rgba(45,212,191,.22);display:flex;align-items:center;justify-content:center;font-size:.3rem;color:rgba(45,212,191,.18);font-family:'Cinzel Decorative',serif;text-align:center;line-height:1.2;flex-shrink:0;}
+.life-pill{display:flex;align-items:center;gap:3px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28);border-radius:18px;padding:2px 7px;font-size:.6rem;color:var(--gold);white-space:nowrap;flex-shrink:0;margin-left:auto;}
+.opp-play-desc{font-size:.65rem;color:var(--gold);font-family:'Cinzel',serif;margin-left:10px;font-weight:700;letter-spacing:.05em;animation:shimmer 2s infinite;}
+
+.center-tbl{flex:1;display:flex;overflow:visible;}
+.cleft,.cright{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px;gap:8px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.04);}
+.cright{border-right:none;border-left:1px solid rgba(255,255,255,.04);}
+.deck-z{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.dstack{width:72px;height:104px;position:relative;cursor:default;}
+.cbk{width:100%;height:100%;border-radius:8px;background:linear-gradient(135deg,#0c2d2a,#0a1f1e);border:2px solid rgba(45,212,191,.28);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.cbk .lbl{font-family:'Cinzel Decorative',serif;font-size:.38rem;color:rgba(45,212,191,.3);text-align:center;line-height:1.4;}
+.dsh1{position:absolute;top:-3px;left:-3px;right:3px;bottom:3px;border-radius:8px;background:rgba(0,0,0,.22);border:1px solid rgba(45,212,191,.09);z-index:0;}
+.dsh2{position:absolute;top:-5px;left:-5px;right:5px;bottom:5px;border-radius:8px;background:rgba(0,0,0,.12);z-index:-1;}
+.dlbl{font-family:'Cinzel',serif;font-size:.55rem;color:var(--muted);letter-spacing:.07em;}
+
+.round-area{flex:1;overflow-y:auto;padding:7px;display:flex;flex-direction:column;gap:6px;}
+.rplay-slot{display:flex;flex-direction:column;gap:5px;padding:7px 9px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.055);border-radius:10px;transition:all .3s;}
+.rplay-slot.winner-slot{border-color:var(--gold) !important;background:rgba(245,158,11,.06);box-shadow:0 0 18px rgba(245,158,11,.2);}
+.rplay-top{display:flex;align-items:center;gap:7px;}
+.rplay-cards{display:flex;gap:4px;flex-wrap:wrap;}
+.combo-bdg{font-family:'Cinzel',serif;font-size:.56rem;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:14px;display:inline-flex;align-items:center;gap:3px;}
+.empty-round{text-align:center;color:rgba(255,255,255,.13);font-size:.7rem;font-family:Cinzel,serif;letter-spacing:.09em;padding:16px;user-select:none;}
+
+.hand-area{padding:10px 14px;background:rgba(0,0,0,.5);border-top:1px solid rgba(45,212,191,.1);display:flex;align-items:center;gap:12px;flex-shrink:0;z-index:20;}
+.hand-cards{flex:1;display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;}
+.hand-cards::-webkit-scrollbar{display:none;}
+.play-btn{padding:10px 24px;background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;border-radius:9px;color:#000;font-family:'Cinzel',serif;font-size:.8rem;font-weight:800;letter-spacing:.06em;cursor:pointer;transition:all .2s;opacity:.3;pointer-events:none;box-shadow:0 4px 14px rgba(245,158,11,.3);}
+.play-btn.rdy{opacity:1;pointer-events:all;}
+.play-btn.rdy:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(245,158,11,.45);}
+
+.won-cards-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:12px;min-width:60px;}
+.won-cards-icon{font-size:1.1rem;color:var(--gold);}
+.won-cards-count{font-family:'Cinzel',serif;font-size:.9rem;font-weight:800;color:var(--gold);}
+.won-cards-lbl{font-size:.5rem;color:rgba(245,158,11,.7);text-transform:uppercase;letter-spacing:.05em;}
+
+/* CARDS */
+.gc{border-radius:6px;overflow:hidden;border:1.5px solid rgba(255,255,255,.09);display:flex;flex-direction:column;cursor:pointer;transition:all .18s;position:relative;flex-shrink:0;}
+.gc:hover{transform:translateY(-3px);box-shadow:0 7px 18px rgba(0,0,0,.48);}
+.gc.sel-play{border-color:var(--gold) !important;box-shadow:0 0 18px rgba(245,158,11,.48);transform:translateY(-6px);}
+.gc-h{padding:4px 5px 2px;font-size:.46rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.gc-b{flex:1;background:rgba(0,0,0,.4);padding:3px 5px;display:flex;flex-direction:column;justify-content:center;}
+.gc-t{font-family:'Cinzel',serif;font-size:.52rem;font-weight:600;line-height:1.3;margin-bottom:1px;}
+.gc-s{font-size:.42rem;opacity:.58;font-style:italic;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.gc-f{padding:3px 5px;background:rgba(0,0,0,.3);font-size:.42rem;letter-spacing:.03em;text-transform:uppercase;opacity:.65;}
+.gc-q{display:flex;align-items:center;gap:2px;padding:2px 5px;background:rgba(0,0,0,.42);font-size:.45rem;}
+.gc-md{width:82px;aspect-ratio:2/3;border-radius:7px;}
+.gc-sm{width:56px;aspect-ratio:2/3;border-radius:5px;}
+.gc-sm .gc-h{font-size:.32rem;padding:2px 3px 1px;}
+.gc-sm .gc-t{font-size:.38rem;}
+.gc-sm .gc-s{display:none;}
+.gc-sm .gc-f{font-size:.32rem;padding:1px 3px;}
+.gc-sm .gc-q{font-size:.3rem;padding:1px 3px;}
+
+/* NOTIF & GAMEOVER */
+.notif-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;}
+.notif-overlay.show{display:flex;}
+.notif-box{background:var(--bg2);border:1px solid rgba(45,212,191,.25);border-radius:18px;padding:28px;width:min(440px,94vw);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.8);animation:cardIn .4s ease;}
+.n-icon{font-size:2.8rem;margin-bottom:16px;display:block;}
+.n-title{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--teal);margin-bottom:10px;}
+.n-text{font-size:.9rem;color:var(--muted);line-height:1.5;margin-bottom:24px;}
+.n-btn{padding:10px 32px;background:linear-gradient(135deg,var(--teal2),var(--teal));border:none;border-radius:9px;color:#022c22;font-family:'Cinzel',serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.glog{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);border:1px solid rgba(45,212,191,.2);border-radius:20px;padding:6px 18px;font-size:.72rem;color:var(--teal);z-index:100;transition:all .3s;pointer-events:none;}
+.glog.hid{opacity:0;top:40px;}
+#sc-gameover{flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#1e293b 0%,#060c16 70%);}
+.w-badge{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin-bottom:14px;box-shadow:0 0 40px rgba(245,158,11,.4);animation:floatY 3s ease-in-out infinite;}
+.w-title{font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--gold);margin-bottom:4px;}
+.w-name{font-family:'Cinzel',serif;font-size:1.2rem;margin-bottom:24px;}
+.f-stats{margin-bottom:32px;width:100%;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:8px;}
+
+/* ═══════════════ HISTORY MODAL ═══════════════ */
+.hist-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;overflow:hidden;}
+.hist-overlay.show{display:flex;}
+.hist-box{background:linear-gradient(160deg,#08141f,#060c16);border:1px solid rgba(45,212,191,.22);border-radius:20px;width:min(560px,96vw);height:calc(var(--vh,1vh)*100 - 32px);max-height:calc(var(--vh,1vh)*100 - 32px);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.9);animation:cardIn .3s ease;display:flex;flex-direction:column;}
+.hist-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid rgba(45,212,191,.12);background:linear-gradient(160deg,#08141f,#060c16);z-index:2;border-radius:20px 20px 0 0;flex-shrink:0;}
+.hist-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;}
+.hist-close{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s;}
+.hist-close:hover{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3);color:#fca5a5;}
+.hist-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px;overflow-y:scroll;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(45,212,191,.35) rgba(255,255,255,.04);}
+.hist-body::-webkit-scrollbar{width:5px;}
+.hist-body::-webkit-scrollbar-thumb{background:rgba(45,212,191,.35);border-radius:3px;}
+.hist-body::-webkit-scrollbar-track{background:rgba(255,255,255,.03);border-radius:3px;}
+.hist-empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:.8rem;font-family:'Cinzel',serif;letter-spacing:.08em;}
+.hist-round{border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;transition:border-color .2s;}
+.hist-round:hover{border-color:rgba(45,212,191,.18);}
+.hist-rhead{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.03);}
+.hist-rnum{font-family:'Cinzel',serif;font-size:.62rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;flex-shrink:0;}
+.hist-winner-tag{display:flex;align-items:center;gap:6px;margin-left:auto;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28);border-radius:20px;padding:3px 10px;}
+.hist-winner-name{font-family:'Cinzel',serif;font-size:.65rem;font-weight:700;color:var(--gold);}
+.hist-winner-combo{font-size:.58rem;color:rgba(245,158,11,.7);margin-left:2px;}
+.hist-plays{display:flex;flex-direction:column;gap:1px;}
+.hist-play{display:flex;align-items:center;gap:10px;padding:7px 12px;background:rgba(0,0,0,.22);transition:background .15s;}
+.hist-play:last-child{border-radius:0 0 11px 11px;}
+.hist-play.is-winner{background:rgba(245,158,11,.05);}
+.hist-play-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.58rem;font-weight:700;flex-shrink:0;}
+.hist-play-name{font-family:'Cinzel',serif;font-size:.68rem;font-weight:600;flex-shrink:0;min-width:80px;}
+.hist-play-combo{font-size:.62rem;color:var(--muted);}
+.hist-play-stars{margin-left:auto;font-size:.6rem;color:var(--gold);white-space:nowrap;flex-shrink:0;}
+.hist-crown{font-size:.75rem;flex-shrink:0;}
+.hist-counter{font-family:'Cinzel',serif;font-size:.62rem;color:var(--muted);text-align:center;padding:8px;border-top:1px solid rgba(255,255,255,.04);letter-spacing:.06em;flex-shrink:0;}
+
+/* ═══════════════ MOBILE OPTIMIZATIONS ═══════════════ */
+@media (max-width: 600px) {
+
+  /* ── ALTURA REAL DEL VIEWPORT (evita que la barra del navegador tape contenido) ── */
+  .screen {
+    height: calc(var(--vh, 1vh) * 100);
+  }
+
+  /* ═══ LOBBY ═══ */
+  /* El botón "¡Empezar Juego!" se fija al fondo real de la pantalla */
+  .bot-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 10px 14px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    background: rgba(0,0,0,.72);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(45,212,191,.15);
+  }
+  /* El scroll del lobby deja espacio al botón fijo */
+  .scroll-body {
+    padding-bottom: 82px;
+  }
+
+  /* ═══ SELECTION ═══ */
+  /* La cuadrícula es scrollable y deja espacio al pie fijo */
+  .c-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px 10px 82px 10px; /* espacio extra abajo para el pie fijo */
+    overflow-y: auto;
+  }
+
+  /* Pie de selección fijo al fondo real */
+  .sel-ft {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    background: rgba(6,12,22,.96);
+    backdrop-filter: blur(14px);
+    border-top: 2px solid rgba(45,212,191,.2);
+  }
+  #sel-count { font-size: .9rem; }
+  .bnav { padding: 9px 18px; font-size: .78rem; white-space: nowrap; }
+
+  /* Cartas de selección: layout horizontal compacto */
+  .mc {
+    width: 100%;
+    aspect-ratio: auto;
+    flex-direction: row;
+    height: 72px;
+    border-radius: 10px;
+  }
+  .mc-h {
+    width: 76px;
+    min-width: 76px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: .52rem;
+    padding: 6px 4px;
+    border-radius: 8px 0 0 8px;
+  }
+  .mc-b { flex: 1; padding: 6px 8px; justify-content: center; }
+  .mc-t { font-size: .66rem; margin-bottom: 2px; }
+  .mc-s { font-size: .54rem; -webkit-line-clamp: 1; }
+  .mc-q {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 6px;
+    font-size: .5rem;
+    background: rgba(0,0,0,.38);
+    min-width: 34px;
+  }
+  .mc-f { display: none; }
+
+  /* ═══ GAME: mano de 5 cartas sin recorte ═══ */
+  .hand-area {
+    flex-wrap: wrap;
+    padding: 7px 8px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    gap: 6px;
+    align-items: center;
+  }
+  .won-cards-box { flex-shrink: 0; }
+  .hand-cards {
+    order: 10;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    overflow-x: visible;
+    padding: 0;
+    flex: none;
+    scrollbar-width: none;
+  }
+  .hand-cards::-webkit-scrollbar { display: none; }
+  .play-btn { margin-left: auto; padding: 8px 14px; font-size: .72rem; }
+  .hand-cards .gc.gc-md { width: 100%; aspect-ratio: 2/3; }
+  .hand-cards .gc-md .gc-h { font-size: .38rem; padding: 2px 3px 1px; }
+  .hand-cards .gc-md .gc-t { font-size: .4rem; }
+  .hand-cards .gc-md .gc-s { display: none; }
+  .hand-cards .gc-md .gc-f { font-size: .32rem; padding: 1px 3px; }
+  .hand-cards .gc-md .gc-q { font-size: .34rem; padding: 1px 3px; }
+
+  /* Barra de juego compacta */
+  .gbar { flex-wrap: wrap; padding: 5px 10px; }
+  .gbar-right { width: 100%; justify-content: flex-start; gap: 6px; }
+  .gaction-btn { height: 30px; padding: 0 9px; font-size: .6rem; }
+  .turn-pill { font-size: .65rem; padding: 2px 8px; }
+}
+
+/* ══════════════════════ MUSIC PLAYER WIDGET ══════════════════════ */
+@keyframes musicPulse {
+  0%,100% { box-shadow: 0 0 10px rgba(45,212,191,.25), 0 4px 20px rgba(0,0,0,.5); }
+  50%      { box-shadow: 0 0 22px rgba(45,212,191,.55), 0 4px 24px rgba(0,0,0,.6); }
+}
+@keyframes noteFloat {
+  0%   { transform: translateY(0) scale(1); opacity: .9; }
+  100% { transform: translateY(-22px) scale(.6); opacity: 0; }
+}
+@keyframes barDance {
+  0%,100% { height: 4px; }
+  50%      { height: 14px; }
+}
+
+#music-widget {
+  position: fixed;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+}
+#music-widget.visible { pointer-events: all; }
+
+/* Pill principal */
+#music-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(6,18,28,.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(45,212,191,.28);
+  border-radius: 40px;
+  padding: 7px 14px 7px 10px;
+  cursor: pointer;
+  transition: all .28s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 0 10px rgba(45,212,191,.25), 0 4px 20px rgba(0,0,0,.5);
+  user-select: none;
+  min-width: 46px;
+}
+#music-pill:hover {
+  border-color: rgba(45,212,191,.6);
+  background: rgba(6,22,34,.97);
+  transform: translateY(-2px);
+}
+#music-pill.playing { animation: musicPulse 2.8s ease-in-out infinite; }
+
+/* Icono / visualizador */
+.mp-icon-wrap {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d9488, #2dd4bf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .2s;
+  position: relative;
+  overflow: visible;
+}
+.mp-icon-wrap .mp-icon { font-size: .95rem; line-height: 1; }
+
+/* Barras animadas (visualizador) */
+.mp-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+.mp-bars.active { display: flex; }
+.mp-bar {
+  width: 3px;
+  background: #2dd4bf;
+  border-radius: 2px;
+  animation: barDance .5s ease-in-out infinite;
+}
+.mp-bar:nth-child(1){ animation-delay: 0s;    animation-duration: .52s; }
+.mp-bar:nth-child(2){ animation-delay: .12s;  animation-duration: .44s; }
+.mp-bar:nth-child(3){ animation-delay: .24s;  animation-duration: .60s; }
+.mp-bar:nth-child(4){ animation-delay: .08s;  animation-duration: .48s; }
+
+/* Info de texto */
+.mp-info { display: flex; flex-direction: column; gap: 1px; }
+.mp-title {
+  font-family: 'Cinzel', serif;
+  font-size: .62rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.mp-sub {
+  font-size: .52rem;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: .04em;
+}
+
+/* Botones de control */
+.mp-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(45,212,191,.1);
+  border: 1px solid rgba(45,212,191,.22);
+  color: var(--teal);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  transition: all .18s;
+  flex-shrink: 0;
+}
+.mp-btn:hover { background: rgba(45,212,191,.25); border-color: rgba(45,212,191,.5); }
+
+/* Panel expandido (volumen) */
+#music-panel {
+  background: rgba(6,18,28,.95);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(45,212,191,.22);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-top: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.6);
+  animation: cardIn .2s ease;
+}
+#music-panel.show { display: flex; }
+
+.mp-vol-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mp-vol-label {
+  font-family: 'Cinzel', serif;
+  font-size: .56rem;
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  width: 48px;
+}
+.mp-vol-slider {
+  -webkit-appearance: none;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(45,212,191,.2);
+  outline: none;
+  cursor: pointer;
+}
+.mp-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--teal);
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(45,212,191,.5);
+}
+.mp-vol-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--teal);
+  cursor: pointer;
+  border: none;
+}
+.mp-track-name {
+  font-family: 'Cinzel', serif;
+  font-size: .6rem;
+  color: var(--teal);
+  text-align: center;
+  letter-spacing: .1em;
+  border-top: 1px solid rgba(45,212,191,.1);
+  padding-top: 6px;
+}
+
+/* Nota flotante (decoración) */
+.float-note {
+  position: absolute;
+  font-size: .75rem;
+  pointer-events: none;
+  animation: noteFloat 1.4s ease-out forwards;
+  color: var(--teal);
+  opacity: .9;
+  top: -4px;
+  left: 6px;
+}
+
+/* ═══ Cabecera de selección: el reproductor de música (fijo, arriba al centro) ya no tapa el título ═══ */
+.sel-hd{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:6px 20px 12px;}
+.sel-hd .bar-logo{min-height:44px;display:flex;align-items:center;}
+.sel-hd-title{text-align:center;font-size:clamp(.8rem,2.4vw,1.1rem);line-height:1.35;}
+@media (max-width:700px){
+  .sel-hd{padding-top:54px;}
+  .sel-hd .bar-logo{min-height:0;justify-content:center;}
+}
+
+/* ═══ Menú principal: fila REGLAS + botón de idioma ═══ */
+.menu-btn-row{display:flex;gap:10px;margin-top:16px;width:min(420px,92vw);}
+.menu-btn-row .btn-rules{margin-top:0;width:auto;flex:1;}
+.btn-lang{height:42px;padding:0 16px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.28);border-radius:11px;color:var(--teal);font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.06em;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.btn-lang:hover{background:rgba(45,212,191,.18);border-color:rgba(45,212,191,.5);transform:translateY(-1px);}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ MUSIC PLAYER WIDGET ══════════════════════ -->
+<div id="music-widget">
+  <!-- Píldora principal -->
+  <div id="music-pill" onclick="toggleMusicPanel(event)">
+    <div class="mp-icon-wrap" id="mp-icon-wrap">
+      <span class="mp-icon" id="mp-icon">🎵</span>
+      <div class="mp-bars" id="mp-bars">
+        <div class="mp-bar"></div>
+        <div class="mp-bar"></div>
+        <div class="mp-bar"></div>
+        <div class="mp-bar"></div>
+      </div>
+    </div>
+    <div class="mp-info">
+      <div class="mp-title" id="mp-title">MÚSICA</div>
+      <div class="mp-sub" id="mp-sub">Clic para activar</div>
+    </div>
+    <button class="mp-btn" id="mp-play-btn" onclick="toggleMusic(event)" title="Play/Pausa" data-i18n-title="music.playpause">
+      <i class="fas fa-play" id="mp-play-icon"></i>
+    </button>
+  </div>
+
+  <!-- Panel de volumen (se abre hacia abajo al hacer clic) -->
+  <div id="music-panel">
+    <div class="mp-vol-row">
+      <span class="mp-vol-label" data-i18n="music.volume">VOLUMEN</span>
+      <input type="range" class="mp-vol-slider" id="music-vol" min="0" max="100" value="35"
+             oninput="setMusicVolume(this.value)" onclick="event.stopPropagation()">
+      <span id="vol-pct" style="font-family:Cinzel,serif;font-size:.56rem;color:var(--teal);width:28px;text-align:right;">35%</span>
+    </div>
+    <div class="mp-track-name">🎴 TAVERN AMBIENCE · LOOP</div>
+  </div>
+</div>
+
+<div id="glog" class="glog hid"></div>
+
+<div id="notif" class="notif-overlay">
+  <div class="notif-box">
+    <span class="n-icon" id="nicon">✦</span>
+    <div class="n-title" id="ntitle">Título</div>
+    <div class="n-text" id="ntext">Mensaje de notificación aquí.</div>
+    <button class="n-btn" onclick="closeNotif()" data-i18n="notif.continue">Continuar</button>
+  </div>
+</div>
+
+<div id="life-modal" class="life-modal-overlay" onclick="closeLifeTray()">
+  <div class="life-modal-box" onclick="event.stopPropagation()">
+    <div class="life-modal-title" data-i18n="life.title">MAZO DE VIDA (VIDA DESK)</div>
+    <div class="life-rules-box" style="margin-bottom:16px;" data-i18n="life.hint">
+      Haz clic en una carta para moverla a tu mano cuando tengas espacio disponible.
+    </div>
+    <div class="life-modal-cards" id="life-modal-cards"></div>
+    <div style="margin-top:24px;"><button class="btn-modal-close" onclick="closeLifeTray()" data-i18n="common.close">CERRAR</button></div>
+  </div>
+</div>
+
+<div id="rules-modal" class="life-modal-overlay" onclick="closeRulesModal()">
+  <div class="life-modal-box" onclick="event.stopPropagation()">
+    <div class="life-modal-title" data-i18n="rules.title">📖 REGLAS DE STORYCARD DUEL</div>
+    <div class="life-rules-box">
+      <div class="rules-list">
+
+        <!-- Bloque: Orden de evaluación -->
+        <div class="rule-line" style="background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.22);border-radius:9px;padding:9px 12px;margin-bottom:4px;">
+          <strong data-i18n="rules.order_title">⚖️ Orden de evaluación de cada mano:</strong>
+          <div style="margin-top:4px;font-size:.7rem;color:var(--text);line-height:1.55;" data-i18n-html="rules.order_body">
+            1. <span style="color:var(--teal);font-family:'Cinzel',serif;">Color (Tema/Sala)</span> — Primero se evalúa el color/tema de las cartas (la sala a la que pertenecen).<br>
+            2. <span style="color:var(--gold);font-family:'Cinzel',serif;">Estrellas ⭐</span> — Después se tienen en cuenta las estrellas.<br>
+            <em style="color:var(--muted);">Siempre en este orden: primero color, luego estrellas.</em>
+          </div>
+        </div>
+
+        <!-- Bloque: Puntuación de estrellas -->
+        <div class="rule-line" style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22);border-radius:9px;padding:9px 12px;margin-bottom:4px;">
+          <strong data-i18n="rules.stars_title">⭐ Puntuación de estrellas:</strong>
+          <div style="margin-top:4px;font-size:.7rem;color:var(--text);line-height:1.55;" data-i18n-html="rules.stars_body">
+            Las estrellas <strong style="color:var(--gold);">solo puntúan si forman parte de un combo de mano válido</strong> (Pareja, Trío, Full House, etc.).<br>
+            Si una carta no pertenece a ningún combo — por ejemplo en <em>Carta Alta</em> — <strong style="color:var(--red);">sus estrellas no puntúan</strong>.
+          </div>
+        </div>
+
+        <!-- Separador -->
+        <div style="border-top:1px solid rgba(255,255,255,.07);margin:4px 0;"></div>
+
+        <!-- Combos -->
+        <div class="rule-line" data-i18n-html="rules.sf"><strong>🃏 Straight Flush:</strong> 5 cartas de la <span style="color:var(--teal)">misma sala</span> con <span style="color:var(--gold)">estrellas consecutivas</span>. El combo máximo.</div>
+        <div class="rule-line" data-i18n-html="rules.straight"><strong>🃏 Escalera ⭐:</strong> 5 cartas con <span style="color:var(--gold)">estrellas consecutivas</span>, sin importar la sala.</div>
+        <div class="rule-line" data-i18n-html="rules.four"><strong>🃏 Póker (×4):</strong> 4 cartas con el <span style="color:var(--gold)">mismo valor ⭐</span> o 4 cartas de la <span style="color:var(--teal)">misma sala</span>.</div>
+        <div class="rule-line" data-i18n-html="rules.full"><strong>🃏 Full House:</strong> 3 cartas de un valor + 2 cartas de otro valor distinto, o combinación equivalente por salas.</div>
+        <div class="rule-line" data-i18n-html="rules.flush"><strong>🃏 Color (Flush):</strong> 5 cartas de la <span style="color:var(--teal)">misma sala</span>, sin necesidad de estrellas consecutivas.</div>
+        <div class="rule-line" data-i18n-html="rules.three"><strong>🃏 Trío:</strong> 3 cartas con el <span style="color:var(--gold)">mismo valor ⭐</span> o 3 cartas de la <span style="color:var(--teal)">misma sala</span>.</div>
+        <div class="rule-line" data-i18n-html="rules.twopair"><strong>🃏 Doble Pareja:</strong> 2 cartas de un valor + 2 cartas de un valor <em>diferente</em> (dos parejas distintas).</div>
+        <div class="rule-line" data-i18n-html="rules.pair"><strong>🃏 Pareja:</strong> 2 cartas con el <span style="color:var(--gold)">mismo valor ⭐</span> o 2 cartas de la <span style="color:var(--teal)">misma sala</span>.</div>
+        <div class="rule-line" data-i18n-html="rules.high"><strong>🃏 Carta Alta:</strong> Sin ningún combo. Gana la carta con la estrella más alta. <span style="color:var(--red);font-size:.68rem;">Las estrellas no suman puntos en este caso.</span></div>
+
+        <!-- Separador -->
+        <div style="border-top:1px solid rgba(255,255,255,.07);margin:4px 0;"></div>
+
+        <!-- Vida Desk -->
+        <div class="rule-line" style="background:rgba(255,255,255,.03);border-radius:8px;padding:7px 10px;">
+          <strong data-i18n="rules.life_title">⭐ Mazo de Vida (VIDA DESK):</strong>
+          <div style="margin-top:3px;font-size:.7rem;color:var(--text);line-height:1.5;" data-i18n-html="rules.life_body">
+            Cada jugador tiene un mazo de 5 cartas especiales seleccionadas al inicio. Puedes añadir una carta de VIDA DESK a tu mano cuando tengas espacio (hasta 6 cartas). Estas cartas pueden mejorar tu combo: por ejemplo, si tienes una <em>Pareja</em> y añades una carta VIDA DESK del mismo valor o sala, el combo subirá a <em>Trío</em>.
+          </div>
+        </div>
+
+        <!-- Contra Juego -->
+        <div class="rule-line" style="background:rgba(37,99,235,.07);border:1px solid rgba(96,165,250,.22);border-radius:9px;padding:9px 12px;margin-top:4px;">
+          <strong style="color:#60a5fa;" data-i18n="rules.contra_title">💎 Mazo Contra Juego:</strong>
+          <div style="margin-top:4px;font-size:.7rem;color:var(--text);line-height:1.55;" data-i18n-html="rules.contra_body">
+            Tienes <strong style="color:#60a5fa;">5 comodines de diamante</strong> disponibles durante la partida.<br>
+            Cuando el rival va a ganar una mano, <strong style="color:#93c5fd;">se activa automáticamente</strong> la opción de usar el Contra Juego.<br>
+            Haz clic en una de las cartas del rival para <strong style="color:#60a5fa;">anularla y robarle la victoria</strong> en esa ronda.<br>
+            <em style="color:var(--muted);">Cada uso consume una carta 💎. Cuando se agoten las 5, ya no podrás contratacar.</em>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div style="margin-top:24px;"><button class="btn-modal-close" onclick="closeRulesModal()" data-i18n="common.close">CERRAR</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ MODAL: HISTORIAL ═══ -->
+<div id="hist-modal" class="hist-overlay" onclick="closeHistory()">
+  <div class="hist-box" onclick="event.stopPropagation()">
+    <div class="hist-head">
+      <div class="hist-title" data-i18n="hist.title">📜 Historial de Rondas</div>
+      <button class="hist-close" onclick="closeHistory()">✕</button>
+    </div>
+    <div class="hist-body" id="hist-body">
+      <div class="hist-empty" data-i18n="hist.empty">Aún no se han jugado rondas.</div>
+    </div>
+    <div class="hist-counter" id="hist-counter"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SCREEN: LOGIN ═══ -->
+<div id="sc-login" class="screen active">
+  <div class="logo-big">STORYCARD DUEL</div>
+  <div class="logo-sub">La IA Musical</div>
+
+  <!-- PANEL A: Sin sesión Firebase (login form) -->
+  <div class="glass-box" id="panel-no-session" style="display:none;">
+    <div class="auth-row">
+      <div class="auth-av" style="background:rgba(255,255,255,.12);font-size:1.3rem;">?</div>
+      <div>
+        <div class="auth-name" data-i18n="login.no_session">Sin sesión iniciada</div>
+        <div class="auth-email" data-i18n="login.no_session_sub">Inicia sesión para continuar</div>
+      </div>
+    </div>
+    <div class="auth-err" id="fb-err"></div>
+    <input type="email" class="inp" id="fb-email" placeholder="Correo electrónico" data-i18n-ph="login.email_ph" autocomplete="email">
+    <input type="password" class="inp" id="fb-pass" placeholder="Contraseña" data-i18n-ph="login.pass_ph" autocomplete="current-password">
+    <button class="btn-p" id="btn-fb-login" onclick="fbDoLogin()" data-i18n="login.signin">INICIAR SESIÓN</button>
+    <button class="btn-s" onclick="fbDoRegister()" data-i18n="login.register">¿No tienes cuenta? Registrarse</button>
+    <div class="divider" data-i18n="login.or_guest">o juega sin cuenta</div>
+    <div class="auth-row" style="margin-bottom:12px;">
+      <div class="auth-av">J</div>
+      <div>
+        <div class="auth-name" data-i18n="login.guest">Jugador Invitado</div>
+        <div class="auth-email" data-i18n="login.guest_sub">Sesión de juego local</div>
+      </div>
+    </div>
+    <input type="text" class="inp" id="player-name-inp" placeholder="Tu nombre de duelista..." data-i18n-ph="login.name_ph" maxlength="12">
+    <button class="btn-p" onclick="loginLocal()" data-i18n="login.enter">ENTRAR AL DUELO</button>
+  </div>
+
+  <!-- PANEL B: Sesión Firebase activa -->
+  <div class="glass-box" id="panel-with-session" style="display:none;">
+    <div class="auth-row">
+      <div class="auth-av" id="fb-av-letter">P</div>
+      <div>
+        <div class="auth-name" id="fb-display-name">USUARIO</div>
+        <div class="auth-email" id="fb-display-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="95f0f8f4fcf9d5f0f8f4fcf9bbf6faf8">[email&#160;protected]</a></div>
+      </div>
+    </div>
+    <button class="btn-p" onclick="loginWithFirebase()">
+      <i class="fas fa-play" style="margin-right:6px;font-size:.75rem;"></i><span data-i18n="session.lobby">IR AL LOBBY</span>
+    </button>
+    <button class="btn-s" onclick="fbDoLogout()">
+      <i class="fas fa-sign-out-alt" style="margin-right:6px;font-size:.75rem;"></i><span data-i18n="session.switch">Cambiar de cuenta</span>
+    </button>
+  </div>
+
+  <!-- PANEL C: Cargando estado Firebase -->
+  <div class="glass-box" id="panel-loading" style="display:flex;align-items:center;justify-content:center;gap:12px;min-height:80px;">
+    <i class="fas fa-circle-notch fa-spin" style="color:var(--teal);font-size:1.2rem;"></i>
+    <span style="color:var(--muted);font-size:.82rem;" data-i18n="session.verifying">Verificando sesión...</span>
+  </div>
+
+  <div class="menu-btn-row">
+    <button class="btn-rules" onclick="openRulesModal()" data-i18n="menu.rules">REGLAS</button>
+    <button class="btn-lang" id="btn-lang" onclick="toggleLanguage()">🌐 English</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SCREEN: LOBBY ═══ -->
+<div id="sc-lobby" class="screen">
+  <div class="top-bar">
+    <div class="bar-logo">STORYCARD DUEL</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+      <div class="odot"></div>
+      <span id="user-display-name" style="font-size:.72rem;color:var(--teal);font-family:'Cinzel',serif;letter-spacing:.06em;"></span>
+    </div>
+  </div>
+
+  <div class="scroll-body">
+    <!-- Selector de número de jugadores -->
+    <div>
+      <div class="sec-title" data-i18n="lobby.players">JUGADORES</div>
+      <div style="display:flex;gap:8px;">
+        <button class="cnt-pill sel" id="pc-2" onclick="setPlayerCount(2,this)">2</button>
+        <button class="cnt-pill" id="pc-3" onclick="setPlayerCount(3,this)">3</button>
+        <button class="cnt-pill" id="pc-4" onclick="setPlayerCount(4,this)">4</button>
+      </div>
+    </div>
+
+    <!-- Sala de juego -->
+    <div>
+      <div class="sec-title" data-i18n="lobby.room">SALA DE JUEGO</div>
+      <div class="pslot on" style="margin-bottom:6px;">
+        <div class="pslot-av" id="host-avatar" style="background:var(--teal);">J</div>
+        <div>
+          <div class="pslot-name" id="my-name-lobby">Jugador</div>
+          <div class="pslot-sub"><i class="fas fa-user" style="font-size:.55rem;color:#a78bfa;margin-right:3px;"></i><span data-i18n="lobby.you_host">Tú (host)</span></div>
+        </div>
+      </div>
+      <div id="opponents-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div id="empty-slot" class="pslot" style="opacity:.45;margin-top:6px;">
+        <div class="pslot-av" style="background:rgba(255,255,255,.08);color:var(--muted);">+</div>
+        <div>
+          <div class="pslot-name" data-i18n="lobby.empty_slot">Slot vacío</div>
+          <div class="pslot-sub" data-i18n="lobby.add_player_sub">Añade un jugador</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Añadir jugador -->
+    <div>
+      <div class="sec-title" data-i18n="lobby.add_player">AÑADIR JUGADOR</div>
+      <div class="add-tabs-row">
+        <button class="add-tab sel" id="tab-global" onclick="switchAddTab('global')" data-i18n="tab.global">🔀 Global</button>
+        <button class="add-tab" id="tab-amigos" onclick="switchAddTab('amigos')" data-i18n="tab.friends">👥 Amigos</button>
+        <button class="add-tab" id="tab-local" onclick="switchAddTab('local')" data-i18n="tab.local">📱 Local</button>
+      </div>
+
+      <!-- Global -->
+      <div class="add-box" id="panel-global">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <div class="online-dot"></div>
+          <span id="global-count" style="font-size:.72rem;color:var(--muted);" data-i18n="lobby.global_zero">0 jugadores encontrados</span>
+          <button class="refresh-btn" id="global-refresh-btn" onclick="searchGlobal()" title="Actualizar" data-i18n-title="lobby.refresh">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+        </div>
+        <div id="global-list"></div>
+        <div id="global-empty" class="panel-empty" data-i18n="lobby.global_empty">Sin jugadores. Usa Local.</div>
+      </div>
+
+      <!-- Amigos -->
+      <div class="add-box" id="panel-amigos" style="display:none;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <div class="online-dot"></div>
+          <span id="amigos-count" style="font-size:.72rem;color:var(--muted);" data-i18n="lobby.friends_zero">0 amigos en línea</span>
+          <button class="refresh-btn" id="amigos-refresh-btn" onclick="searchAmigos()" title="Actualizar" data-i18n-title="lobby.refresh">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+        </div>
+        <div id="amigos-list"></div>
+        <div id="amigos-empty" class="panel-empty" data-i18n="lobby.friends_empty">No tienes amigos en línea.</div>
+      </div>
+
+      <!-- Local -->
+      <div class="add-box" id="panel-local" style="display:none;">
+        <div style="margin-bottom:10px;">
+          <div class="local-add-row" style="margin-bottom:8px;">
+            <input type="text" class="inp" id="local-name-inp" placeholder="Nombre del jugador local..." data-i18n-ph="lobby.local_ph" maxlength="12">
+            <button onclick="addLocalPlayer()" style="height:40px;padding:0 16px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.28);border-radius:9px;color:var(--teal);font-family:'Cinzel',serif;font-size:.72rem;cursor:pointer;white-space:nowrap;transition:all .2s;" onmouseover="this.style.background='rgba(45,212,191,.22)'" onmouseout="this.style.background='rgba(45,212,191,.12)'" data-i18n="lobby.add">AÑADIR</button>
+          </div>
+          <div class="ai-difficulty-wrap">
+            <div class="ai-difficulty-label" data-i18n="lobby.ai_diff">Dificultad IA local</div>
+            <div class="ai-difficulty-row">
+              <button class="ai-diff-btn sel" id="ai-diff-facil" onclick="setAIDifficulty('facil')" data-i18n="ai.facil">Fácil</button>
+              <button class="ai-diff-btn" id="ai-diff-normal" onclick="setAIDifficulty('normal')" data-i18n="ai.normal">Normal</button>
+              <button class="ai-diff-btn" id="ai-diff-pro" onclick="setAIDifficulty('pro')" data-i18n="ai.pro">Pro</button>
+            </div>
+          </div>
+          <button class="btn-s" onclick="addBot()" style="margin-top:0;" data-i18n="lobby.add_bot">+ AÑADIR BOT IA MUSICAL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bot-bar">
+    <button class="btn-p" onclick="startSelection()">
+      <i class="fas fa-play" style="margin-right:6px;font-size:.75rem;"></i><span data-i18n="lobby.start">¡EMPEZAR JUEGO!</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SCREEN: SELECTION ═══ -->
+<div id="sc-select" class="screen">
+  <div class="sel-hd">
+    <div class="bar-logo" style="font-size:1.1rem">STORYCARD DUEL</div>
+    <div class="sel-hd-title" data-i18n="sel.title">Selecciona tus 5 cartas para añadirlas a tu mazo de vida</div>
+  </div>
+  <div class="sala-tabs" id="sala-tabs"></div>
+  <div class="c-grid" id="cards-grid"></div>
+  <div class="sel-ft">
+    <div style="flex:1"><div id="sel-count" style="font-size:.85rem;font-weight:700;color:var(--teal)">0 / 5 CARTAS</div></div>
+    <button class="bnav" id="btn-to-game" onclick="buildGame()" data-i18n="sel.to_board">IR AL TABLERO</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SCREEN: GAME ═══ -->
+<div id="sc-game" class="screen">
+  <div class="gbar">
+    <div class="gbar-logo">STORYCARD DUEL</div>
+    <div class="gbar-right">
+      <div class="turn-pill"><div class="tdot" id="tdot"></div><div id="ttxt" data-i18n="game.turn_ph">Turno...</div></div>
+      <button class="gaction-btn restart" onclick="restartCurrentMatch()"><i class="fas fa-rotate-right" style="margin-right:6px;"></i><span data-i18n="game.restart">REINICIAR</span></button>
+      <button class="gaction-btn" onclick="openHistory()" style="border-color:rgba(168,139,250,.28);color:#c4b5fd;"><i class="fas fa-scroll" style="margin-right:6px;"></i><span data-i18n="game.history">HISTORIAL</span></button>
+      <button class="gaction-btn leave" onclick="leaveToMainMenu()"><i class="fas fa-door-open" style="margin-right:6px;"></i><span data-i18n="game.leave">ABANDONAR</span></button>
+    </div>
+  </div>
+  <div class="board" id="board">
+    <div class="center-tbl">
+      <div class="cleft">
+        <div class="deck-z" title="Mazo Central: Termina al agotarse" data-i18n-title="game.central_deck">
+          <div class="dstack"><div class="dsh2"></div><div class="dsh1"></div><div class="cbk"><div class="lbl">STORY<br>CARD<br>✦</div></div></div>
+          <div class="dlbl" id="dcnt">—</div>
+        </div>
+      </div>
+      <div class="round-area" id="round-area">
+        <div class="empty-round" id="round-empty" data-i18n="game.round_empty">Juega tu mano para iniciar la ronda</div>
+      </div>
+      <div class="cright">
+        <div class="vida-deck-wrap" title="Mazo de Vida (Vida Desk)" data-i18n-title="game.life_deck">
+          <div class="vida-deck-card" id="vida-deck-btn" onclick="toggleLifeTray()">
+            <div class="vd-icon">⭐</div>
+            <div class="vd-count" id="lcnt">0</div>
+            <div class="vd-badge" id="vida-badge" style="display:none">0</div>
+          </div>
+          <div style="font-size:.55rem;color:var(--gold);font-family:Cinzel;" data-i18n="game.life_label">VIDA</div>
+        </div>
+        <div class="contra-deck-wrap" title="Mazo Contra Juego — Se activa cuando el rival va a ganar" data-i18n-title="game.contra_title">
+          <div class="contra-deck-card" id="contra-deck-btn" onclick="if(G.contraJuego>0)playSfx('deck')">
+            <div class="cd-icon">💎</div>
+            <div class="cd-count" id="ccnt">5</div>
+            <div class="cd-badge" id="contra-badge">5</div>
+          </div>
+          <div style="font-size:.48rem;color:#60a5fa;font-family:Cinzel;text-align:center;line-height:1.2;" data-i18n-html="game.contra_label">CONTRA<br>JUEGO</div>
+        </div>
+      </div>
+    </div>
+    <div class="hand-area">
+      <div class="won-cards-box" title="Cartas ganadas" data-i18n-title="game.won_cards"><div class="won-cards-icon">🏆</div><div class="won-cards-count" id="my-won-count">0</div></div>
+      <div style="text-align:center;"><div id="hand-count" style="font-size:.8rem;font-weight:800;color:var(--teal)">0/6</div><div id="my-play-desc" class="opp-play-desc" style="margin-left:0;font-size:.5rem;"></div></div>
+      <div class="hand-cards" id="hand-cards"></div>
+      <button class="play-btn" id="btn-play-cards" onclick="playHand()" data-i18n="game.play">JUGAR MANO</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ SCREEN: GAMEOVER ═══ -->
+<div id="sc-gameover" class="screen">
+  <div class="w-badge">🏆</div>
+  <div class="w-title" data-i18n="over.victory">¡VICTORIA!</div>
+  <div class="w-name" id="w-name">Jugador</div>
+  <div class="f-stats" id="f-stats"></div>
+  <button class="btn-p" style="width:200px" onclick="resetAll()" data-i18n="over.back">VOLVER AL LOBBY</button>
+</div>
+
+<!-- ════════════════════════════ MODAL: CONTRA JUEGO ════════════════════ -->
+<div id="contra-overlay" class="contra-overlay">
+  <div class="contra-box" onclick="event.stopPropagation()">
+    <div class="contra-badge-top" data-i18n="contra.badge">💎 CONTRA JUEGO</div>
+    <div class="contra-title" data-i18n="contra.title">¡EL RIVAL VA A GANAR!</div>
+    <div class="contra-subtitle" data-i18n-html="contra.subtitle">Puedes usar una carta de <strong style="color:#60a5fa;">Contra Juego</strong> para anular su victoria y ganar tú esta mano.</div>
+    <div class="contra-info" id="contra-info">Haz clic en una de las cartas del rival para <strong style="color:#93c5fd;">anularla</strong> y arrebatarle la victoria.</div>
+    <div class="contra-opp-label" id="contra-opp-label" data-i18n="contra.opp_label">Cartas del rival</div>
+    <div class="contra-opp-cards" id="contra-opp-cards"></div>
+    <div class="contra-remaining" id="contra-remaining">💎 Cartas Contra Juego restantes: <strong style="color:#60a5fa;">5</strong></div>
+    <div class="contra-actions">
+      <button class="contra-btn-skip" onclick="skipContra()" data-i18n="contra.skip">Dejar ganar al rival</button>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ─── FIX VIEWPORT MÓVIL: calcula la altura real visible (sin barra del navegador) ───
+(function(){
+  function setVH(){
+    document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+  }
+  setVH();
+  window.addEventListener('resize', setVH);
+  window.addEventListener('orientationchange', function(){ setTimeout(setVH, 200); });
+})();
+// ─────────────────────────────────────────────────────────────────────
+// FIREBASE CONFIG
+// ─────────────────────────────────────────────────────────────────────
+const firebaseConfig = {
+  apiKey: "AIzaSyDW3Yv0AQAVlf3zTuxlqNq6dkZ6kQtpysM",
+  authDomain: "laiamusical-4fba7.firebaseapp.com",
+  projectId: "laiamusical-4fba7",
+  storageBucket: "laiamusical-4fba7.firebasestorage.app",
+  messagingSenderId: "49783369602",
+  appId: "1:49783369602:web:91e287c094a8f2403d699b"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+
+// ─── SISTEMA DE AUDIO ÉPICO (Web Audio API Synthesizer) ─────────────
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function _mkOsc(type, freq, start, end, dur, vol, startT){
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, startT);
+  if(end) o.frequency.exponentialRampToValueAtTime(end, startT + dur);
+  g.gain.setValueAtTime(vol, startT);
+  g.gain.exponentialRampToValueAtTime(0.001, startT + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(startT); o.stop(startT + dur + 0.01);
+  return {o, g};
+}
+
+function _mkNoise(dur, vol, startT){
+  const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1);
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf;
+  const g = audioCtx.createGain();
+  const f = audioCtx.createBiquadFilter();
+  f.type = 'bandpass'; f.frequency.value = 1000; f.Q.value = 0.5;
+  g.gain.setValueAtTime(vol, startT);
+  g.gain.exponentialRampToValueAtTime(0.001, startT + dur);
+  src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+  src.start(startT); src.stop(startT + dur + 0.01);
+}
+
+function playSfx(type) {
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+
+    // ── Selección de carta en pantalla de selección ──
+    if (type === 'select') {
+      // Acorde mágico ascendente — tres notas en cascada
+      const notes = [523, 659, 784]; // Do, Mi, Sol
+      notes.forEach((f, i) => {
+        const t = now + i * 0.055;
+        _mkOsc('triangle', f, f, f * 1.6, 0.22, 0.18 - i * 0.04, t);
+        _mkOsc('sine',     f * 2, f * 2, f * 3, 0.12, 0.06, t);
+      });
+      // Shimmer alto
+      _mkOsc('sine', 2093, 2093, 3136, 0.18, 0.04, now + 0.12);
+
+    // ── Deseleccionar carta ──
+    } else if (type === 'deselect') {
+      const notes = [784, 659, 523];
+      notes.forEach((f, i) => {
+        const t = now + i * 0.045;
+        _mkOsc('triangle', f, f * 0.5, null, 0.18, 0.10 - i * 0.025, t);
+      });
+
+    // ── Recoger carta en la mano (tablero) ──
+    } else if (type === 'pickup') {
+      // Whoosh ascendente + click metálico
+      _mkOsc('sine',     300, 300, 1200, 0.14, 0.14, now);
+      _mkOsc('triangle', 880, 880, 1760, 0.10, 0.12, now + 0.04);
+      _mkOsc('square',   110, 110,  220, 0.06, 0.07, now);
+      _mkNoise(0.07, 0.08, now);
+
+    // ── Jugar mano (slam épico) ──
+    } else if (type === 'drop') {
+      // Impacto grave + crujido + eco
+      _mkOsc('sine',     80,  80,  30,  0.25, 0.30, now);
+      _mkOsc('sawtooth', 200, 200,  40, 0.22, 0.20, now);
+      _mkOsc('square',   60,  60,  20,  0.18, 0.15, now);
+      _mkNoise(0.12, 0.20, now);
+      // Reverb sintético (eco retrasado)
+      _mkOsc('sine',  160, 160,  60, 0.18, 0.08, now + 0.08);
+      _mkOsc('sine',  240, 240,  80, 0.14, 0.06, now + 0.14);
+
+    // ── Click en mazo (vida/contra) ──
+    } else if (type === 'deck') {
+      _mkOsc('sine',     220, 220,  80, 0.15, 0.18, now);
+      _mkOsc('triangle', 440, 440, 220, 0.12, 0.14, now);
+      _mkNoise(0.08, 0.10, now);
+      _mkOsc('sine',    880, 880, 440, 0.08, 0.08, now + 0.06);
+
+    // ── Ganar ronda (fanfarria de victoria) ──
+    } else if (type === 'roundwin') {
+      const fanfare = [
+        [523, 0.00], [659, 0.10], [784, 0.20],
+        [1047, 0.30], [1047, 0.42], [1319, 0.56]
+      ];
+      fanfare.forEach(([f, delay]) => {
+        const t = now + delay;
+        _mkOsc('triangle', f, f, f * 1.02, 0.16, 0.22, t);
+        _mkOsc('sine',     f * 2, f * 2, f * 2.02, 0.08, 0.14, t);
+      });
+      // Brillo final
+      _mkOsc('sine', 2093, 2093, 2637, 0.25, 0.06, now + 0.56);
+      _mkNoise(0.05, 0.06, now + 0.58);
+
+    // ── Perder ronda (golpe dramático) ──
+    } else if (type === 'roundlose') {
+      _mkOsc('sine',     160, 160,  50, 0.40, 0.28, now);
+      _mkOsc('sawtooth', 80,  80,  30, 0.35, 0.22, now);
+      _mkOsc('sine',     320, 320, 120, 0.30, 0.16, now + 0.08);
+      _mkOsc('triangle', 240, 240,  80, 0.25, 0.12, now + 0.16);
+      _mkNoise(0.18, 0.12, now);
+      // Resonancia decreciente
+      _mkOsc('sine',  100, 100, 40, 0.50, 0.08, now + 0.22);
+
+    // ── Aparece overlay Contra Juego (alarma épica) ──
+    } else if (type === 'contra') {
+      // Pulso de alarma 3 veces
+      [0, 0.18, 0.36].forEach(delay => {
+        const t = now + delay;
+        _mkOsc('square',   220, 220, 440, 0.12, 0.20, t);
+        _mkOsc('sawtooth', 110, 110, 220, 0.10, 0.18, t);
+      });
+      // Choir épico
+      _mkOsc('sine',     440, 440, 880, 0.28, 0.12, now + 0.52);
+      _mkOsc('triangle', 554, 554, 1108, 0.24, 0.10, now + 0.56);
+      _mkOsc('sine',     659, 659, 1318, 0.20, 0.08, now + 0.60);
+      _mkNoise(0.10, 0.15, now + 0.54);
+
+    // ── Usar carta Contra Juego (explosión de poder) ──
+    } else if (type === 'contraplay') {
+      // Swoosh de poder + impacto + eco brillante
+      _mkOsc('sawtooth', 100, 100, 2000, 0.28, 0.25, now);
+      _mkOsc('square',   50,  50,  800, 0.22, 0.22, now);
+      _mkNoise(0.10, 0.25, now + 0.04);
+      _mkOsc('sine',  1568, 1568, 3136, 0.20, 0.08, now + 0.12);
+      _mkOsc('sine',  1175, 1175, 2350, 0.16, 0.07, now + 0.16);
+      _mkOsc('triangle', 2093, 2093, 4186, 0.14, 0.12, now + 0.22);
+
+    // ── Victoria final (fanfarria épica completa) ──
+    } else if (type === 'gameover') {
+      const melody = [
+        [523,0.00],[659,0.14],[784,0.28],[1047,0.42],
+        [784,0.60],[880,0.72],[1047,0.86],[1319,1.05],
+        [1047,1.22],[1319,1.38],[1568,1.55]
+      ];
+      melody.forEach(([f, delay]) => {
+        const t = now + delay;
+        _mkOsc('triangle', f, f, f * 1.01, 0.18, 0.28, t);
+        _mkOsc('sine',     f * 2, f * 2, f * 2.01, 0.07, 0.14, t);
+        if(delay > 0.8) _mkOsc('sine', f * 3, f * 3, f * 3.01, 0.04, 0.10, t);
+      });
+      // Drum hits épicos
+      [0, 0.42, 0.86, 1.55].forEach(delay => {
+        _mkOsc('sine', 80, 80, 20, 0.20, 0.22, now + delay);
+        _mkNoise(0.08, 0.18, now + delay);
+      });
+      // Brillo de estrellas
+      [1.30, 1.45, 1.60].forEach((t, i) => {
+        _mkOsc('sine', 2093 + i * 200, 2093 + i * 200, 4186, 0.20, 0.08, now + t);
+      });
+
+    // ── Derrota final ──
+    } else if (type === 'gameover_lose') {
+      const sad = [
+        [523,0.00],[494,0.22],[466,0.44],[440,0.66],[415,0.90]
+      ];
+      sad.forEach(([f, delay]) => {
+        const t = now + delay;
+        _mkOsc('sine',     f, f, f * 0.98, 0.28, 0.20, t);
+        _mkOsc('triangle', f * 0.5, f * 0.5, f * 0.48, 0.22, 0.15, t);
+      });
+      _mkOsc('sine',     80, 80, 30, 0.80, 0.28, now + 0.90);
+      _mkNoise(0.15, 0.12, now + 0.92);
+    }
+
+  } catch(e) { console.warn("Audio error:", e); }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// MÚSICA AMBIENTE — Card Game Tavern Ambience (Web Audio Synthesizer)
+// ══════════════════════════════════════════════════════════════════════
+const BG_BPM  = 78;
+const BG_BEAT = 60 / BG_BPM;          // ~0.769 s por beat
+const BG_BAR  = BG_BEAT * 4;          // ~3.077 s por compás (4/4)
+const BG_LOOP = BG_BAR  * 8;          // ~24.6 s por ciclo completo (8 compases)
+
+// Frecuencias de notas en La menor
+const N = {
+  A1:55.00, E2:82.41, A2:110.00, C3:130.81, D3:146.83,
+  E3:164.81, F3:174.61, G3:196.00, A3:220.00, B3:246.94,
+  C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00,
+  A4:440.00, C5:523.25, E5:659.25, G5:783.99, A5:880.00
+};
+
+const bgM = {
+  playing:    false,
+  masterGain: null,
+  reverbGain: null,
+  timer:      null,
+  loopStart:  0,
+  volume:     0.35
+};
+
+/* Crea el grafo de audio para la música de fondo */
+function bgSetup(){
+  if(bgM.masterGain) return;
+  bgM.masterGain = audioCtx.createGain();
+  bgM.masterGain.gain.value = bgM.volume;
+
+  // Reverb sintético: delay corto con feedback suave
+  const delay  = audioCtx.createDelay(0.4);
+  const fbGain = audioCtx.createGain();
+  const dGain  = audioCtx.createGain();
+  delay.delayTime.value = 0.28;
+  fbGain.gain.value     = 0.28;
+  dGain.gain.value      = 0.30;
+  bgM.masterGain.connect(delay);
+  delay.connect(fbGain);
+  fbGain.connect(delay);
+  delay.connect(dGain);
+  dGain.connect(audioCtx.destination);
+  bgM.masterGain.connect(audioCtx.destination);
+}
+
+/* Oscilador musical de fondo con envolvente ADSR */
+function bgNote(type, freq, vol, attack, hold, release, startT, detuneCents=0){
+  try{
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq * Math.pow(2, detuneCents/1200);
+    g.gain.setValueAtTime(0.0001, startT);
+    g.gain.linearRampToValueAtTime(vol, startT + attack);
+    g.gain.setValueAtTime(vol, startT + attack + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, startT + attack + hold + release);
+    o.connect(g); g.connect(bgM.masterGain);
+    o.start(startT);
+    o.stop(startT + attack + hold + release + 0.05);
+  }catch(e){}
+}
+
+/* Hi-hat / shimmer de fondo */
+function bgShimmer(vol, startT){
+  try{
+    const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.08), audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const hp  = audioCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7000;
+    const g   = audioCtx.createGain();
+    g.gain.setValueAtTime(vol, startT);
+    g.gain.exponentialRampToValueAtTime(0.0001, startT+0.08);
+    src.connect(hp); hp.connect(g); g.connect(bgM.masterGain);
+    src.start(startT); src.stop(startT+0.09);
+  }catch(e){}
+}
+
+/* Golpe de percusión suave (kick de taverna) */
+function bgKick(vol, startT){
+  try{
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(160, startT);
+    o.frequency.exponentialRampToValueAtTime(40, startT + 0.22);
+    g.gain.setValueAtTime(vol, startT);
+    g.gain.exponentialRampToValueAtTime(0.0001, startT + 0.28);
+    o.connect(g); g.connect(bgM.masterGain);
+    o.start(startT); o.stop(startT + 0.30);
+  }catch(e){}
+}
+
+/*
+  PATRÓN MUSICAL — La menor, 8 compases, ~24.6 s
+  ─────────────────────────────────────────────────
+  Capa 1: BAJO — Línea de bajo lenta, notas largas (sine)
+  Capa 2: PAD  — Acordes sostenidos atmosféricos (triangle, suave)
+  Capa 3: ARPA — Arpegios de 8os ascendentes/descendentes (triangle, fino)
+  Capa 4: RITMO— Kick suave en tiempos 1 y 3, shimmer en 2 y 4
+*/
+function bgScheduleLoop(loopStartT){
+  const b = BG_BEAT;
+  const t = loopStartT;
+
+  // ── CAPA 1: BAJO ──────────────────────────────────────────────────
+  // Compases 1-2: Am  (A→E→G→A)
+  bgNote('sine', N.A2, 0.28, 0.06, b*1.5-0.1, 0.18, t + b*0);
+  bgNote('sine', N.E2, 0.22, 0.05, b*0.9-0.1, 0.14, t + b*2);
+  bgNote('sine', N.G2, 0.20, 0.05, b*0.9-0.1, 0.14, t + b*3);
+  // Compases 3-4: F→C→G
+  bgNote('sine', N.F3, 0.26, 0.06, b*1.8-0.1, 0.16, t + b*4);
+  bgNote('sine', N.C3, 0.22, 0.05, b*0.9-0.1, 0.14, t + b*6);
+  bgNote('sine', N.G2, 0.22, 0.05, b*0.9-0.1, 0.14, t + b*7);
+  // Compases 5-6: Em  (E→B→A)
+  bgNote('sine', N.E2, 0.26, 0.06, b*1.5-0.1, 0.16, t + b*8);
+  bgNote('sine', N.B3, 0.18, 0.05, b*0.9-0.1, 0.12, t + b*10);
+  bgNote('sine', N.A2, 0.22, 0.05, b*0.9-0.1, 0.14, t + b*11);
+  // Compases 7-8: Dm→Am
+  bgNote('sine', N.D3, 0.26, 0.06, b*1.8-0.1, 0.16, t + b*12);
+  bgNote('sine', N.A2, 0.24, 0.05, b*1.8-0.1, 0.16, t + b*14);
+
+  // ── CAPA 2: PAD ATMOSFÉRICO ───────────────────────────────────────
+  // Acordes sostenidos con ligero detuning para riqueza tímbrica
+  const chords = [
+    // [bar_beat, [notas], dur_beats]
+    [b*0,  [N.A3, N.C4, N.E4],  b*7.5],   // Am — 2 compases
+    [b*8,  [N.E3, N.G3, N.B3],  b*3.5],   // Em
+    [b*12, [N.D3, N.F3, N.A3],  b*1.8],   // Dm
+    [b*14, [N.A2, N.C3, N.E3],  b*1.8],   // Am final
+  ];
+  chords.forEach(([offset, notes, dur]) => {
+    notes.forEach((freq, i) => {
+      bgNote('triangle', freq,      0.06, 0.18, dur-0.22, 0.50, t+offset, 0);
+      bgNote('triangle', freq,      0.04, 0.20, dur-0.24, 0.48, t+offset, +8);  // ligeramente desafinado
+      bgNote('sine',     freq*2,    0.02, 0.16, dur-0.20, 0.44, t+offset, -5);  // octava + detune
+    });
+  });
+
+  // ── CAPA 3: ARPA (arpegios de 8os) ───────────────────────────────
+  // Patrón de arpa: bajo→medio→alto→alto→medio→bajo (cada 8o)
+  const harp8 = BG_BEAT / 2; // duración de 8o de nota
+
+  // Arco ascendente/descendente en Am (compases 1-2)
+  const arpAm = [N.A3, N.C4, N.E4, N.A4, N.E4, N.C4, N.A3, N.E3];
+  arpAm.forEach((f, i) => {
+    bgNote('triangle', f, 0.08 - i*0.003, 0.02, harp8-0.06, 0.12, t + i*harp8, +2);
+  });
+
+  // Arco en F (compás 3-4)
+  const arpF = [N.F3, N.A3, N.C4, N.F4, N.C4, N.A3, N.F3, N.C3];
+  arpF.forEach((f, i) => {
+    bgNote('triangle', f, 0.07 - i*0.002, 0.02, harp8-0.06, 0.10, t + b*4 + i*harp8, +2);
+  });
+
+  // Arco en Em (compás 5-6)
+  const arpEm = [N.E3, N.G3, N.B3, N.E4, N.B3, N.G3, N.E3, N.G3];
+  arpEm.forEach((f, i) => {
+    bgNote('triangle', f, 0.07, 0.02, harp8-0.06, 0.10, t + b*8 + i*harp8, +2);
+  });
+
+  // Arco en Dm→Am (compás 7-8)
+  const arpDm = [N.D3, N.F3, N.A3, N.D4, N.A3, N.F3, N.D3, N.A2];
+  arpDm.forEach((f, i) => {
+    bgNote('triangle', f, 0.07, 0.02, harp8-0.06, 0.10, t + b*12 + i*harp8, +2);
+  });
+  const arpAm2 = [N.A2, N.C3, N.E3, N.A3, N.E3, N.C3, N.A2, N.E2];
+  arpAm2.forEach((f, i) => {
+    bgNote('triangle', f, 0.07, 0.02, harp8-0.06, 0.10, t + b*14 + i*harp8, +2);
+  });
+
+  // ── CAPA 3B: CAMPANILLAS MÁGICAS (aleatorias, esporádicas) ────────
+  const bellScale = [N.A4, N.C5, N.E5, N.G5, N.A5];
+  [0.8, 3.5, 7.2, 11.1, 15.6, 19.3, 22.8].forEach(sec => {
+    if(Math.random() > 0.45){
+      const f = bellScale[Math.floor(Math.random()*bellScale.length)];
+      bgNote('sine', f, 0.035, 0.01, 0.08, 0.55, t + sec);
+      bgNote('triangle', f*2, 0.012, 0.01, 0.04, 0.30, t + sec + 0.01);
+    }
+  });
+
+  // ── CAPA 4: RITMO SUAVE ───────────────────────────────────────────
+  // 32 beats en total (8 compases × 4 beats)
+  for(let i = 0; i < 32; i++){
+    const bt = t + i * BG_BEAT;
+    if(i % 4 === 0 || i % 4 === 2){
+      bgKick(i % 4 === 0 ? 0.16 : 0.09, bt); // Tiempo 1 y 3
+    }
+    if(i % 4 === 1 || i % 4 === 3){
+      bgShimmer(0.04, bt + BG_BEAT * 0.0);    // Tiempo 2 y 4
+    }
+    // Shimmer extra suave en corcheas pares
+    if(i % 2 === 0 && i % 4 !== 0){
+      bgShimmer(0.02, bt);
+    }
+  }
+}
+
+/* Arranca el scheduler del loop de música */
+function bgStartLoop(){
+  bgSetup();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  bgM.loopStart = audioCtx.currentTime + 0.1;
+  bgScheduleLoop(bgM.loopStart);
+  // Re-programar antes de que termine cada loop
+  bgM.timer = setInterval(() => {
+    if(!bgM.playing) return;
+    bgM.loopStart += BG_LOOP;
+    bgScheduleLoop(bgM.loopStart);
+  }, (BG_LOOP - 1.5) * 1000);
+}
+
+/* Detiene la música (fade out suave) */
+function bgStopLoop(){
+  clearInterval(bgM.timer);
+  bgM.timer = null;
+  if(bgM.masterGain){
+    const now = audioCtx.currentTime;
+    bgM.masterGain.gain.setValueAtTime(bgM.masterGain.gain.value, now);
+    bgM.masterGain.gain.linearRampToValueAtTime(0, now + 1.2);
+    setTimeout(() => {
+      try { bgM.masterGain.disconnect(); } catch(e){}
+      bgM.masterGain = null;
+    }, 1400);
+  }
+}
+
+/* Toggle play/pause */
+function toggleMusic(e){
+  if(e) e.stopPropagation();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  bgM.playing = !bgM.playing;
+  if(bgM.playing){
+    bgStartLoop();
+    updateMusicUI(true);
+    spawnMusicNotes();
+  } else {
+    bgStopLoop();
+    updateMusicUI(false);
+  }
+}
+
+/* Ajuste de volumen */
+function setMusicVolume(val){
+  bgM.volume = val / 100;
+  document.getElementById('vol-pct').textContent = val + '%';
+  if(bgM.masterGain){
+    bgM.masterGain.gain.setValueAtTime(bgM.volume, audioCtx.currentTime);
+  }
+}
+
+/* Actualiza el estado visual del widget */
+function updateMusicUI(playing){
+  const pill    = document.getElementById('music-pill');
+  const icon    = document.getElementById('mp-icon');
+  const bars    = document.getElementById('mp-bars');
+  const btnIcon = document.getElementById('mp-play-icon');
+  const sub     = document.getElementById('mp-sub');
+  const title   = document.getElementById('mp-title');
+
+  if(playing){
+    pill.classList.add('playing');
+    icon.style.display  = 'none';
+    bars.classList.add('active');
+    btnIcon.className   = 'fas fa-pause';
+    title.textContent   = 'TAVERN';
+    sub.textContent     = 'Am · 78 BPM · Loop';
+  } else {
+    pill.classList.remove('playing');
+    icon.style.display  = '';
+    bars.classList.remove('active');
+    btnIcon.className   = 'fas fa-play';
+    title.textContent   = t('music.title');
+    sub.textContent     = t('music.click');
+  }
+}
+
+/* Muestra el panel de opciones */
+function toggleMusicPanel(e){
+  const panel = document.getElementById('music-panel');
+  panel.classList.toggle('show');
+  document.getElementById('music-widget').classList.toggle('visible', true);
+}
+
+/* Notas flotantes decorativas */
+function spawnMusicNotes(){
+  if(!bgM.playing) return;
+  const wrap  = document.getElementById('mp-icon-wrap');
+  const chars = ['♩','♪','♫','♬','✦'];
+  const note  = document.createElement('span');
+  note.className = 'float-note';
+  note.textContent = chars[Math.floor(Math.random()*chars.length)];
+  note.style.left = (Math.random()*24-4)+'px';
+  wrap.appendChild(note);
+  setTimeout(()=>{ note.remove(); }, 1500);
+  if(bgM.playing) setTimeout(spawnMusicNotes, 1400 + Math.random()*1200);
+}
+
+// Mostrar el widget al cargar
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('music-widget').classList.add('visible');
+});
+
+// Cerrar panel al hacer clic fuera
+document.addEventListener('click', (e) => {
+  const widget = document.getElementById('music-widget');
+  if(!widget.contains(e.target)){
+    document.getElementById('music-panel').classList.remove('show');
+  }
+});
+
+let fbCurrentUser = null;
+let fbUsername = null;
+
+// ─── Auth state observer ────────────────────────────────────────────
+auth.onAuthStateChanged(async user => {
+  document.getElementById('panel-loading').style.display = 'none';
+  if (user) {
+    fbCurrentUser = user;
+    // Try to get username from Firestore
+    try {
+      const snap = await db.collection('users').doc(user.uid).get();
+      fbUsername = snap.exists && snap.data().username ? snap.data().username : (user.displayName || user.email.split('@')[0]);
+    } catch(e) {
+      fbUsername = user.displayName || user.email.split('@')[0];
+    }
+    showPanelSession(user);
+  } else {
+    fbCurrentUser = null;
+    fbUsername = null;
+    showPanelNoSession();
+  }
+});
+
+function showPanelSession(user) {
+  document.getElementById('panel-no-session').style.display = 'none';
+  document.getElementById('panel-with-session').style.display = 'block';
+  const name = fbUsername || user.email.split('@')[0];
+  document.getElementById('fb-display-name').textContent = name.toUpperCase();
+  document.getElementById('fb-display-email').textContent = user.email;
+  document.getElementById('fb-av-letter').textContent = name[0].toUpperCase();
+}
+
+function showPanelNoSession() {
+  document.getElementById('panel-with-session').style.display = 'none';
+  document.getElementById('panel-no-session').style.display = 'block';
+}
+
+function openRulesModal(){ document.getElementById('rules-modal').classList.add('show'); }
+function closeRulesModal(){ document.getElementById('rules-modal').classList.remove('show'); }
+
+async function fbDoLogin() {
+  const email = document.getElementById('fb-email').value.trim();
+  const pass  = document.getElementById('fb-pass').value;
+  const errEl = document.getElementById('fb-err');
+  const btn   = document.getElementById('btn-fb-login');
+  if (!email || !pass) { errEl.textContent = t('auth.need_fields'); return; }
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = t('auth.signing_in');
+  try {
+    await auth.signInWithEmailAndPassword(email, pass);
+    // onAuthStateChanged will handle the rest
+  } catch(e) {
+    const msgs = {
+      'auth/wrong-password':t('auth.wrong_password'),
+      'auth/user-not-found':t('auth.user_not_found'),
+      'auth/invalid-email':t('auth.invalid_email'),
+      'auth/too-many-requests':t('auth.too_many')
+    };
+    errEl.textContent = msgs[e.code] || t('auth.login_error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t('auth.btn_signin');
+  }
+}
+
+async function fbDoRegister() {
+  const email = document.getElementById('fb-email').value.trim();
+  const pass  = document.getElementById('fb-pass').value;
+  const errEl = document.getElementById('fb-err');
+  if (!email || !pass) { errEl.textContent = t('auth.need_fields'); return; }
+  if (pass.length < 6) { errEl.textContent = t('auth.pass_short'); return; }
+  errEl.textContent = '';
+  try {
+    const cred = await auth.createUserWithEmailAndPassword(email, pass);
+    const uname = email.split('@')[0];
+    await db.collection('users').doc(cred.user.uid).set({ username: uname, email, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  } catch(e) {
+    const msgs = {
+      'auth/email-already-in-use':t('auth.email_in_use'),
+      'auth/invalid-email':t('auth.invalid_email'),
+      'auth/weak-password':t('auth.weak_password')
+    };
+    errEl.textContent = msgs[e.code] || t('auth.register_error');
+  }
+}
+
+async function fbDoLogout() {
+  await auth.signOut();
+}
+
+// ─── Entrar al lobby con Firebase ───────────────────────────────────
+function loginWithFirebase() {
+  if (!fbCurrentUser) return;
+  myName = fbUsername || fbCurrentUser.email.split('@')[0];
+  initLobby();
+}
+
+// ─── Entrar al lobby local (invitado) ────────────────────────────────
+function loginLocal() {
+  const inp = document.getElementById('player-name-inp');
+  if (inp.value.trim()) myName = inp.value.trim();
+  else myName = t('guest.default');
+  initLobby();
+}
+
+// Alias para compatibilidad interna
+function login() { loginLocal(); }
+
+// ─────────────────────────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────────────────────────
+
+// ─────────────────────────────────────────────────────────────────────
+// IDIOMA (ES / EN) — sincronizado con index.html mediante localStorage 'selectedLanguage'
+// Los textos en español se capturan del propio HTML; aquí solo se añaden las traducciones al inglés
+// y los textos que genera el juego.
+// ─────────────────────────────────────────────────────────────────────
+const I18N = { es: {"sel.title": "Selecciona tus 5 cartas para añadirlas a tu mazo de vida", "music.title": "MÚSICA", "music.click": "Clic para activar", "combo.ALTA": "Carta Alta", "combo.PAR": "Pareja", "combo.DPAR": "Doble Pareja", "combo.TRIO": "Trío", "combo.COLOR": "Color (Flush)", "combo.FULL": "Full House", "combo.POKER": "Póker (x4)", "combo.ESC_S": "Escalera ⭐", "combo.ESC_C": "Straight Flush", "sala.lit": "Literatura", "sala.cin": "Cine", "sala.ani": "Animación", "sala.ope": "Ópera & Conciertos", "sala.tea": "Teatro & Musicales", "sala.ser": "Series", "sala.anim": "Anime", "sala.doc": "Documentales", "ai.facil": "Fácil", "ai.normal": "Normal", "ai.pro": "Pro", "log.room_full": "Sala llena", "log.start_first": "Primero inicia una partida", "log.restarted": "Partida reiniciada", "log.hand_full": "Mano llena", "log.ai_no_cards": "IA sin cartas", "confirm.restart": "Se terminará la partida actual y se reiniciará con la misma configuración.", "confirm.leave": "¿Quieres abandonar la partida y volver al menú principal?", "auth.need_fields": "Introduce correo y contraseña.", "auth.signing_in": "Iniciando sesión...", "auth.btn_signin": "INICIAR SESIÓN", "auth.wrong_password": "Contraseña incorrecta.", "auth.user_not_found": "No existe ese usuario.", "auth.invalid_email": "Correo no válido.", "auth.too_many": "Demasiados intentos. Espera un momento.", "auth.login_error": "Error al iniciar sesión.", "auth.pass_short": "La contraseña debe tener al menos 6 caracteres.", "auth.email_in_use": "Ese correo ya está registrado.", "auth.weak_password": "Contraseña demasiado débil.", "auth.register_error": "Error al registrarse.", "guest.default": "Jugador", "local.default": "Local", "global.sign_in": "Inicia sesión para ver jugadores globales.", "global.count_one": "{n} jugador encontrado", "global.count_many": "{n} jugadores encontrados", "global.none": "Sin jugadores en línea. Usa Local.", "global.error": "Error al cargar jugadores. Usa Local.", "friends.sign_in": "Inicia sesión para ver tus amigos.", "friends.count_one": "{n} amigo en línea", "friends.count_many": "{n} amigos en línea", "friends.none_added": "No tienes amigos añadidos aún.", "friends.none_online": "No tienes amigos en línea ahora.", "friends.error": "Error al cargar amigos.", "player.added": "Añadido", "player.full": "Sala llena", "player.add": "+ Añadir", "tag.ai": "🤖 IA {level}", "tag.local": "📱 Local", "tag.online": "🌐 Online", "tag.ready": "Listo", "sel.count": "{n} / 5 CARTAS", "game.turn": "Turno: {name}", "contra.wins_with": "<strong style=\"color:#fbbf24;\">{opp}</strong> gana con <strong style=\"color:#60a5fa;\">{combo}</strong>. Haz clic en una de sus cartas para <strong style=\"color:#93c5fd;\">anularla</strong> y robarle la victoria.", "contra.cards_of": "Cartas de {opp}", "contra.remaining": "💎 Cartas Contra Juego restantes: <strong style=\"color:#60a5fa;\">{n}</strong>", "contra.card_title": "Haz clic para anular esta carta", "round.contra_title": "¡Contra Juego activado!", "round.for": "Ronda para {name}", "round.contra_body": "{name} revierte la victoria con Contra Juego 💎", "round.wins_with": "Gana con {combo}", "final.line": "{cards} cartas ({stars}⭐)", "hist.won": "Ganó", "hist.played": "Jugó", "hist.with": "con", "hist.lost": "perdió", "hist.round": "Ronda {n}", "hist.rounds_one": "{n} ronda jugada", "hist.rounds_many": "{n} rondas jugadas", "hist.leader": "Líder: {name} ({n}✓)", "hist.top_combo": "Combo top: {combo}"}, en: {"music.playpause": "Play/Pause", "music.volume": "VOLUME", "music.title": "MUSIC", "music.click": "Click to play", "notif.continue": "Continue", "life.title": "LIFE DECK (LIFE DESK)", "life.hint": "Click a card to move it to your hand when you have room.", "common.close": "CLOSE", "rules.title": "📖 STORYCARD DUEL RULES", "rules.order_title": "⚖️ Evaluation order of each hand:", "rules.order_body": "1. <span style=\"color:var(--teal);font-family:'Cinzel',serif;\">Color (Theme/Room)</span> — The color/theme of the cards (the room they belong to) is evaluated first.<br>2. <span style=\"color:var(--gold);font-family:'Cinzel',serif;\">Stars ⭐</span> — Stars are taken into account afterwards.<br><em style=\"color:var(--muted);\">Always in this order: color first, then stars.</em>", "rules.stars_title": "⭐ Star scoring:", "rules.stars_body": "Stars <strong style=\"color:var(--gold);\">only score if they are part of a valid hand combo</strong> (Pair, Three of a Kind, Full House, etc.).<br>If a card does not belong to any combo — for example in <em>High Card</em> — <strong style=\"color:var(--red);\">its stars do not score</strong>.", "rules.sf": "<strong>🃏 Straight Flush:</strong> 5 cards from the <span style=\"color:var(--teal)\">same room</span> with <span style=\"color:var(--gold)\">consecutive stars</span>. The highest combo.", "rules.straight": "<strong>🃏 Straight ⭐:</strong> 5 cards with <span style=\"color:var(--gold)\">consecutive stars</span>, regardless of the room.", "rules.four": "<strong>🃏 Four of a Kind (×4):</strong> 4 cards with the <span style=\"color:var(--gold)\">same ⭐ value</span> or 4 cards from the <span style=\"color:var(--teal)\">same room</span>.", "rules.full": "<strong>🃏 Full House:</strong> 3 cards of one value + 2 cards of a different value, or an equivalent combination by rooms.", "rules.flush": "<strong>🃏 Flush:</strong> 5 cards from the <span style=\"color:var(--teal)\">same room</span>, no consecutive stars needed.", "rules.three": "<strong>🃏 Three of a Kind:</strong> 3 cards with the <span style=\"color:var(--gold)\">same ⭐ value</span> or 3 cards from the <span style=\"color:var(--teal)\">same room</span>.", "rules.twopair": "<strong>🃏 Two Pair:</strong> 2 cards of one value + 2 cards of a <em>different</em> value (two different pairs).", "rules.pair": "<strong>🃏 Pair:</strong> 2 cards with the <span style=\"color:var(--gold)\">same ⭐ value</span> or 2 cards from the <span style=\"color:var(--teal)\">same room</span>.", "rules.high": "<strong>🃏 High Card:</strong> No combo at all. The card with the highest star wins. <span style=\"color:var(--red);font-size:.68rem;\">Stars do not add points in this case.</span>", "rules.life_title": "⭐ Life Deck (LIFE DESK):", "rules.life_body": "Each player has a deck of 5 special cards selected at the start. You can add a card from the LIFE DESK to your hand when you have room (up to 6 cards). These cards can improve your combo: for example, if you have a <em>Pair</em> and add a LIFE DESK card of the same value or room, the combo will rise to <em>Three of a Kind</em>.", "rules.contra_title": "💎 Counter Play Deck:", "rules.contra_body": "You have <strong style=\"color:#60a5fa;\">5 diamond wildcards</strong> available during the match.<br>When the rival is about to win a hand, the Counter Play option is <strong style=\"color:#93c5fd;\">activated automatically</strong>.<br>Click one of the rival's cards to <strong style=\"color:#60a5fa;\">cancel it and steal the victory</strong> in that round.<br><em style=\"color:var(--muted);\">Each use consumes one 💎 card. When all 5 are used up, you can no longer counter.</em>", "hist.title": "📜 Round History", "hist.empty": "No rounds have been played yet.", "login.no_session": "Not signed in", "login.no_session_sub": "Sign in to continue", "login.email_ph": "Email", "login.pass_ph": "Password", "login.signin": "SIGN IN", "login.register": "Don't have an account? Sign up", "login.or_guest": "or play without an account", "login.guest": "Guest Player", "login.guest_sub": "Local game session", "login.name_ph": "Your duelist name...", "login.enter": "ENTER THE DUEL", "session.lobby": "GO TO LOBBY", "session.switch": "Switch account", "session.verifying": "Verifying session...", "menu.rules": "RULES", "lobby.players": "PLAYERS", "lobby.room": "GAME ROOM", "lobby.you_host": "You (host)", "lobby.empty_slot": "Empty slot", "lobby.add_player_sub": "Add a player", "lobby.add_player": "ADD PLAYER", "tab.global": "🔀 Global", "tab.friends": "👥 Friends", "tab.local": "📱 Local", "lobby.refresh": "Refresh", "lobby.global_zero": "0 players found", "lobby.global_empty": "No players. Use Local.", "lobby.friends_zero": "0 friends online", "lobby.friends_empty": "You have no friends online.", "lobby.local_ph": "Local player's name...", "lobby.add": "ADD", "lobby.ai_diff": "Local AI difficulty", "ai.facil": "Easy", "ai.normal": "Normal", "ai.pro": "Pro", "lobby.add_bot": "+ ADD MUSICAL AI BOT", "lobby.start": "START GAME!", "sel.title": "Select your 5 cards to add them to your life deck", "sel.to_board": "GO TO THE BOARD", "sel.count": "{n} / 5 CARDS", "game.turn_ph": "Turn...", "game.restart": "RESTART", "game.history": "HISTORY", "game.leave": "LEAVE", "game.central_deck": "Central Deck: the game ends when it runs out", "game.round_empty": "Play your hand to start the round", "game.life_deck": "Life Deck (Life Desk)", "game.life_label": "LIFE", "game.contra_title": "Counter Play Deck — Activates when the rival is about to win", "game.contra_label": "COUNTER<br>PLAY", "game.won_cards": "Won cards", "game.play": "PLAY HAND", "game.turn": "Turn: {name}", "over.victory": "VICTORY!", "over.back": "BACK TO LOBBY", "contra.badge": "💎 COUNTER PLAY", "contra.title": "THE RIVAL IS ABOUT TO WIN!", "contra.subtitle": "You can use a <strong style=\"color:#60a5fa;\">Counter Play</strong> card to cancel their victory and win this hand yourself.", "contra.opp_label": "Rival's cards", "contra.skip": "Let the rival win", "contra.wins_with": "<strong style=\"color:#fbbf24;\">{opp}</strong> wins with <strong style=\"color:#60a5fa;\">{combo}</strong>. Click one of their cards to <strong style=\"color:#93c5fd;\">cancel it</strong> and steal the victory.", "contra.cards_of": "{opp}'s cards", "contra.remaining": "💎 Counter Play cards left: <strong style=\"color:#60a5fa;\">{n}</strong>", "contra.card_title": "Click to cancel this card", "combo.ALTA": "High Card", "combo.PAR": "Pair", "combo.DPAR": "Two Pair", "combo.TRIO": "Three of a Kind", "combo.COLOR": "Flush", "combo.FULL": "Full House", "combo.POKER": "Four of a Kind", "combo.ESC_S": "Straight ⭐", "combo.ESC_C": "Straight Flush", "sala.lit": "Literature", "sala.cin": "Cinema", "sala.ani": "Animation", "sala.ope": "Opera & Concerts", "sala.tea": "Theater & Musicals", "sala.ser": "Series", "sala.anim": "Anime", "sala.doc": "Documentaries", "log.room_full": "Room full", "log.start_first": "Start a match first", "log.restarted": "Match restarted", "log.hand_full": "Hand full", "log.ai_no_cards": "AI has no cards", "confirm.restart": "The current match will end and restart with the same settings.", "confirm.leave": "Do you want to leave the match and return to the main menu?", "auth.need_fields": "Enter your email and password.", "auth.signing_in": "Signing in...", "auth.btn_signin": "SIGN IN", "auth.wrong_password": "Wrong password.", "auth.user_not_found": "That user does not exist.", "auth.invalid_email": "Invalid email.", "auth.too_many": "Too many attempts. Please wait a moment.", "auth.login_error": "Sign-in error.", "auth.pass_short": "The password must be at least 6 characters long.", "auth.email_in_use": "That email is already registered.", "auth.weak_password": "Password too weak.", "auth.register_error": "Sign-up error.", "guest.default": "Player", "local.default": "Local", "global.sign_in": "Sign in to see global players.", "global.count_one": "{n} player found", "global.count_many": "{n} players found", "global.none": "No players online. Use Local.", "global.error": "Error loading players. Use Local.", "friends.sign_in": "Sign in to see your friends.", "friends.count_one": "{n} friend online", "friends.count_many": "{n} friends online", "friends.none_added": "You haven't added any friends yet.", "friends.none_online": "You have no friends online right now.", "friends.error": "Error loading friends.", "player.added": "Added", "player.full": "Room full", "player.add": "+ Add", "tag.ai": "🤖 AI {level}", "tag.local": "📱 Local", "tag.online": "🌐 Online", "tag.ready": "Ready", "round.contra_title": "Counter Play activated!", "round.for": "Round for {name}", "round.contra_body": "{name} reverses the victory with Counter Play 💎", "round.wins_with": "Wins with {combo}", "final.line": "{cards} cards ({stars}⭐)", "hist.won": "Won", "hist.played": "Played", "hist.with": "with", "hist.lost": "lost", "hist.round": "Round {n}", "hist.rounds_one": "{n} round played", "hist.rounds_many": "{n} rounds played", "hist.leader": "Leader: {name} ({n}✓)", "hist.top_combo": "Top combo: {combo}"} };
+const CARD_EN = {"5": ["The Language of the World", "When you stop looking for signs...", "ADVENTURE"], "21": ["The Inheritance of Oblivion", "Remembering is the bravest act of resistance...", "MAGICAL REALISM"], "7": ["The All-Seeing Eye", "True surveillance begins when we learn to...", "DYSTOPIA"], "8": ["The Noise of Consciousness", "True peace is not found by silencing the...", "PSYCHOLOGICAL"], "17": ["The Conversion", "I wasn't cured...", "PHILOSOPHICAL FICTION"], "18": ["The Invisible Scar", "Some wounds don't bleed...", "DRAMA"], "22": ["The Lord of Madmen and Sages", "The greatest madness is to see things as they...", "CLASSIC ADVENTURE"], "23": ["The Long Return to Ithaca", "The journey is the destination...", "EPIC ADVENTURE"], "24": ["Love and Conveniences", "It is a truth universally acknowledged that...", "ROMANTIC COMEDY"], "13": ["Dangerous Times", "In dangerous times...", "ACTION THRILLER"], "14": ["The Lost Timeline", "When you change one moment...", "SCIENCE FICTION"], "15": ["Library of Horizons", "Every book is a door...", "FANTASY"], "16": ["Wings of Freedom", "To fly is to refuse the ground others have...", "BIOGRAPHICAL DRAMA"], "19": ["The Chosen One", "Being chosen is not a gift...", "EPIC FANTASY"], "20": ["The Empire of Thunder", "Power is silence wearing a crown of noise...", "HISTORICAL EPIC"], "27": ["Seed of Light", "Even in the deepest darkness...", "POST-APOCALYPTIC"], "28": ["The Destiny", "Destiny is not what happens to you...", "PHILOSOPHICAL THRILLER"], "29": ["The Scream in Space", "In space, no one can hear you scream...", "SCIENCE FICTION HORROR"], "200": ["A Funny Jungle", "The jungle is funnier when you stop being...", "ANIMATED COMEDY"], "201": ["Wake Up My Constellation", "Every star is someone who decided to shine...", "ANIMATED ADVENTURE"], "202": ["The Adventure of Your Life", "The greatest adventure is the one you almost...", "ANIMATED MUSICAL"], "203": ["Paper Heartbeats", "A letter written with love outlives the hand...", "ANIMATED DRAMA"], "204": ["What Happened! My World is Brilliant Chaos", "Chaos is just order waiting to be discovered...", "ANIMATED COMEDY"], "205": ["Toy Partners", "A true friend is someone who stays when...", "ANIMATED ADVENTURE"], "206": ["The Inner Layer", "Beneath every exterior...", "ANIMATED DRAMA"], "1": ["The 9th Symphony of the World", "Music is the universal language that...", "CLASSICAL MUSIC"], "2": ["To Love Eternally", "Love that defies death is the only love worth...", "ROMANTIC OPERA"], "100": ["Living in a Sigh", "Every breath is a small death and a small...", "LYRICAL DRAMA"], "101": ["The Clock of Nature", "The seasons do not hurry...", "NATURE DOCUMENTARY"], "102": ["Where the Night Dies", "There is a moment just before dawn when...", "NOIR THRILLER"], "103": ["Symphony of the Royal Gardens", "Beauty is order...", "PERIOD DRAMA"], "104": ["The Bird Without a Cage", "Freedom is not the absence of walls...", "INSPIRATIONAL DRAMA"], "300": ["The Echo of Freedom", "Freedom is not given...", "MUSICAL DRAMA"], "301": ["The Angel of Music", "Every great voice needs a ghost...", "GOTHIC MUSICAL"], "302": ["The Story Thief", "A story stolen is a story that still lives...", "FANTASY THRILLER"], "303": ["The Glitter of Sin", "Vice wears the most beautiful clothes...", "NOIR MUSICAL"], "304": ["No More Day Than Today", "The only day you truly own is now...", "CONTEMPORARY MUSICAL"], "305": ["A Forbidden Summer", "Some summers are carved into you forever...", "COMING-OF-AGE DRAMA"], "306": ["The Flight of Two Worlds", "Between two worlds there is always a wind...", "CROSS-CULTURAL DRAMA"], "400": ["Frost Song", "The north remembers...", "FANTASY EPIC"], "401": ["The Lighthouse Club", "Some lights shine for those who have no map...", "MYSTERY DRAMA"], "402": ["The Price of Land", "The earth does not belong to us...", "SOCIAL DRAMA"], "403": ["Albion Heritage", "What a nation remembers is what a nation...", "HISTORICAL DRAMA"], "404": ["The Game Has Begun", "In the game of power...", "POLITICAL THRILLER"], "405": ["The Fountain of Good Times", "Good times do not vanish...", "NOSTALGIC COMEDY"], "406": ["The Stellar Girl", "True honor is not about always fulfilling a...", "SCIENCE FICTION DRAMA"], "25": ["Faceless", "A mask that has been worn too long stops...", "SUPERNATURAL ANIME"], "500": ["The Oath of the Walls", "The walls are not a prison...", "ACTION ANIME"], "501": ["Blood Lotus", "Even the most beautiful flower grows from the...", "MARTIAL ARTS ANIME"], "502": ["Towards Dawn", "The darkest moment is always the one just...", "ADVENTURE ANIME"], "503": ["Blue Bird", "Happiness is not a place you arrive at...", "EMOTIONAL ANIME"], "504": ["The Charge of the Hero", "Every day is the day that could be the last...", "SHONEN ANIME"], "505": ["The Wheel of Shadows", "Light casts shadows...", "SUPERNATURAL ANIME"], "600": ["Planet Earth", "We did not inherit the earth from our...", "NATURE DOCUMENTARY"], "601": ["The Ice Dance", "In the coldest places on earth...", "POLAR DOCUMENTARY"], "602": ["The Needle of Silence", "The true summit is not the peak of the...", "EXTREME ADVENTURE"], "604": ["Shadows in the Crystal", "An undercover mission in Japan that revealed...", "ACTIVISM DOCUMENTARY"], "605": ["The Silent Algorithm", "The most dangerous algorithm is the one you...", "DIGITAL ACTIVISM"], "606": ["User Generated Content Theme", "User Generated Content...", "COMMUNITY"]};   // id → [título, frase corta, categoría] en inglés
+
+function getLang(){ return localStorage.getItem('selectedLanguage') === 'en' ? 'en' : 'es'; }
+function t(key, vars){
+  let str = (I18N[getLang()] || {})[key];
+  if (str === undefined) str = I18N.es[key];
+  if (str === undefined) return key;
+  if (vars) str = str.replace(/\{(\w+)\}/g, (m,k) => vars[k] !== undefined ? vars[k] : m);
+  return str;
+}
+function salaLabel(id){ return t('sala.' + id); }
+function cardTitle(c){ const e = getLang()==='en' && CARD_EN[c.id]; return e ? e[0] : c.t; }
+function cardSyn(c){ const e = getLang()==='en' && CARD_EN[c.id]; return e ? e[1] : (c.s || ''); }
+function cardCat(c){ const e = getLang()==='en' && CARD_EN[c.id]; return e ? e[2] : c.c; }
+function comboName(id){ const c = COMBOS.find(x => x.id === id); return c ? c.name : id; }
+function playDescOf(p){ return p.lastPlayComboId ? comboName(p.lastPlayComboId) : (p.lastPlayDesc || ''); }
+
+let _i18nCaptured = false;
+function captureSpanishDefaults(){
+  if (_i18nCaptured) return; _i18nCaptured = true;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in I18N.es)) I18N.es[k] = el.textContent.trim(); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (!(k in I18N.es)) I18N.es[k] = el.innerHTML.trim().replace(/\s+/g,' '); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (!(k in I18N.es)) I18N.es[k] = el.getAttribute('placeholder') || ''; });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { const k = el.dataset.i18nTitle; if (!(k in I18N.es)) I18N.es[k] = el.getAttribute('title') || ''; });
+}
+
+function applyLang(){
+  captureSpanishDefaults();
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.dataset.i18nTitle)); });
+
+  // Botón de idioma del menú principal: muestra el idioma al que se cambiará
+  const lb = document.getElementById('btn-lang');
+  if (lb) { lb.textContent = lang === 'es' ? '🌐 English' : '🌐 Español'; lb.title = lang === 'es' ? 'Switch to English' : 'Cambiar a Español'; }
+
+  try { updateMusicUI(bgM.playing); } catch(e) {}
+
+  // Vuelve a pintar lo que genera el juego, según la pantalla activa
+  const active = id => { const e = document.getElementById(id); return !!(e && e.classList.contains('active')); };
+  const shown  = id => { const e = document.getElementById(id); return !!(e && e.classList.contains('show')); };
+  // Cada refresco va por separado: si uno falla, los demás se siguen actualizando
+  const safe = fn => { try { fn(); } catch(e) { console.warn('applyLang refresh:', e); } };
+  if (active('sc-lobby'))  safe(() => { renderLobby(); if (currentAddTab === 'global') searchGlobal(); else if (currentAddTab === 'amigos') searchAmigos(); });
+  if (active('sc-select')) safe(() => { renderSalaTabs(); renderCardsGrid(); updSelCount(); });
+  if (active('sc-game'))   safe(() => { renderBoard(); updTurn(); });
+  if (active('sc-gameover') && G._finalRes) safe(() => renderFinalStats(G._finalRes));
+  if (shown('hist-modal'))     safe(() => renderHistory());
+  if (shown('life-modal'))     safe(() => renderLifeTray());
+  if (shown('contra-overlay') && G.pendingContra) safe(() => showContraOverlay(G.pendingContra.w));
+}
+
+function toggleLanguage(){
+  localStorage.setItem('selectedLanguage', getLang() === 'es' ? 'en' : 'es');
+  applyLang();
+}
+// Si el idioma cambia desde index.html en otra pestaña
+window.addEventListener('storage', e => { if (e.key === 'selectedLanguage') applyLang(); });
+
+const SALAS=[
+  {id:'lit',name:'Literatura',icon:'📚',grad:'linear-gradient(135deg,#7c3aed,#4c1d95)',color:'#a78bfa',cards:[{id:5,t:'El lenguaje del mundo',s:'Cuando dejas de buscar señales...',c:'AVENTURA'},{id:21,t:'La herencia del olvido',s:'Recordar es el acto más valiente...',c:'REALISMO MÁGICO'},{id:7,t:'El ojo que todo lo ve',s:'La verdadera vigilancia...',c:'DISTOPÍA'},{id:8,t:'El ruido de la conciencia',s:'La paz nace cuando el ruido...',c:'PSICOLÓGICA'},{id:17,t:'La conversión',s:'No me curé, me convertí...',c:'FILOSÓFICA'},{id:18,t:'La cicatriz invisible',s:'Escuchar la herida...',c:'GÓTICO'},{id:22,t:'El Señor de los locos',s:'Entre molinos o soldados...',c:'SATÍRICA'},{id:23,t:'El largo regreso',s:'Ítaca no es llegar...',c:'ÉPICA'},{id:24,t:'Amor y conveniencias',s:'Donde el patio respira...',c:'ROMANCE'}]},
+  {id:'cin',name:'Cine',icon:'🎬',grad:'linear-gradient(135deg,#dc2626,#7f1d1d)',color:'#f87171',cards:[{id:13,t:'Tiempos peligrosos',s:'Cuando la oscuridad se vuelve ley...',c:'CRIMEN'},{id:14,t:'La línea temporal',s:'Se pueden borrar los registros...',c:'FICCIÓN FUTURISTA'},{id:15,t:'Biblioteca de horizontes',s:'El horizonte es el índice...',c:'CIENCIA FICCIÓN'},{id:16,t:'Alas de libertad',s:'Incluso entre muros...',c:'PENITENCIARIO'},{id:19,t:'El Elegido',s:'Edita el mundo con cuidado.',c:'CIENCIA FICCIÓN'},{id:20,t:'El imperio del trueno',s:'El poder se mide...',c:'POST-APOCALÍPTICA'},{id:27,t:'Semilla de luz',s:'El verdadero hogar...',c:'SCI-FI FAMILIAR'},{id:28,t:'El Destino',s:'No somos llaves...',c:'ÓPERA ESPACIAL'},{id:29,t:'El grito en el espacio',s:'En el vacío, algunos gritos...',c:'SCI-FI/TERROR'}]},
+  {id:'ani',name:'Animación',icon:'🎨',grad:'linear-gradient(135deg,#f97316,#c2410c)',color:'#fb923c',cards:[{id:200,t:'Una jungla divertida',s:'La verdadera paz...',c:'MUSICAL'},{id:201,t:'Despierta mi constelación',s:'La ausencia de luz propia...',c:'MUSICAL'},{id:202,t:'La aventura de tu vida',s:'La aventura comienza...',c:'MUSICAL'},{id:203,t:'Latidos de papel',s:'El amor verdadero...',c:'MUSICAL'},{id:204,t:'¡Qué pasó!',s:'El caos bien afinado...',c:'COMEDIA MUSICAL'},{id:205,t:'Compañeros de juguete',s:'Atrévete a salir...',c:'MUSICAL'},{id:206,t:'La capa interior',s:'La verdadera fuerza...',c:'ACCIÓN FAMILIAR'}]},
+  {id:'ope',name:'Ópera & Conciertos',icon:'🎭',grad:'linear-gradient(135deg,#d97706,#78350f)',color:'#fbbf24',cards:[{id:1,t:'La novena sinfonía',s:'La inspiración nace...',c:'CLÁSICA'},{id:2,t:'Amar eternamente',s:'Hay amores tan profundos...',c:'ÓPERA'},{id:100,t:'Vivir en un suspiro',s:'Que ese suspiro contenga...',c:'ÓPERA'},{id:101,t:'El reloj de la naturaleza',s:'Un solo corazón valiente...',c:'BARROCO'},{id:102,t:'Donde muere la noche',s:'Una sola alma puede...',c:'ÓPERA'},{id:103,t:'Sinfonía de los jardines',s:'La melodía más bella...',c:'GUITARRA'},{id:104,t:'El Ave sin jaula',s:'Amar de verdad es admirar...',c:'ÓPERA'}]},
+  {id:'tea',name:'Teatro & Musicales',icon:'🎪',grad:'linear-gradient(135deg,#db2777,#831843)',color:'#f472b6',cards:[{id:300,t:'El eco de la libertad',s:'El eco de la libertad...',c:'ÉPICO'},{id:301,t:'El ángel de la música',s:'Tu verdadera voz...',c:'GÓTICO'},{id:302,t:'El ladrón de historias',s:'Una historia no puede...',c:'AVENTURA'},{id:303,t:'El brillo del pecado',s:'A veces, la caída...',c:'JAZZ'},{id:304,t:'Sin más día que hoy',s:'La verdadera resistencia...',c:'CONTEMPORÁNEO'},{id:305,t:'Un verano prohibido',s:'Donde el odio dibuja...',c:'CLÁSICO'},{id:306,t:'El vuelo de dos mundos',s:'Para encontrar tu canción...',c:'FANTÁSTICO'}]},
+  {id:'ser',name:'Series',icon:'📺',grad:'linear-gradient(135deg,#2563eb,#1e3a8a)',color:'#60a5fa',cards:[{id:400,t:'Canto de Escarcha',s:'En el invierno más oscuro...',c:'FANTASÍA ÉPICA'},{id:401,t:'El club del faro',s:'En el puerto más oscuro...',c:'SCI-FI HORROR'},{id:402,t:'El precio de la tierra',s:'Incluso la noche más oscura...',c:'DRAMA CRIMINAL'},{id:403,t:'Albion Heritage',s:'El legado que heredamos...',c:'COMEDIA'},{id:404,t:'El juego ha comenzado',s:'Incluso en el mayor caos...',c:'MISTERIO'},{id:405,t:'La fuente de buenos tiempos',s:'En el caos de la amistad...',c:'SITCOM'},{id:406,t:'La niña estelar',s:'El verdadero honor...',c:'SPACE WESTERN'}]},
+  {id:'anim',name:'Anime',icon:'⚡',grad:'linear-gradient(135deg,#f59e0b,#78350f)',color:'#fde68a',cards:[{id:25,t:'Sin rostro',s:'Recordar quién eres...',c:'FANTASÍA'},{id:500,t:'El juramento murallas',s:'Que tus sueños sean...',c:'SHOUNEN'},{id:501,t:'Loto de sangre',s:'La fuerza más grande...',c:'SHOUNEN'},{id:502,t:'Rumbo al amanecer',s:'Hasta la noche más profunda...',c:'SHOUNEN'},{id:503,t:'Blue Bird',s:'Lo que te hace sentir...',c:'SHOUNEN'},{id:504,t:'The Day',s:'Lo que se pone a prueba...',c:'SUPERHÉROES'},{id:505,t:'La rueda de sombras',s:'Para que la luz pueda...',c:'SUPERNATURAL'}]},
+  {id:'doc',name:'Documentales',icon:'🌍',grad:'linear-gradient(135deg,#16a34a,#14532d)',color:'#4ade80',cards:[{id:600,t:'Planeta tierra',s:'Observar la Tierra es...',c:'NATURALEZA'},{id:601,t:'Baile de hielo',s:'Incluso en el hielo...',c:'WILDLIFE'},{id:602,t:'La aguja del silencio',s:'La verdadera cumbre...',c:'AVENTURA'},{id:604,t:'Sombras en el cristal',s:'La verdad, como el océano...',c:'ACTIVISMO'},{id:605,t:'El algoritmo silencioso',s:'No dejes que un algoritmo...',c:'TECNOLOGÍA'},{id:606,t:'User Generated Content',s:'La comunidad que crea...',c:'SOCIAL'}]}
+];
+
+const COMBOS=[
+  {id:'ALTA',get name(){return t('combo.'+this.id);},pts:0},{id:'PAR',get name(){return t('combo.'+this.id);},pts:100},{id:'DPAR',get name(){return t('combo.'+this.id);},pts:300},{id:'TRIO',get name(){return t('combo.'+this.id);},pts:600},{id:'COLOR',get name(){return t('combo.'+this.id);},pts:1000},{id:'FULL',get name(){return t('combo.'+this.id);},pts:1500},{id:'POKER',get name(){return t('combo.'+this.id);},pts:2500},{id:'ESC_S',get name(){return t('combo.'+this.id);},pts:4000},{id:'ESC_C',get name(){return t('combo.'+this.id);},pts:6000}
+];
+
+let G={players:[],centralDeck:[],wonPiles:[],roundPlays:[],curIdx:0,roundPhase:'play',roundNum:1,pending:[],salIdx:0,history:[],aiToken:0,contraJuego:5,pendingContra:null};
+let myName="Jugador", myDeck=[];
+let maxPlayers = 2;
+let currentAddTab = 'global';
+let selectedAIDifficulty = 'facil';
+
+// ─────────────────────────────────────────────────────────────────────
+// UTILS
+// ─────────────────────────────────────────────────────────────────────
+function S(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function getStars(c){return (c.id % 5) + 1;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+function showLog(m){const e=document.getElementById('glog');e.textContent=m;e.classList.remove('hid');setTimeout(()=>e.classList.add('hid'),2000);}
+const PLAYER_COLORS=['#2dd4bf','#f59e0b','#ef4444','#a78bfa'];
+
+function setAIDifficulty(level){
+  selectedAIDifficulty = level;
+  ['facil','normal','pro'].forEach(id=>{
+    const el = document.getElementById('ai-diff-'+id);
+    if(el) el.classList.toggle('sel', id===level);
+  });
+  // Actualizar dificultad de bots ya añadidos al lobby
+  G.players.forEach(p => { if(p.isAI) p.aiDifficulty = level; });
+  renderLobby();
+}
+function getAIDifficultyLabel(level){ return t('ai.' + (['facil','normal','pro'].includes(level) ? level : 'normal')); }
+
+// ─────────────────────────────────────────────────────────────────────
+// LOBBY LOGIC
+// ─────────────────────────────────────────────────────────────────────
+function initLobby() {
+  G.players = [{ name: myName, isAI: false, color: PLAYER_COLORS[0] }];
+  document.getElementById('my-name-lobby').textContent = myName;
+  document.getElementById('user-display-name').textContent = myName.toUpperCase();
+  document.getElementById('host-avatar').textContent = myName[0].toUpperCase();
+  maxPlayers = 2;
+  setAIDifficulty('facil');
+  setPlayerCount(2, document.getElementById('pc-2'));
+  switchAddTab('global');
+  renderLobby();
+  S('sc-lobby');
+  // Iniciar música de ambiente si no está ya sonando
+  if(!bgM.playing){
+    setTimeout(()=>{ bgM.playing=true; bgStartLoop(); updateMusicUI(true); spawnMusicNotes(); }, 400);
+  }
+  // Set presence in Firestore if logged in
+  if (fbCurrentUser) {
+    setUserOnline();
+    searchGlobal();
+  }
+}
+
+function setPlayerCount(n, btn) {
+  maxPlayers = n;
+  document.querySelectorAll('.cnt-pill').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  // Trim excess players if needed
+  if (G.players.length > n) G.players = G.players.slice(0, n);
+  renderLobby();
+}
+
+function switchAddTab(tab) {
+  currentAddTab = tab;
+  ['global','amigos','local'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('sel', t===tab);
+    document.getElementById('panel-'+t).style.display = t===tab ? 'block' : 'none';
+  });
+  if (tab === 'global') searchGlobal();
+  if (tab === 'amigos') searchAmigos();
+}
+
+// ─── Firestore: marcar online ────────────────────────────────────────
+async function setUserOnline() {
+  if (!fbCurrentUser) return;
+  try {
+    await db.collection('users').doc(fbCurrentUser.uid).set({
+      status: 'online',
+      lastSeen: firebase.firestore.FieldValue.serverTimestamp(),
+      username: fbUsername || fbCurrentUser.email.split('@')[0]
+    }, { merge: true });
+  } catch(e) { /* silently fail */ }
+}
+
+// ─── Búsqueda Global ─────────────────────────────────────────────────
+async function searchGlobal() {
+  const btn = document.getElementById('global-refresh-btn');
+  btn.classList.add('spinning');
+  const listEl   = document.getElementById('global-list');
+  const emptyEl  = document.getElementById('global-empty');
+  const countEl  = document.getElementById('global-count');
+  listEl.innerHTML = '';
+  emptyEl.style.display = 'none';
+
+  if (!fbCurrentUser) {
+    emptyEl.textContent = t('global.sign_in');
+    emptyEl.style.display = 'block';
+    countEl.textContent = t('global.count_many', {n:0});
+    btn.classList.remove('spinning');
+    return;
+  }
+
+  try {
+    // Look for users online in the last 5 minutes
+    const cutoff = new Date(Date.now() - 5 * 60 * 1000);
+    const snap = await db.collection('users')
+      .where('status', '==', 'online')
+      .limit(20)
+      .get();
+
+    const results = [];
+    snap.forEach(doc => {
+      if (doc.id !== fbCurrentUser.uid) {
+        const d = doc.data();
+        results.push({ uid: doc.id, username: d.username || '?', email: d.email || '' });
+      }
+    });
+
+    countEl.textContent = t(results.length === 1 ? 'global.count_one' : 'global.count_many', {n: results.length});
+
+    if (results.length === 0) {
+      emptyEl.textContent = t('global.none');
+      emptyEl.style.display = 'block';
+    } else {
+      results.forEach(u => {
+        const alreadyIn = G.players.some(p => p.fbUid === u.uid);
+        const full = G.players.length >= maxPlayers;
+        listEl.appendChild(buildPlayerSearchItem(u, alreadyIn, full, 'global'));
+      });
+    }
+  } catch(e) {
+    emptyEl.textContent = t('global.error');
+    emptyEl.style.display = 'block';
+  }
+  btn.classList.remove('spinning');
+}
+
+// ─── Búsqueda Amigos ─────────────────────────────────────────────────
+async function searchAmigos() {
+  const btn = document.getElementById('amigos-refresh-btn');
+  btn.classList.add('spinning');
+  const listEl   = document.getElementById('amigos-list');
+  const emptyEl  = document.getElementById('amigos-empty');
+  const countEl  = document.getElementById('amigos-count');
+  listEl.innerHTML = '';
+  emptyEl.style.display = 'none';
+
+  if (!fbCurrentUser) {
+    emptyEl.textContent = t('friends.sign_in');
+    emptyEl.style.display = 'block';
+    countEl.textContent = t('friends.count_many', {n:0});
+    btn.classList.remove('spinning');
+    return;
+  }
+
+  try {
+    // Get friends from user's friends subcollection
+    const friendsSnap = await db.collection('users').doc(fbCurrentUser.uid).collection('friends').get();
+    const friendUids = [];
+    friendsSnap.forEach(doc => friendUids.push(doc.id));
+
+    if (friendUids.length === 0) {
+      emptyEl.textContent = t('friends.none_added');
+      emptyEl.style.display = 'block';
+      countEl.textContent = t('friends.count_many', {n:0});
+      btn.classList.remove('spinning');
+      return;
+    }
+
+    // Check which friends are online
+    const onlineFriends = [];
+    for (const uid of friendUids.slice(0, 10)) {
+      const doc = await db.collection('users').doc(uid).get();
+      if (doc.exists) {
+        const d = doc.data();
+        if (d.status === 'online') {
+          onlineFriends.push({ uid, username: d.username || '?', email: d.email || '' });
+        }
+      }
+    }
+
+    countEl.textContent = t(onlineFriends.length === 1 ? 'friends.count_one' : 'friends.count_many', {n: onlineFriends.length});
+
+    if (onlineFriends.length === 0) {
+      emptyEl.textContent = t('friends.none_online');
+      emptyEl.style.display = 'block';
+    } else {
+      onlineFriends.forEach(u => {
+        const alreadyIn = G.players.some(p => p.fbUid === u.uid);
+        const full = G.players.length >= maxPlayers;
+        listEl.appendChild(buildPlayerSearchItem(u, alreadyIn, full, 'amigos'));
+      });
+    }
+  } catch(e) {
+    emptyEl.textContent = t('friends.error');
+    emptyEl.style.display = 'block';
+  }
+  btn.classList.remove('spinning');
+}
+
+function buildPlayerSearchItem(u, alreadyIn, full, tab) {
+  const div = document.createElement('div');
+  div.className = 'player-search-item';
+  const color = PLAYER_COLORS[G.players.length % PLAYER_COLORS.length];
+  div.innerHTML = `
+    <div class="online-dot"></div>
+    <div class="ps-av" style="background:${color}">${u.username[0].toUpperCase()}</div>
+    <div>
+      <div class="ps-name">${u.username.toUpperCase()}</div>
+      <div class="ps-sub">${u.email}</div>
+    </div>
+    <button class="ps-add-btn" ${(alreadyIn || full) ? 'disabled' : ''} onclick="addOnlinePlayer('${u.uid}','${u.username}','${tab}')">
+      ${alreadyIn ? t('player.added') : full ? t('player.full') : t('player.add')}
+    </button>`;
+  return div;
+}
+
+function addOnlinePlayer(uid, username, tab) {
+  if (G.players.length >= maxPlayers) { showLog(t('log.room_full')); return; }
+  const color = PLAYER_COLORS[G.players.length % PLAYER_COLORS.length];
+  G.players.push({ name: username, isAI: false, fbUid: uid, color });
+  renderLobby();
+  // Refresh tab to update button states
+  if (tab === 'global') searchGlobal();
+  if (tab === 'amigos') searchAmigos();
+}
+
+function addLocalPlayer() {
+  if (G.players.length >= maxPlayers) { showLog(t('log.room_full')); return; }
+  const inp = document.getElementById('local-name-inp');
+  const name = inp.value.trim() || (t('local.default') + ' ' + G.players.length);
+  const color = PLAYER_COLORS[G.players.length % PLAYER_COLORS.length];
+  G.players.push({ name, isAI: false, isLocal: true, color });
+  inp.value = '';
+  renderLobby();
+}
+
+function addBot() {
+  if (G.players.length >= maxPlayers) { showLog(t('log.room_full')); return; }
+  const botNames = ['Symphony AI','Lyric Bot','Melody AI'];
+  const n = botNames[G.players.length - 1] || ('Bot ' + G.players.length);
+  const color = PLAYER_COLORS[G.players.length % PLAYER_COLORS.length];
+  G.players.push({ name: n, isAI: true, color, aiDifficulty: selectedAIDifficulty });
+  renderLobby();
+}
+
+function removePlayer(idx) {
+  if (idx === 0) return; // can't remove host
+  G.players.splice(idx, 1);
+  renderLobby();
+}
+
+function renderLobby() {
+  const list = document.getElementById('opponents-list');
+  list.innerHTML = '';
+  G.players.forEach((p, i) => {
+    if (i === 0) return;
+    const div = document.createElement('div');
+    div.className = 'pslot on';
+    const tag = p.isAI ? t('tag.ai', {level: getAIDifficultyLabel(p.aiDifficulty || 'normal')}) : (p.isLocal ? t('tag.local') : t('tag.online'));
+    div.innerHTML = `
+      <div class="pslot-av" style="background:${p.color}">${p.name[0].toUpperCase()}</div>
+      <div>
+        <div class="pslot-name">${p.name.toUpperCase()}</div>
+        <div class="pslot-sub">${tag} · ${t('tag.ready')}</div>
+      </div>
+      <button class="rm-btn" onclick="removePlayer(${i})">✕</button>`;
+    list.appendChild(div);
+  });
+  // show/hide empty slot
+  const emptySlot = document.getElementById('empty-slot');
+  emptySlot.style.display = G.players.length < maxPlayers ? 'flex' : 'none';
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// SELECTION
+// ─────────────────────────────────────────────────────────────────────
+function startSelection(){
+  // Ensure at least 2 players (fill remaining with AI)
+  while (G.players.length < 2) addBot();
+  myDeck=[]; G.salIdx=0; renderSalaTabs(); renderCardsGrid(); updSelCount(); S('sc-select');
+}
+function renderSalaTabs(){
+  const c=document.getElementById('sala-tabs'); c.innerHTML='';
+  SALAS.forEach((s,i)=>{
+    const b=document.createElement('div'); b.className=`stab ${i===G.salIdx?'on':''}`;
+    if(myDeck.some(cd=>cd.salaId===s.id)) b.classList.add('done');
+    b.textContent=s.icon+' '+salaLabel(s.id); b.onclick=()=>{G.salIdx=i;renderSalaTabs();renderCardsGrid();};
+    c.appendChild(b);
+  });
+}
+function renderCardsGrid(){
+  const c=document.getElementById('cards-grid'); c.innerHTML='';
+  SALAS[G.salIdx].cards.forEach(card=>{
+    const isSel=myDeck.some(cd=>cd.id===card.id);
+    const s=SALAS[G.salIdx];
+    c.innerHTML+=`<div class="mc ${isSel?'sel':''}" onclick="toggleCard(${card.id})" style="border-color:${isSel?s.color:'rgba(255,255,255,.07)'}">
+      <div class="mc-h" style="background:${s.grad}">${s.icon} ${salaLabel(s.id)}</div>
+      <div class="mc-b"><div class="mc-t">${cardTitle(card)}</div><div class="mc-s">${cardSyn(card)}</div></div>
+      <div class="mc-q">${'⭐'.repeat(getStars(card))}</div><div class="mc-f" style="color:${s.color}">${cardCat(card)}</div></div>`;
+  });
+}
+function toggleCard(id){
+  const idx=myDeck.findIndex(c=>c.id===id);
+  if(idx>=0){ playSfx('deselect'); myDeck.splice(idx,1); }
+  else if(myDeck.length<5){
+    playSfx('select');
+    const s=SALAS[G.salIdx]; const c=s.cards.find(cd=>cd.id===id);
+    myDeck.push({...c,salaId:s.id,salaName:s.name,salaIcon:s.icon,salaGrad:s.grad,salaColor:s.color});
+  }
+  renderCardsGrid(); renderSalaTabs(); updSelCount();
+}
+function updSelCount(){
+  const c=myDeck.length; document.getElementById('sel-count').textContent=t('sel.count',{n:c});
+  const b=document.getElementById('btn-to-game'); if(c===5) b.classList.add('rdy'); else b.classList.remove('rdy');
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// GAME BUILD
+// ─────────────────────────────────────────────────────────────────────
+function initializeMatchState(){
+  G.centralDeck=[];
+  SALAS.forEach(s=>s.cards.forEach(c=>G.centralDeck.push({...c,salaId:s.id,salaName:s.name,salaIcon:s.icon,salaGrad:s.grad,salaColor:s.color})));
+  shuffle(G.centralDeck);
+  G.players.forEach((p,i)=>{
+    p.hand=[];
+    p.wonCount=0;
+    p.lastPlayDesc=''; p.lastPlayComboId=null;
+    p.lifePile = i===0 ? [...myDeck] : G.centralDeck.splice(0,5);
+    for(let j=0;j<5;j++) p.hand.push(G.centralDeck.pop());
+  });
+  G.wonPiles=G.players.map(()=>[]);
+  G.roundPlays=[];
+  G.curIdx=0;
+  G.roundPhase='play';
+  G.pending=[];
+  G.roundNum=1;
+  G.history=[];
+  G.aiToken=0;
+  G.contraJuego=5;
+  G.pendingContra=null;
+}
+
+function buildGame(){
+  initializeMatchState();
+  renderBoard(); S('sc-game'); updTurn(); checkAI();
+}
+
+function restartCurrentMatch(){
+  if(!myDeck.length || !G.players.length){ showLog(t('log.start_first')); return; }
+  if(!confirm(t('confirm.restart'))) return;
+  closeLifeTray();
+  initializeMatchState();
+  renderBoard();
+  S('sc-game');
+  updTurn();
+  checkAI();
+  showLog(t('log.restarted'));
+}
+
+function leaveToMainMenu(){
+  if(!confirm(t('confirm.leave'))) return;
+  location.reload();
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// GAME RENDER
+// ─────────────────────────────────────────────────────────────────────
+function renderBoard(){
+  const b=document.getElementById('board'); const ct=document.querySelector('.center-tbl');
+  document.querySelectorAll('.opp-row').forEach(r=>r.remove());
+  G.players.forEach((p,i)=>{ if(i===0)return;
+    const r=document.createElement('div'); r.className='opp-row';
+    r.innerHTML=`<div class="opp-info"><div class="opp-n" style="color:${p.color}">${p.name}</div><div class="opp-s">✋${p.hand.length} · 🏆${G.wonPiles[i].length}</div></div>
+      <div class="opp-hand">${p.hand.map(()=>`<div class="cb-mini">STORY<br>CARD<br>✦</div>`).join('')}</div>
+      <div class="opp-play-desc">${playDescOf(p)}</div><div class="life-pill">⭐${p.lifePile.length}</div>`;
+    b.insertBefore(r,ct);
+  });
+  document.getElementById('dcnt').textContent=G.centralDeck.length;
+  document.getElementById('lcnt').textContent=G.players[0].lifePile.length;
+  document.getElementById('vida-badge').textContent=G.players[0].lifePile.length;
+  document.getElementById('vida-badge').style.display=G.players[0].lifePile.length>0?'flex':'none';
+  // CONTRA JUEGO counter
+  const ccnt = document.getElementById('ccnt');
+  const cbadge = document.getElementById('contra-badge');
+  const cdeck = document.getElementById('contra-deck-btn');
+  ccnt.textContent = G.contraJuego;
+  cbadge.textContent = G.contraJuego;
+  cbadge.style.display = G.contraJuego > 0 ? 'flex' : 'none';
+  cdeck.classList.toggle('empty', G.contraJuego === 0);
+  document.getElementById('my-play-desc').textContent=playDescOf(G.players[0]);
+  document.getElementById('my-won-count').textContent=G.wonPiles[0].length;
+  renderHand(); renderRoundArea();
+}
+
+function renderHand(){
+  const c=document.getElementById('hand-cards'); c.innerHTML='';
+  // Filtrar índices pending que ya no sean válidos
+  G.pending = G.pending.filter(i => i < G.players[0].hand.length);
+  G.players[0].hand.forEach((card,i)=>{
+    const el=mkCard(card,'gc-md'); if(G.pending.includes(i)) el.classList.add('sel-play');
+    el.onclick=()=>{ if(G.curIdx===0 && G.roundPhase==='play'){ const pi=G.pending.indexOf(i); if(pi>=0){ G.pending.splice(pi,1); playSfx('deselect'); } else { G.pending.push(i); playSfx('pickup'); } renderHand(); } };
+    c.appendChild(el);
+  });
+  document.getElementById('hand-count').textContent=`${G.players[0].hand.length}/6`;
+  const b=document.getElementById('btn-play-cards'); if(G.pending.length>0 && G.curIdx===0) b.classList.add('rdy'); else b.classList.remove('rdy');
+  // Mostrar combo en tiempo real según las cartas seleccionadas
+  const descEl = document.getElementById('my-play-desc');
+  if(G.pending.length > 0 && G.curIdx === 0 && G.roundPhase === 'play'){
+    const selectedCards = G.pending.map(i => G.players[0].hand[i]);
+    const combo = calcCombo(selectedCards);
+    descEl.textContent = combo.name;
+  } else {
+    descEl.textContent = playDescOf(G.players[0]);
+  }
+}
+
+function mkCard(c,sz){
+  const d=document.createElement('div'); d.className=`gc ${sz}`; d.style.background=c.salaGrad;
+  d.innerHTML=`<div class="gc-h" style="color:${c.salaColor}">${c.salaIcon} ${salaLabel(c.salaId)}</div>
+    <div class="gc-b"><div class="gc-t">${cardTitle(c)}</div><div class="gc-s">${cardSyn(c)}</div></div>
+    <div class="gc-q" style="color:${c.salaColor}">${'⭐'.repeat(getStars(c))}</div><div class="gc-f" style="color:${c.salaColor}">${cardCat(c)}</div>`;
+  return d;
+}
+
+function renderRoundArea(){
+  const a=document.getElementById('round-area'); document.getElementById('round-empty').style.display=G.roundPlays.length?'none':'block';
+  a.querySelectorAll('.rplay-slot').forEach(s=>s.remove());
+  G.roundPlays.forEach(p=>{
+    const pl=G.players[p.playerIdx]; const s=document.createElement('div'); s.className='rplay-slot';
+    if(G.roundPhase==='result' && p.isWinner) s.classList.add('winner-slot');
+    s.innerHTML=`<div class="rplay-top"><div class="pslot-av" style="width:20px;height:20px;font-size:.5rem;background:${pl.color}">${pl.name[0]}</div><div style="font-size:.6rem;color:${pl.color}">${pl.name}</div><div class="combo-bdg" style="margin-left:auto;background:rgba(255,255,255,.05);color:var(--teal)">${p.combo.name}</div></div>
+      <div class="rplay-cards">${p.cards.map(c=>`<div class="gc gc-sm" style="background:${c.salaGrad}"><div class="gc-h" style="color:${c.salaColor}">${c.salaIcon}</div><div class="gc-b"><div class="gc-t">${cardTitle(c)}</div></div><div class="gc-q">${'⭐'.repeat(getStars(c))}</div></div>`).join('')}</div>`;
+    a.appendChild(s);
+  });
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// GAME LOGIC
+// ─────────────────────────────────────────────────────────────────────
+function toggleLifeTray(){ if(G.curIdx===0 && G.roundPhase==='play' && G.players[0].lifePile.length>0){ playSfx('deck'); renderLifeTray(); document.getElementById('life-modal').classList.add('show'); } }
+function closeLifeTray(){ document.getElementById('life-modal').classList.remove('show'); }
+function renderLifeTray(){
+  const c=document.getElementById('life-modal-cards'); c.innerHTML='';
+  G.players[0].lifePile.forEach((card,i)=>{
+    const el=mkCard(card,'gc-md');
+    el.onclick=()=>{
+      if(G.players[0].hand.length<6){
+        playSfx('pickup');
+        G.players[0].hand.push(G.players[0].lifePile.splice(i,1)[0]);
+        // Auto-seleccionar la carta recién añadida para actualizar el combo en tiempo real
+        const newIdx = G.players[0].hand.length - 1;
+        if(!G.pending.includes(newIdx)) G.pending.push(newIdx);
+        closeLifeTray();
+        renderBoard();
+      } else showLog(t('log.hand_full'));
+    };
+    c.appendChild(el);
+  });
+}
+
+function playHand(){ if(G.pending.length>0){ playSfx('drop'); const p=G.players[0]; const cards=G.pending.map(i=>p.hand[i]); G.pending.sort((a,b)=>b-a).forEach(i=>p.hand.splice(i,1)); submitPlay(0,cards); G.pending=[]; renderBoard(); } }
+
+function submitPlay(pi,cards){
+  const combo=calcCombo(cards); G.players[pi].lastPlayDesc=combo.name; G.players[pi].lastPlayComboId=combo.id;
+  G.roundPlays.push({playerIdx:pi,cards,combo,score:combo.pts + cards.reduce((s,c)=>s+getStars(c),0)*10,stars:cards.reduce((s,c)=>s+getStars(c),0)});
+  if(G.roundPlays.length===G.players.length){ G.roundPhase='result'; resolveRound(); } else advTurn();
+}
+
+function calcCombo(cards){
+  if(!cards.length) return COMBOS[0];
+  const stars=cards.map(getStars).sort((a,b)=>a-b);
+  const salas=cards.map(c=>c.salaId);
+  const byS={}, byT={};
+  stars.forEach(s=>byS[s]=(byS[s]||0)+1);
+  salas.forEach(t=>byT[t]=(byT[t]||0)+1);
+  const sCounts=Object.values(byS).sort((a,b)=>b-a);
+  const tCounts=Object.values(byT).sort((a,b)=>b-a);
+  const isFlush=tCounts[0]===5;
+  const isStraight=stars.length===5 && stars[4]-stars[0]===4 && new Set(stars).size===5;
+  if(isFlush && isStraight) return COMBOS[8];
+  if(isStraight) return COMBOS[7];
+  if(sCounts[0]===4 || tCounts[0]===4) return COMBOS[6];
+  if((sCounts[0]===3 && sCounts[1]===2) || (tCounts[0]===3 && tCounts[1]===2)) return COMBOS[5];
+  if(isFlush) return COMBOS[4];
+  if(sCounts[0]===3 || tCounts[0]===3) return COMBOS[3];
+  if(sCounts[0]===2 && sCounts[1]===2) return COMBOS[2];
+  if(sCounts[0]===2 || tCounts[0]===2) return COMBOS[1];
+  return COMBOS[0];
+}
+
+function scoreCards(cards){
+  const combo = calcCombo(cards);
+  const stars = cards.reduce((s,c)=>s+getStars(c),0);
+  return { combo, score: combo.pts + stars * 10, stars };
+}
+
+function getAllPlayableSets(hand){
+  const results=[];
+  const n=hand.length;
+  for(let mask=1; mask < (1<<n); mask++){
+    const cards=[];
+    for(let i=0;i<n;i++) if(mask & (1<<i)) cards.push(hand[i]);
+    results.push({ cards, ...scoreCards(cards) });
+  }
+  results.sort((a,b)=> b.score!==a.score ? b.score-a.score : (b.stars!==a.stars ? b.stars-a.stars : b.cards.length-a.cards.length));
+  return results;
+}
+
+function chooseAIMove(player){
+  const options = getAllPlayableSets(player.hand);
+  if(!options.length) return [];
+  const level = player.aiDifficulty || 'normal';
+
+  if(level === 'facil'){
+    const count = Math.min(player.hand.length, Math.floor(Math.random()*2)+1);
+    return [...player.hand].sort(()=>Math.random()-0.5).slice(0,count);
+  }
+
+  if(level === 'normal'){
+    const top = options.slice(0, Math.min(4, options.length));
+    const good = top.filter(o => o.combo.pts >= COMBOS[1].pts);
+    const pool = good.length ? good : top;
+    return pool[Math.floor(Math.random()*pool.length)].cards;
+  }
+
+  return options[0].cards;
+}
+
+function resolveRound(){
+  // ✅ FIX #2: no incrementar aiToken aquí — cada checkAI() ya genera su propio token único.
+  // Incrementarlo aquí invalidaba callbacks legítimos de bots en partidas multi-jugador.
+  let max=-1; G.roundPlays.forEach(p=>{if(p.score>max)max=p.score;});
+  let winners=G.roundPlays.filter(p=>p.score===max);
+  let w=winners.length>1 ? winners.reduce((a,b)=>a.stars>=b.stars?a:b) : winners[0];
+
+  // ── ¿Se puede activar CONTRA JUEGO? ──
+  // Solo si el rival (no jugador 0) va a ganar Y quedan cartas CONTRA
+  if(w.playerIdx !== 0 && G.contraJuego > 0){
+    G.pendingContra = { w };
+    G.roundPhase = 'contra';
+    setTimeout(()=>{ playSfx('contra'); renderBoard(); showContraOverlay(w); }, 600);
+    return;
+  }
+
+  finishRound(w, false);
+}
+
+function showContraOverlay(w){
+  const oppPlay = G.roundPlays.find(p => p.playerIdx === w.playerIdx);
+  const oppName = G.players[w.playerIdx].name;
+
+  document.getElementById('contra-info').innerHTML = t('contra.wins_with', {opp: oppName, combo: w.combo.name});
+  document.getElementById('contra-opp-label').textContent = t('contra.cards_of', {opp: oppName});
+  document.getElementById('contra-remaining').innerHTML = t('contra.remaining', {n: G.contraJuego});
+
+  const cardsEl = document.getElementById('contra-opp-cards');
+  cardsEl.innerHTML = '';
+  (oppPlay ? oppPlay.cards : []).forEach((card) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'contra-card-target';
+    wrap.title = t('contra.card_title');
+    const el = mkCard(card, 'gc-md');
+    wrap.appendChild(el);
+    wrap.onclick = () => useContraCard();
+    cardsEl.appendChild(wrap);
+  });
+
+  document.getElementById('contra-overlay').classList.add('show');
+}
+
+function useContraCard(){
+  playSfx('contraplay');
+  document.getElementById('contra-overlay').classList.remove('show');
+  G.contraJuego--;
+
+  // El jugador 0 (humano) gana la ronda
+  const humanPlay = G.roundPlays.find(p => p.playerIdx === 0);
+  finishRound(humanPlay || G.roundPlays[0], true);
+}
+
+function skipContra(){
+  document.getElementById('contra-overlay').classList.remove('show');
+  const { w } = G.pendingContra;
+  G.pendingContra = null;
+  finishRound(w, false);
+}
+
+function finishRound(w, isContra){
+  w.isWinner = true;
+  G.wonPiles[w.playerIdx].push(...G.roundPlays.flatMap(p=>p.cards));
+  // ── Guardar ronda en historial ──
+  G.history.push({
+    round: G.roundNum,
+    winnerIdx: w.playerIdx,
+    isContra: isContra,
+    plays: G.roundPlays.map(p=>({
+      playerIdx: p.playerIdx,
+      name: G.players[p.playerIdx].name,
+      color: G.players[p.playerIdx].color,
+      combo: p.combo.name,
+      comboId: p.combo.id,
+      score: p.score,
+      stars: p.stars,
+      isWinner: p===w
+    }))
+  });
+  G.roundNum++;
+  G.pendingContra = null;
+  const icon  = isContra ? '💎' : '🏆';
+  const title = isContra
+    ? t('round.contra_title')
+    : t('round.for', {name: G.players[w.playerIdx].name});
+  const body  = isContra
+    ? t('round.contra_body', {name: G.players[0].name})
+    : t('round.wins_with', {combo: w.combo.name});
+  // Sonido de victoria o derrota según quién gana
+  const humanWins = w.playerIdx === 0;
+  setTimeout(()=>{ playSfx(humanWins ? 'roundwin' : 'roundlose'); renderBoard(); showNotif(icon, title, body); }, 400);
+}
+
+function advTurn(){ G.curIdx=(G.curIdx+1)%G.players.length; updTurn(); checkAI(); }
+function updTurn(){ const p=G.players[G.curIdx]; document.getElementById('tdot').style.background=p.color; document.getElementById('ttxt').textContent=t('game.turn',{name:p.name}); }
+function checkAI(){
+  const p=G.players[G.curIdx]; if(!p || !p.isAI || G.roundPhase!=='play')return;
+  const aiIdx = G.curIdx;                      // capturar índice antes del timeout
+  const token = ++G.aiToken;                   // token único para cancelar callbacks obsoletos
+  const thinkTime = (p.aiDifficulty || 'normal') === 'pro' ? 900 : (p.aiDifficulty || 'normal') === 'facil' ? 1400 : 1100;
+  setTimeout(()=>{
+    // Guardia anti-stale: si el token cambió, la fase ya no es 'play', o ya no es el turno de este jugador → abortar
+    if(token !== G.aiToken || G.roundPhase !== 'play' || G.curIdx !== aiIdx) return;    const chosen = chooseAIMove(p);
+    const cs = [];
+    chosen.forEach(card=>{
+      const idx = p.hand.findIndex(h=>h.id===card.id && h.salaId===card.salaId);
+      if(idx>=0) cs.push(p.hand.splice(idx,1)[0]);
+    });
+    if(!cs.length && p.hand.length) cs.push(p.hand.splice(0,1)[0]);
+    if(!cs.length){ showLog(t('log.ai_no_cards')); advTurn(); return; }  // ✅ FIX #3: advTurn evita bloqueo permanente
+    submitPlay(aiIdx, cs);                     // usar índice capturado, no G.curIdx
+    renderBoard();
+  }, thinkTime);
+}
+
+function closeNotif(){
+  document.getElementById('notif').classList.remove('show');
+  G.roundPlays=[]; G.roundPhase='play';
+  G.curIdx=0; // ✅ FIX #1: resetear al jugador humano al inicio de cada ronda
+  G.players.forEach((p,i)=>{ while(p.hand.length<5 && G.centralDeck.length) p.hand.push(G.centralDeck.pop()); });
+  if(!G.centralDeck.length) finalScoring(); else { renderBoard(); updTurn(); checkAI(); }
+}
+function showNotif(i,t,x){ document.getElementById('nicon').textContent=i; document.getElementById('ntitle').textContent=t; document.getElementById('ntext').textContent=x; document.getElementById('notif').classList.add('show'); }
+
+function renderFinalStats(res){
+  document.getElementById('w-name').textContent=res[0].name;
+  document.getElementById('f-stats').innerHTML=res.map(r=>`<div style="color:${r.color}"><strong>${r.name}</strong>: ${t('final.line',{cards:r.cards,stars:r.stars})}</div>`).join('');
+}
+
+function finalScoring(){
+  const res=G.players.map((p,i)=>({name:p.name,cards:G.wonPiles[i].length,stars:G.wonPiles[i].reduce((s,c)=>s+getStars(c),0),color:p.color}));
+  res.sort((a,b)=>b.cards!==a.cards?b.cards-a.cards:b.stars-a.stars);
+  G._finalRes = res;
+  renderFinalStats(res);
+  // Sonido de victoria o derrota final
+  const humanName = G.players[0].name;
+  setTimeout(()=>{ playSfx(res[0].name === humanName ? 'gameover' : 'gameover_lose'); }, 300);
+  S('sc-gameover');
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// HISTORIAL DE RONDAS
+// ─────────────────────────────────────────────────────────────────────
+function openHistory(){
+  renderHistory();
+  document.getElementById('hist-modal').classList.add('show');
+}
+function closeHistory(){
+  document.getElementById('hist-modal').classList.remove('show');
+}
+function renderHistory(){
+  const body = document.getElementById('hist-body');
+  const counter = document.getElementById('hist-counter');
+  body.innerHTML = '';
+
+  if(!G.history.length){
+    body.innerHTML = '<div class="hist-empty">' + t('hist.empty') + '</div>';
+    counter.textContent = '';
+    return;
+  }
+
+  // Stat: combos más usados por ganadores
+  const comboCounts = {};
+  G.history.forEach(h=>{
+    const w = h.plays.find(p=>p.isWinner);
+    if(w) comboCounts[w.comboId] = (comboCounts[w.comboId]||0)+1;
+  });
+  const topCombo = Object.entries(comboCounts).sort((a,b)=>b[1]-a[1])[0];
+
+  // Render rounds en orden inverso (más reciente primero)
+  [...G.history].reverse().forEach(h=>{
+    const winner = h.plays.find(p=>p.isWinner);
+    const div = document.createElement('div');
+    div.className = 'hist-round';
+
+    const playsHtml = h.plays.map(p=>{
+      const starsStr = '⭐'.repeat(Math.min(p.stars,5)) + (p.stars>5?`+${p.stars-5}`:'');
+      const loserNote = !p.isWinner
+        ? `<span style="font-size:.54rem;color:rgba(148,163,184,.45);margin-left:4px;">${t('hist.lost')}</span>` : '';
+      return `
+        <div class="hist-play ${p.isWinner?'is-winner':''}">
+          <div class="hist-crown">${p.isWinner?'👑':'  '}</div>
+          <div class="hist-play-av" style="background:${p.color}">${p.name[0].toUpperCase()}</div>
+          <div>
+            <div class="hist-play-name" style="color:${p.color}">${p.name}</div>
+            <div class="hist-play-combo">${p.isWinner?'<strong style="color:var(--gold)">'+t('hist.won')+'</strong>':t('hist.played')} ${t('hist.with')} <span style="color:var(--teal)">${comboName(p.comboId)}</span>${loserNote}</div>
+          </div>
+          <div class="hist-play-stars">${starsStr}&nbsp;<span style="font-size:.52rem;color:var(--muted)">${p.score}pts</span></div>
+        </div>`;
+    }).join('');
+
+    div.innerHTML = `
+      <div class="hist-rhead">
+        <div class="hist-rnum">${t('hist.round',{n:h.round})}</div>
+        <div class="hist-winner-tag">
+          <span style="color:${winner.color}">${winner.name}</span>
+          <span class="hist-winner-combo">· ${comboName(winner.comboId)}${h.isContra ? ' <span style="color:#60a5fa;">💎</span>' : ''}</span>
+        </div>
+      </div>
+      <div class="hist-plays">${playsHtml}</div>`;
+    body.appendChild(div);
+  });
+
+  const total = G.history.length;
+  const winnerStats = {};
+  G.history.forEach(h=>{ const w=h.plays.find(p=>p.isWinner); if(w){ winnerStats[w.name]=(winnerStats[w.name]||0)+1; }});
+  const leader = Object.entries(winnerStats).sort((a,b)=>b[1]-a[1])[0];
+  counter.textContent = t(total===1?'hist.rounds_one':'hist.rounds_many',{n:total})
+    + (leader ? ' · ' + t('hist.leader',{name:leader[0],n:leader[1]}) : '')
+    + (topCombo ? ' · ' + t('hist.top_combo',{combo:comboName(topCombo[0])}) : '');
+}
+
+function resetAll(){
+  if (fbCurrentUser) setUserOnline();
+  location.reload();
+}
+applyLang();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

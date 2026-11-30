@@ -1,5 +1,737 @@
 [
   {
+    "id": 1796017731046,
+    "titulo": "El Pulso Fracturado de Cronos-Vane",
+    "fraseInspiracion": "El tiempo no se detiene; solo ruge antes de romperse.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "Cuando el reloj central de una metrópolis subterránea comienza a colapsar, un brillante ingeniero debe cruzar abismos mecánicos para evitar una catástrofe total.",
+    "imagen": "imagenportada/elpulsofracturadodecronosvane.jpg",
+    "portada": "storycard/elpulsofracturadodecronosvane/portada.jpg",
+    "portadaMovil": "storycard/elpulsofracturadodecronosvane/portadamovil.jpg",
+    "slug": "elpulsofracturadodecronosvane",
+    "storyPage": "elpulsofracturadodecronosvane.html",
+    "secretosPage": "secretos/elpulsofracturadodecronosvane-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué artefacto ancestral tuvo que recuperar el ingeniero Elian en su taller antes de que este colapsara?",
+        "a": [
+          "La Llave de Sincronización",
+          "El detonador de pulso electromagnético",
+          "El Gran Cronómetro de Cronos-Vane",
+          "La válvula de contención principal"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué obstáculo imprevisto bloqueó el túnel principal obligando a Elian a usar los brazos robóticos de su vehículo?",
+        "a": [
+          "Una densa nube de hollín y azufre que reducía la visibilidad a cero",
+          "Una sección entera de los engranajes principales que formaba una barricada de hierro retorcido",
+          "Un géiser de agua supercalentada que cruzaba la trayectoria como un látigo",
+          "La estatua principal del Primer Arquitecto caída desde su base"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué utilizó Elian para destruir los escombros de la estatua caída en la Plaza de los Fundadores?",
+        "a": [
+          "La Llave de Sincronización de cristal líquido",
+          "Un chorro de agua supercalentada de las calderas",
+          "Los brazos robóticos frontales de su aerodeslizador",
+          "Tres cargas térmicas de alta potencia"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo llegó Elian hasta la gran compuerta de emergencia del núcleo central cuando su vehículo quedó inservible?",
+        "a": [
+          "Corrió por los andenes de evacuación junto a los ciudadanos rescatados",
+          "Descendió en caída libre usando un arnés táctico de seguridad",
+          "Utilizó el vehículo de alta velocidad de su muelle privado",
+          "Saltó los últimos metros a pie y se arrastró sobre rejillas metálicas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué color y efecto visual emitió la cerradura de emergencia al girar la llave y salvar la ciudad?",
+        "a": [
+          "Una columna de luz azul que barrió la oscuridad y el calor abrasivo",
+          "Una densa niebla de hollín y azufre cegadora",
+          "Un tono rojo carmesí que derritió las paredes circundantes",
+          "Un brillo dorado que restauró las estatuas de bronce"
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What ancient artifact did the engineer Elian have to retrieve in his workshop before it collapsed?",
+        "a": [
+          "The Synchronization Key",
+          "The electromagnetic pulse detonator",
+          "The Great Chronometer of Cronos-Vane",
+          "The main containment valve"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What unexpected obstacle blocked the main tunnel forcing Elian to use his vehicle's robotic arms?",
+        "a": [
+          "A dense cloud of soot and sulfur reducing visibility to zero",
+          "An entire section of the main gears forming a barricade of twisted iron",
+          "A geyser of superheated water crossing the path like a whip",
+          "The main statue of the First Architect fallen from its base"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What did Elian use to destroy the debris of the fallen statue in the Founders' Plaza?",
+        "a": [
+          "The liquid crystal Synchronization Key",
+          "A jet of superheated water from the boilers",
+          "The front robotic arms of his hovercraft",
+          "Three high-power thermal charges"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Elian reach the great emergency gate of the central core when his vehicle became useless?",
+        "a": [
+          "He ran along the evacuation platforms alongside the rescued citizens",
+          "He descended in free fall using a tactical safety harness",
+          "He used the high-speed vehicle from his private dock",
+          "He jumped the last meters on foot and crawled over metal grates"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What color and visual effect did the emergency lock emit when the key was turned and the city was saved?",
+        "a": [
+          "A column of blue light that swept away the darkness and abrasive heat",
+          "A dense, blinding fog of soot and sulfur",
+          "A crimson red tone that melted the surrounding walls",
+          "A golden glow that restored the bronze statues"
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/elpulsofracturadodecronosvane/voz1.mp3",
+    "musicaFondo": "storycard/elpulsofracturadodecronosvane.mp3",
+    "fechaCreacion": "2026-11-30T06:01:13.952Z"
+  },
+  {
+    "id": 1796017741046,
+    "titulo": "The Fractured Pulse of Cronos-Vane",
+    "fraseInspiracion": "Time does not simply stop; it roars before it breaks.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "When the central clockwork of a subterranean metropolis begins to collapse, a brilliant engineer must race across mechanical abysses to prevent total catastrophe.",
+    "imagen": "imagenportada/elpulsofracturadodecronosvane.jpg",
+    "portada": "storycard/elpulsofracturadodecronosvane/portada.jpg",
+    "portadaMovil": "storycard/elpulsofracturadodecronosvane/portadamovil.jpg",
+    "slug": "thefracturedpulseofcronosvane-en",
+    "storyPage": "thefracturedpulseofcronosvane-en.html",
+    "secretosPage": "secretos/thefracturedpulseofcronosvane-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué artefacto ancestral tuvo que recuperar el ingeniero Elian en su taller antes de que este colapsara?",
+        "a": [
+          "La Llave de Sincronización",
+          "El detonador de pulso electromagnético",
+          "El Gran Cronómetro de Cronos-Vane",
+          "La válvula de contención principal"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué obstáculo imprevisto bloqueó el túnel principal obligando a Elian a usar los brazos robóticos de su vehículo?",
+        "a": [
+          "Una densa nube de hollín y azufre que reducía la visibilidad a cero",
+          "Una sección entera de los engranajes principales que formaba una barricada de hierro retorcido",
+          "Un géiser de agua supercalentada que cruzaba la trayectoria como un látigo",
+          "La estatua principal del Primer Arquitecto caída desde su base"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué utilizó Elian para destruir los escombros de la estatua caída en la Plaza de los Fundadores?",
+        "a": [
+          "La Llave de Sincronización de cristal líquido",
+          "Un chorro de agua supercalentada de las calderas",
+          "Los brazos robóticos frontales de su aerodeslizador",
+          "Tres cargas térmicas de alta potencia"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo llegó Elian hasta la gran compuerta de emergencia del núcleo central cuando su vehículo quedó inservible?",
+        "a": [
+          "Corrió por los andenes de evacuación junto a los ciudadanos rescatados",
+          "Descendió en caída libre usando un arnés táctico de seguridad",
+          "Utilizó el vehículo de alta velocidad de su muelle privado",
+          "Saltó los últimos metros a pie y se arrastró sobre rejillas metálicas"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué color y efecto visual emitió la cerradura de emergencia al girar la llave y salvar la ciudad?",
+        "a": [
+          "Una columna de luz azul que barrió la oscuridad y el calor abrasivo",
+          "Una densa niebla de hollín y azufre cegadora",
+          "Un tono rojo carmesí que derritió las paredes circundantes",
+          "Un brillo dorado que restauró las estatuas de bronce"
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What ancient artifact did the engineer Elian have to retrieve in his workshop before it collapsed?",
+        "a": [
+          "The Synchronization Key",
+          "The electromagnetic pulse detonator",
+          "The Great Chronometer of Cronos-Vane",
+          "The main containment valve"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What unexpected obstacle blocked the main tunnel forcing Elian to use his vehicle's robotic arms?",
+        "a": [
+          "A dense cloud of soot and sulfur reducing visibility to zero",
+          "An entire section of the main gears forming a barricade of twisted iron",
+          "A geyser of superheated water crossing the path like a whip",
+          "The main statue of the First Architect fallen from its base"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What did Elian use to destroy the debris of the fallen statue in the Founders' Plaza?",
+        "a": [
+          "The liquid crystal Synchronization Key",
+          "A jet of superheated water from the boilers",
+          "The front robotic arms of his hovercraft",
+          "Three high-power thermal charges"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Elian reach the great emergency gate of the central core when his vehicle became useless?",
+        "a": [
+          "He ran along the evacuation platforms alongside the rescued citizens",
+          "He descended in free fall using a tactical safety harness",
+          "He used the high-speed vehicle from his private dock",
+          "He jumped the last meters on foot and crawled over metal grates"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What color and visual effect did the emergency lock emit when the key was turned and the city was saved?",
+        "a": [
+          "A column of blue light that swept away the darkness and abrasive heat",
+          "A dense, blinding fog of soot and sulfur",
+          "A crimson red tone that melted the surrounding walls",
+          "A golden glow that restored the bronze statues"
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/thefracturedpulseofcronosvane-en/voz1.mp3",
+    "musicaFondo": "storycard/thefracturedpulseofcronosvane-en.mp3",
+    "fechaCreacion": "2026-11-30T06:01:13.953Z"
+  },
+  {
+    "id": 1796017731047,
+    "titulo": "La Danza Eterna de Kaelen en Valen-Onyx",
+    "fraseInspiracion": "Donde la luz descansa, las sombras despiertan para proteger el alma del mundo.",
+    "tematica": "Anime",
+    "tipo": "automatica-ia",
+    "descripcion": "En una remota aldea montañosa, un joven descubre que las sombras proyectadas en los muros son en realidad guardianes ancestrales dormidos. Al despertar este poder, deberá enfrentar una guerra milenaria entre la luz y la oscuridad.",
+    "imagen": "imagenportada/ladanzaeternadekaelenenvalenonyx.jpg",
+    "portada": "storycard/ladanzaeternadekaelenenvalenonyx/portada.jpg",
+    "portadaMovil": "storycard/ladanzaeternadekaelenenvalenonyx/portadamovil.jpg",
+    "slug": "ladanzaeternadekaelenenvalenonyx",
+    "storyPage": "ladanzaeternadekaelenenvalenonyx.html",
+    "secretosPage": "secretos/ladanzaeternadekaelenenvalenonyx-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué ocurrió cuando Kaelen tocó su propia sombra durante la noche de la luna carmesí?",
+        "a": [
+          "Sintió una descarga helada y escuchó voces de antiguos guerreros advirtiéndole sobre un cataclismo olvidado.",
+          "Liberó de inmediato la técnica ancestral Kuro-Aura provocando un destello violeta en la plaza.",
+          "La sombra se transformó en un lobo celestial que atacó a los monolitos de obsidiana.",
+          "Recibió la espada de cristal de la Orden de los Espejos Celestiales para defender la aldea."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿De qué manera probó Lyra a Kaelen antes de sellar su alianza en el bosque prohibido?",
+        "a": [
+          "Se enfrentó a él en un duelo nocturno donde Kaelen anticipó sus ataques gracias a su sombra guardiana.",
+          "Le exigió detener la marcha de los colosos de obsidiana en la plaza central de Valen-Onyx.",
+          "Lo obligó a enfrentarse en solitario a la bestia de antimateria del Comandante Vaelen.",
+          "Le pidió purificar la niebla violeta utilizando la energía dorada de sus antepasados."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué suceso provocó que Kaelen liberara el sello definitivo del Kuro-Aura?",
+        "a": [
+          "El ataque directo de la bestia de antimateria contra la plaza principal de la aldea.",
+          "La destrucción completa de los monolitos de piedra en el mercado de la aldea.",
+          "La aparición del espíritu de su maestro Roran para entregarle el núcleo protector.",
+          "Ver cómo el Comandante Vaelen lanzaba a Lyra contra unas rocas y la dejaba fuera de combate."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo lograron Kaelen y Lyra neutralizar la esfera destructiva del Comandante Vaelen?",
+        "a": [
+          "Canalizaron el fuego dorado de la luna carmesí para desintegrar la marea de oscuridad artificial.",
+          "Invocaron a los colosos de obsidiana para que absorbieran toda la energía en el núcleo protector de la aldea.",
+          "Combinaron su energía de luz y sombra junto a las enseñanzas del espíritu de Roran, convirtiendo la destrucción en una lluvia de estrellas.",
+          "Usaron la espada de cristal de Lyra para reflejar la esfera directamente hacia la bestia de antimateria."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cómo quedaron las sombras de Valen-Onyx al final de la historia?",
+        "a": [
+          "Se convirtieron en aliadas fieles que descansaban pacientemente bajo los pies de los habitantes.",
+          "Ascendieron al firmamento convertidas en soles gemelos para proteger el cielo de la aldea.",
+          "Permanecieron erguidas como gigantes de diez metros custodiando las fronteras del valle.",
+          "Se disolvieron para siempre junto con la armadura de antimateria del Comandante Vaelen."
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What happened when Kaelen touched his own shadow on the night of the crimson moon?",
+        "a": [
+          "He felt an icy shock and heard voices of ancient warriors warning him about a forgotten cataclysm.",
+          "He immediately unleashed the Kuro-Aura ancestral technique, causing a violet flash in the plaza.",
+          "The shadow transformed into a celestial wolf that attacked the obsidian monoliths.",
+          "He received the crystal sword of the Order of the Celestial Mirrors to defend the village."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "In what way did Lyra test Kaelen before sealing their alliance in the forbidden forest?",
+        "a": [
+          "She faced him in a night duel where Kaelen anticipated her attacks thanks to his guardian shadow.",
+          "She demanded that he stop the march of the obsidian colossi in the central plaza of Valen-Onyx.",
+          "She forced him to face Commander Vaelen's antimatter beast alone.",
+          "She asked him to purify the violet fog using the golden energy of his ancestors."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What event triggered Kaelen to unleash the definitive seal of the Kuro-Aura?",
+        "a": [
+          "The direct attack of the antimatter beast against the main plaza of the village.",
+          "The complete destruction of the stone monoliths in the village market.",
+          "The appearance of his master Roran's spirit to hand him the protective core.",
+          "Seeing Commander Vaelen throw Lyra against some rocks and knock her out of combat."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Kaelen and Lyra manage to neutralize Commander Vaelen's destructive sphere?",
+        "a": [
+          "They channeled the crimson moon's golden fire to disintegrate the tide of artificial darkness.",
+          "They summoned the obsidian colossi to absorb all the energy into the village's protective core.",
+          "They combined their light and shadow energy along with the teachings of Roran's spirit, turning the destruction into a shower of stars.",
+          "They used Lyra's crystal sword to reflect the sphere directly back at the antimatter beast."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "How were the shadows of Valen-Onyx left at the end of the story?",
+        "a": [
+          "They became faithful allies resting patiently beneath the feet of the inhabitants.",
+          "They ascended to the firmament as twin suns to protect the sky over the village.",
+          "They remained standing as ten-meter giants guarding the borders of the valley.",
+          "They dissolved forever along with Commander Vaelen's antimatter armor."
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/ladanzaeternadekaelenenvalenonyx/voz1.mp3",
+    "musicaFondo": "storycard/ladanzaeternadekaelenenvalenonyx.mp3",
+    "fechaCreacion": "2026-11-30T06:13:51.789Z"
+  },
+  {
+    "id": 1796017741047,
+    "titulo": "The Eternal Dance of Kaelen in Valen-Onyx",
+    "fraseInspiracion": "Where light rests, shadows awaken to protect the soul of the world.",
+    "tematica": "Anime",
+    "tipo": "automatica-ia",
+    "descripcion": "In a remote mountain village, a youth discovers that the shadows cast on the walls are actually dormant ancestral guardians. Awakening this power, he must face an ancient war between light and darkness.",
+    "imagen": "imagenportada/ladanzaeternadekaelenenvalenonyx.jpg",
+    "portada": "storycard/ladanzaeternadekaelenenvalenonyx/portada.jpg",
+    "portadaMovil": "storycard/ladanzaeternadekaelenenvalenonyx/portadamovil.jpg",
+    "slug": "theeternaldanceofkaeleninvalenonyx-en",
+    "storyPage": "theeternaldanceofkaeleninvalenonyx-en.html",
+    "secretosPage": "secretos/theeternaldanceofkaeleninvalenonyx-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué ocurrió cuando Kaelen tocó su propia sombra durante la noche de la luna carmesí?",
+        "a": [
+          "Sintió una descarga helada y escuchó voces de antiguos guerreros advirtiéndole sobre un cataclismo olvidado.",
+          "Liberó de inmediato la técnica ancestral Kuro-Aura provocando un destello violeta en la plaza.",
+          "La sombra se transformó en un lobo celestial que atacó a los monolitos de obsidiana.",
+          "Recibió la espada de cristal de la Orden de los Espejos Celestiales para defender la aldea."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿De qué manera probó Lyra a Kaelen antes de sellar su alianza en el bosque prohibido?",
+        "a": [
+          "Se enfrentó a él en un duelo nocturno donde Kaelen anticipó sus ataques gracias a su sombra guardiana.",
+          "Le exigió detener la marcha de los colosos de obsidiana en la plaza central de Valen-Onyx.",
+          "Lo obligó a enfrentarse en solitario a la bestia de antimateria del Comandante Vaelen.",
+          "Le pidió purificar la niebla violeta utilizando la energía dorada de sus antepasados."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué suceso provocó que Kaelen liberara el sello definitivo del Kuro-Aura?",
+        "a": [
+          "El ataque directo de la bestia de antimateria contra la plaza principal de la aldea.",
+          "La destrucción completa de los monolitos de piedra en el mercado de la aldea.",
+          "La aparición del espíritu de su maestro Roran para entregarle el núcleo protector.",
+          "Ver cómo el Comandante Vaelen lanzaba a Lyra contra unas rocas y la dejaba fuera de combate."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo lograron Kaelen y Lyra neutralizar la esfera destructiva del Comandante Vaelen?",
+        "a": [
+          "Canalizaron el fuego dorado de la luna carmesí para desintegrar la marea de oscuridad artificial.",
+          "Invocaron a los colosos de obsidiana para que absorbieran toda la energía en el núcleo protector de la aldea.",
+          "Combinaron su energía de luz y sombra junto a las enseñanzas del espíritu de Roran, convirtiendo la destrucción en una lluvia de estrellas.",
+          "Usaron la espada de cristal de Lyra para reflejar la esfera directamente hacia la bestia de antimateria."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cómo quedaron las sombras de Valen-Onyx al final de la historia?",
+        "a": [
+          "Se convirtieron en aliadas fieles que descansaban pacientemente bajo los pies de los habitantes.",
+          "Ascendieron al firmamento convertidas en soles gemelos para proteger el cielo de la aldea.",
+          "Permanecieron erguidas como gigantes de diez metros custodiando las fronteras del valle.",
+          "Se disolvieron para siempre junto con la armadura de antimateria del Comandante Vaelen."
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What happened when Kaelen touched his own shadow on the night of the crimson moon?",
+        "a": [
+          "He felt an icy shock and heard voices of ancient warriors warning him about a forgotten cataclysm.",
+          "He immediately unleashed the Kuro-Aura ancestral technique, causing a violet flash in the plaza.",
+          "The shadow transformed into a celestial wolf that attacked the obsidian monoliths.",
+          "He received the crystal sword of the Order of the Celestial Mirrors to defend the village."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "In what way did Lyra test Kaelen before sealing their alliance in the forbidden forest?",
+        "a": [
+          "She faced him in a night duel where Kaelen anticipated her attacks thanks to his guardian shadow.",
+          "She demanded that he stop the march of the obsidian colossi in the central plaza of Valen-Onyx.",
+          "She forced him to face Commander Vaelen's antimatter beast alone.",
+          "She asked him to purify the violet fog using the golden energy of his ancestors."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What event triggered Kaelen to unleash the definitive seal of the Kuro-Aura?",
+        "a": [
+          "The direct attack of the antimatter beast against the main plaza of the village.",
+          "The complete destruction of the stone monoliths in the village market.",
+          "The appearance of his master Roran's spirit to hand him the protective core.",
+          "Seeing Commander Vaelen throw Lyra against some rocks and knock her out of combat."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Kaelen and Lyra manage to neutralize Commander Vaelen's destructive sphere?",
+        "a": [
+          "They channeled the crimson moon's golden fire to disintegrate the tide of artificial darkness.",
+          "They summoned the obsidian colossi to absorb all the energy into the village's protective core.",
+          "They combined their light and shadow energy along with the teachings of Roran's spirit, turning the destruction into a shower of stars.",
+          "They used Lyra's crystal sword to reflect the sphere directly back at the antimatter beast."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "How were the shadows of Valen-Onyx left at the end of the story?",
+        "a": [
+          "They became faithful allies resting patiently beneath the feet of the inhabitants.",
+          "They ascended to the firmament as twin suns to protect the sky over the village.",
+          "They remained standing as ten-meter giants guarding the borders of the valley.",
+          "They dissolved forever along with Commander Vaelen's antimatter armor."
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/theeternaldanceofkaeleninvalenonyx-en/voz1.mp3",
+    "musicaFondo": "storycard/theeternaldanceofkaeleninvalenonyx-en.mp3",
+    "fechaCreacion": "2026-11-30T06:13:51.789Z"
+  },
+  {
+    "id": 1796017731048,
+    "titulo": "La Caída Eterna de Malakor en Vex-Thalis",
+    "fraseInspiracion": "Cada nivel superado es una cicatriz forjada en la eternidad del código.",
+    "tematica": "Videojuegos",
+    "tipo": "automatica-ia",
+    "descripcion": "Un mercenario implacable atraviesa mundos virtuales en ruinas para cazar al jefe final más antiguo de la existencia. Su destino final reescribirá las leyes del universo.",
+    "imagen": "imagenportada/lacaidaeternademalakorenvexthalis.jpg",
+    "portada": "storycard/lacaidaeternademalakorenvexthalis/portada.jpg",
+    "portadaMovil": "storycard/lacaidaeternademalakorenvexthalis/portadamovil.jpg",
+    "slug": "lacaidaeternademalakorenvexthalis",
+    "storyPage": "lacaidaeternademalakorenvexthalis.html",
+    "secretosPage": "secretos/lacaidaeternademalakorenvexthalis-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué motivación principal impulsa a Caelen a aceptar el contrato para desafiar a Malakor?",
+        "a": [
+          "La promesa silenciosa de poner fin a una era de estancamiento digital.",
+          "Obtener la gloria eterna proclamada por los líderes del gremio estelar.",
+          "Conseguir una recompensa masiva en créditos para abandonar su vida de mercenario.",
+          "Vengar la muerte de sus antiguos compañeros caídos en misiones pasadas."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué arma o artefacto obtiene Caelen al final del Santuario del Eco Caído para prepararse para el tramo final?",
+        "a": [
+          "Un núcleo de sobrecarga prohibido.",
+          "El Escudo de Resonancia.",
+          "Un rifle de plasma de repetición.",
+          "Una espada de pulso magnético."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿A qué enemigo derrota Caelen en la Forja de los Mil Brazos antes de asimilar una mejora de velocidad?",
+        "a": [
+          "A una horda de guardianes espectrales formados por memoria residual.",
+          "A Fornax, un autómata centinela dotado de cuatro extremidades de titanio.",
+          "A un enjambre de Null-Crawlers devoradores de energía.",
+          "A un clon de energía invocado por el propio Malakor."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué decisión toma Caelen en el Mercado Sombrío al interactuar con el armero enigmático?",
+        "a": [
+          "Decide no comprar nada para conservar intactos sus créditos estelares y su inventario.",
+          "Acepta intercambiar los fragmentos de memoria recolectados por un núcleo de sobrecarga prohibido.",
+          "Vende su espada de pulso magnético a cambio de nanobots de curación avanzada.",
+          "Rechaza el trato para evitar que su sistema nervioso sufra daños irreversibles."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cuál es la consecuencia inmediata de la derrota y desintegración de Malakor al final de la historia?",
+        "a": [
+          "El sector industrial de Vex-Thalis explota por completo, destruyendo todos los mundos conectados.",
+          "La gran mazmorra inicia su reinicio automático, liberando las conexiones de miles de mundos prisioneros.",
+          "El multiverso colapsa en una tormenta definitiva de datos corruptos y errores fatales.",
+          "Caelen asume el trono como el nuevo arquitecto supremo del imperio virtual."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What primary motivation drives Caelen to accept the contract to challenge Malakor?",
+        "a": [
+          "The silent promise to end an era of digital stagnation.",
+          "Obtaining eternal glory proclaimed by the leaders of the stellar guild.",
+          "Acquiring a massive reward in credits to abandon his life as a mercenary.",
+          "Avenging the death of his former comrades fallen in past missions."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What weapon or artifact does Caelen obtain at the end of the Sanctuary of the Fallen Echo to prepare for the final stretch?",
+        "a": [
+          "A forbidden overload core.",
+          "The Resonance Shield.",
+          "A repeating plasma rifle.",
+          "A magnetic pulse sword."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which enemy does Caelen defeat in the Forge of a Thousand Arms before assimilating a speed upgrade?",
+        "a": [
+          "A horde of spectral guardians formed by residual memory.",
+          "Fornax, a sentinel automaton equipped with four titanium limbs.",
+          "A swarm of energy-devouring Null-Crawlers.",
+          "An energy clone summoned by Malakor himself."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What decision does Caelen make in the Shadow Market when interacting with the enigmatic armorer?",
+        "a": [
+          "He decides not to buy anything to keep his stellar credits and inventory intact.",
+          "He agrees to exchange the collected memory fragments for a forbidden overload core.",
+          "He sells his magnetic pulse sword in exchange for advanced healing nanobots.",
+          "He rejects the deal to prevent his nervous system from suffering irreversible damage."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What is the immediate consequence of Malakor's defeat and disintegration at the end of the story?",
+        "a": [
+          "The industrial sector of Vex-Thalis completely explodes, destroying all connected worlds.",
+          "The grand dungeon initiates its automatic reboot, freeing the connections of thousands of imprisoned worlds.",
+          "The multiverse collapses into a definitive storm of corrupt data and fatal errors.",
+          "Caelen assumes the throne as the new supreme architect of the virtual empire."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/lacaidaeternademalakorenvexthalis/voz1.mp3",
+    "musicaFondo": "storycard/lacaidaeternademalakorenvexthalis.mp3",
+    "fechaCreacion": "2026-11-30T06:22:05.908Z"
+  },
+  {
+    "id": 1796017741048,
+    "titulo": "The Eternal Fall of Malakor in Vex-Thalis",
+    "fraseInspiracion": "Every level conquered is a scar forged in the eternity of code.",
+    "tematica": "Videojuegos",
+    "tipo": "automatica-ia",
+    "descripcion": "An implacable mercenary traverses ruined virtual worlds to hunt down existence's oldest final boss. His ultimate destination will rewrite the laws of the universe.",
+    "imagen": "imagenportada/lacaidaeternademalakorenvexthalis.jpg",
+    "portada": "storycard/lacaidaeternademalakorenvexthalis/portada.jpg",
+    "portadaMovil": "storycard/lacaidaeternademalakorenvexthalis/portadamovil.jpg",
+    "slug": "theeternalfallofmalakorinvexthalis-en",
+    "storyPage": "theeternalfallofmalakorinvexthalis-en.html",
+    "secretosPage": "secretos/theeternalfallofmalakorinvexthalis-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué motivación principal impulsa a Caelen a aceptar el contrato para desafiar a Malakor?",
+        "a": [
+          "La promesa silenciosa de poner fin a una era de estancamiento digital.",
+          "Obtener la gloria eterna proclamada por los líderes del gremio estelar.",
+          "Conseguir una recompensa masiva en créditos para abandonar su vida de mercenario.",
+          "Vengar la muerte de sus antiguos compañeros caídos en misiones pasadas."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué arma o artefacto obtiene Caelen al final del Santuario del Eco Caído para prepararse para el tramo final?",
+        "a": [
+          "Un núcleo de sobrecarga prohibido.",
+          "El Escudo de Resonancia.",
+          "Un rifle de plasma de repetición.",
+          "Una espada de pulso magnético."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿A qué enemigo derrota Caelen en la Forja de los Mil Brazos antes de asimilar una mejora de velocidad?",
+        "a": [
+          "A una horda de guardianes espectrales formados por memoria residual.",
+          "A Fornax, un autómata centinela dotado de cuatro extremidades de titanio.",
+          "A un enjambre de Null-Crawlers devoradores de energía.",
+          "A un clon de energía invocado por el propio Malakor."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué decisión toma Caelen en el Mercado Sombrío al interactuar con el armero enigmático?",
+        "a": [
+          "Decide no comprar nada para conservar intactos sus créditos estelares y su inventario.",
+          "Acepta intercambiar los fragmentos de memoria recolectados por un núcleo de sobrecarga prohibido.",
+          "Vende su espada de pulso magnético a cambio de nanobots de curación avanzada.",
+          "Rechaza el trato para evitar que su sistema nervioso sufra daños irreversibles."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cuál es la consecuencia inmediata de la derrota y desintegración de Malakor al final de la historia?",
+        "a": [
+          "El sector industrial de Vex-Thalis explota por completo, destruyendo todos los mundos conectados.",
+          "La gran mazmorra inicia su reinicio automático, liberando las conexiones de miles de mundos prisioneros.",
+          "El multiverso colapsa en una tormenta definitiva de datos corruptos y errores fatales.",
+          "Caelen asume el trono como el nuevo arquitecto supremo del imperio virtual."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What primary motivation drives Caelen to accept the contract to challenge Malakor?",
+        "a": [
+          "The silent promise to end an era of digital stagnation.",
+          "Obtaining eternal glory proclaimed by the leaders of the stellar guild.",
+          "Acquiring a massive reward in credits to abandon his life as a mercenary.",
+          "Avenging the death of his former comrades fallen in past missions."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What weapon or artifact does Caelen obtain at the end of the Sanctuary of the Fallen Echo to prepare for the final stretch?",
+        "a": [
+          "A forbidden overload core.",
+          "The Resonance Shield.",
+          "A repeating plasma rifle.",
+          "A magnetic pulse sword."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which enemy does Caelen defeat in the Forge of a Thousand Arms before assimilating a speed upgrade?",
+        "a": [
+          "A horde of spectral guardians formed by residual memory.",
+          "Fornax, a sentinel automaton equipped with four titanium limbs.",
+          "A swarm of energy-devouring Null-Crawlers.",
+          "An energy clone summoned by Malakor himself."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What decision does Caelen make in the Shadow Market when interacting with the enigmatic armorer?",
+        "a": [
+          "He decides not to buy anything to keep his stellar credits and inventory intact.",
+          "He agrees to exchange the collected memory fragments for a forbidden overload core.",
+          "He sells his magnetic pulse sword in exchange for advanced healing nanobots.",
+          "He rejects the deal to prevent his nervous system from suffering irreversible damage."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What is the immediate consequence of Malakor's defeat and disintegration at the end of the story?",
+        "a": [
+          "The industrial sector of Vex-Thalis completely explodes, destroying all connected worlds.",
+          "The grand dungeon initiates its automatic reboot, freeing the connections of thousands of imprisoned worlds.",
+          "The multiverse collapses into a definitive storm of corrupt data and fatal errors.",
+          "Caelen assumes the throne as the new supreme architect of the virtual empire."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/theeternalfallofmalakorinvexthalis-en/voz1.mp3",
+    "musicaFondo": "storycard/theeternalfallofmalakorinvexthalis-en.mp3",
+    "fechaCreacion": "2026-11-30T06:22:05.908Z"
+  },
+  {
     "id": 1795411205144,
     "titulo": "El Vórtice Silencioso de Ouro-Vandis",
     "fraseInspiracion": "Cuando el abismo ruge, solo un pulso firme detiene la caída.",

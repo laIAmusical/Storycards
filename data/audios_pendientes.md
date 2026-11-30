@@ -106,3 +106,21 @@ Sube cada archivo a su ruta exacta (voz y música). La storycard funciona sin el
 
 ## The Suspended Dream of Aeris-Thalon (2026-11-23)
 - [ ] `storycard/thesuspendeddreamofaeristhalon-en.mp3`
+
+## El Pulso Fracturado de Cronos-Vane (2026-11-30)
+- [ ] `storycard/elpulsofracturadodecronosvane.mp3`
+
+## The Fractured Pulse of Cronos-Vane (2026-11-30)
+- [ ] `storycard/thefracturedpulseofcronosvane-en.mp3`
+
+## La Danza Eterna de Kaelen en Valen-Onyx (2026-11-30)
+- [ ] `storycard/ladanzaeternadekaelenenvalenonyx.mp3`
+
+## The Eternal Dance of Kaelen in Valen-Onyx (2026-11-30)
+- [ ] `storycard/theeternaldanceofkaeleninvalenonyx-en.mp3`
+
+## La Caída Eterna de Malakor en Vex-Thalis (2026-11-30)
+- [ ] `storycard/lacaidaeternademalakorenvexthalis.mp3`
+
+## The Eternal Fall of Malakor in Vex-Thalis (2026-11-30)
+- [ ] `storycard/theeternalfallofmalakorinvexthalis-en.mp3`

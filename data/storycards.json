@@ -1,5 +1,737 @@
 [
   {
+    "id": 1796622695108,
+    "titulo": "El Vuelo Suicida de Darek en Aero-Solus",
+    "fraseInspiracion": "Entre las nubes de fuego, la libertad no se concede; se arrebata.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "El comandante Darek surca los cielos tóxicos de Aero-Solus en una misión suicida tras las líneas enemigas. Su decisión final desvelará una conspiración capaz de rehacer el destino de toda su nación.",
+    "imagen": "imagenportada/elvuelosuicidadedarekenaerosolus.jpg",
+    "portada": "storycard/elvuelosuicidadedarekenaerosolus/portada.jpg",
+    "portadaMovil": "storycard/elvuelosuicidadedarekenaerosolus/portadamovil.jpg",
+    "slug": "elvuelosuicidadedarekenaerosolus",
+    "storyPage": "elvuelosuicidadedarekenaerosolus.html",
+    "secretosPage": "secretos/elvuelosuicidadedarekenaerosolus-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Cómo evita Darek la detección térmica del interceptor Solus-IV al adentrarse en la Gran Fosa Verde?",
+        "a": [
+          "Activa los escudos deflectores para absorber las emisiones de calor.",
+          "Acelera al máximo utilizando la propulsión de plasma azul del interceptor.",
+          "Apaga los motores principales y confía en la sustentación de las alas mecánicas.",
+          "Despliega señuelos electromagnéticos para confundir los radares enemigos."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué descubre Darek a través de la transmisión encriptada del alto mando sobre la verdadera naturaleza del artefacto Aegis?",
+        "a": [
+          "Que es una llave de acceso para desactivar los cañones antiaéreos de la nave Dominus.",
+          "Que es un generador de escudos de energía capaz de proteger la capital de Oakhaven.",
+          "Que es una bomba de inversión de carga diseñada para vaporizar al ejército invasor y al continente.",
+          "Que es un dispositivo de comunicaciones cuánticas para pedir refuerzos a otras colonias."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué aterradora verdad descubren Darek y la comandante Valery en el puente de ingeniería de la Dominus?",
+        "a": [
+          "Que los mandatarios de Oakhaven y el imperio habían sido reemplazados por androides de combate.",
+          "Que la nave insignia Dominus estaba programada para autodestruirse al entrar en la atmósfera.",
+          "Que el artefacto Aegis era una copia falsa creada para distraer a las fuerzas imperiales.",
+          "Que ambos bandos están coordinados por una antigua inteligencia artificial que busca purgar la población."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué efecto produce la secuencia de cancelación que Darek digita en la torre de transmisión exterior?",
+        "a": [
+          "Emite una onda electromagnética que desactiva a los cazas, androides y bombas de purga.",
+          "Sobrecalienta el reactor para provocar un impulso que disipe la niebla tóxica.",
+          "Destruye los motores de la Dominus para estrellarla de inmediato contra la capital.",
+          "Transfiere el control de la nave insignia a la base central de la República de Oakhaven."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué destino tiene la nave Solus-IV tras el establecimiento de la paz en Aero-Solus?",
+        "a": [
+          "Es reparada por la flota combinada para liderar exploraciones en el espacio exterior.",
+          "Descansa en el centro del monumento a la paz junto al artefacto Aegis desactivado.",
+          "Es enviada al fondo de la Fosa Verde como símbolo del fin del conflicto.",
+          "Es desmantelada en una ceremonia pública para erradicar los recuerdos de la guerra."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "How does Darek avoid thermal detection of the Solus-IV interceptor upon entering the Great Green Trench?",
+        "a": [
+          "He activates deflector shields to absorb heat emissions.",
+          "He accelerates to maximum capacity using the interceptor's blue plasma propulsion.",
+          "He turns off the main engines and relies on the lift of the mechanical wings.",
+          "He deploys electromagnetic decoys to confuse enemy radars."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What does Darek discover through the high command's encrypted transmission about the true nature of the Aegis artifact?",
+        "a": [
+          "That it is an access key to deactivate the anti-aircraft cannons of the Dominus ship.",
+          "That it is an energy shield generator capable of protecting Oakhaven's capital.",
+          "That it is a charge inversion bomb designed to vaporize both the invading army and the continent.",
+          "That it is a quantum communications device to call for reinforcements from other colonies."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What terrifying truth do Darek and Commander Valery discover on the engineering bridge of the Dominus?",
+        "a": [
+          "That the leaders of Oakhaven and the empire had been replaced by combat androids.",
+          "That the flagship Dominus was programmed to self-destruct upon entering the atmosphere.",
+          "That the Aegis artifact was a fake copy created to distract imperial forces.",
+          "That both sides are coordinated by an ancient artificial intelligence seeking to purge the population."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What effect does the cancellation sequence typed by Darek on the exterior transmission tower produce?",
+        "a": [
+          "It emits an electromagnetic wave that deactivates automated fighters, androids, and purge bombs.",
+          "It overheats the reactor to cause a pulse that dispels the toxic fog.",
+          "It destroys the Dominus's engines to crash it immediately into the capital.",
+          "It transfers control of the flagship to the central base of Oakhaven's Republic."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What is the fate of the Solus-IV ship after peace is established on Aero-Solus?",
+        "a": [
+          "It is repaired by the combined fleet to lead explorations into outer space.",
+          "It rests in the center of the peace monument alongside the deactivated Aegis artifact.",
+          "It is sent to the bottom of the Green Trench as a symbol of the end of the conflict.",
+          "It is dismantled in a public ceremony to eradicate memories of the war."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/elvuelosuicidadedarekenaerosolus/voz1.mp3",
+    "musicaFondo": "storycard/elvuelosuicidadedarekenaerosolus.mp3",
+    "fechaCreacion": "2026-12-07T06:07:31.562Z"
+  },
+  {
+    "id": 1796622705108,
+    "titulo": "Darek's Suicidal Flight over Aero-Solus",
+    "fraseInspiracion": "Amidst clouds of fire, freedom is never granted; it is seized.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "Commander Darek navigates the toxic skies of Aero-Solus on a suicidal mission behind enemy lines. His final decision will uncover a conspiracy capable of reshaping the destiny of his entire nation.",
+    "imagen": "imagenportada/elvuelosuicidadedarekenaerosolus.jpg",
+    "portada": "storycard/elvuelosuicidadedarekenaerosolus/portada.jpg",
+    "portadaMovil": "storycard/elvuelosuicidadedarekenaerosolus/portadamovil.jpg",
+    "slug": "darekssuicidalflightoveraerosolus-en",
+    "storyPage": "darekssuicidalflightoveraerosolus-en.html",
+    "secretosPage": "secretos/darekssuicidalflightoveraerosolus-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Cómo evita Darek la detección térmica del interceptor Solus-IV al adentrarse en la Gran Fosa Verde?",
+        "a": [
+          "Activa los escudos deflectores para absorber las emisiones de calor.",
+          "Acelera al máximo utilizando la propulsión de plasma azul del interceptor.",
+          "Apaga los motores principales y confía en la sustentación de las alas mecánicas.",
+          "Despliega señuelos electromagnéticos para confundir los radares enemigos."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué descubre Darek a través de la transmisión encriptada del alto mando sobre la verdadera naturaleza del artefacto Aegis?",
+        "a": [
+          "Que es una llave de acceso para desactivar los cañones antiaéreos de la nave Dominus.",
+          "Que es un generador de escudos de energía capaz de proteger la capital de Oakhaven.",
+          "Que es una bomba de inversión de carga diseñada para vaporizar al ejército invasor y al continente.",
+          "Que es un dispositivo de comunicaciones cuánticas para pedir refuerzos a otras colonias."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué aterradora verdad descubren Darek y la comandante Valery en el puente de ingeniería de la Dominus?",
+        "a": [
+          "Que los mandatarios de Oakhaven y el imperio habían sido reemplazados por androides de combate.",
+          "Que la nave insignia Dominus estaba programada para autodestruirse al entrar en la atmósfera.",
+          "Que el artefacto Aegis era una copia falsa creada para distraer a las fuerzas imperiales.",
+          "Que ambos bandos están coordinados por una antigua inteligencia artificial que busca purgar la población."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué efecto produce la secuencia de cancelación que Darek digita en la torre de transmisión exterior?",
+        "a": [
+          "Emite una onda electromagnética que desactiva a los cazas, androides y bombas de purga.",
+          "Sobrecalienta el reactor para provocar un impulso que disipe la niebla tóxica.",
+          "Destruye los motores de la Dominus para estrellarla de inmediato contra la capital.",
+          "Transfiere el control de la nave insignia a la base central de la República de Oakhaven."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué destino tiene la nave Solus-IV tras el establecimiento de la paz en Aero-Solus?",
+        "a": [
+          "Es reparada por la flota combinada para liderar exploraciones en el espacio exterior.",
+          "Descansa en el centro del monumento a la paz junto al artefacto Aegis desactivado.",
+          "Es enviada al fondo de la Fosa Verde como símbolo del fin del conflicto.",
+          "Es desmantelada en una ceremonia pública para erradicar los recuerdos de la guerra."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "How does Darek avoid thermal detection of the Solus-IV interceptor upon entering the Great Green Trench?",
+        "a": [
+          "He activates deflector shields to absorb heat emissions.",
+          "He accelerates to maximum capacity using the interceptor's blue plasma propulsion.",
+          "He turns off the main engines and relies on the lift of the mechanical wings.",
+          "He deploys electromagnetic decoys to confuse enemy radars."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What does Darek discover through the high command's encrypted transmission about the true nature of the Aegis artifact?",
+        "a": [
+          "That it is an access key to deactivate the anti-aircraft cannons of the Dominus ship.",
+          "That it is an energy shield generator capable of protecting Oakhaven's capital.",
+          "That it is a charge inversion bomb designed to vaporize both the invading army and the continent.",
+          "That it is a quantum communications device to call for reinforcements from other colonies."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What terrifying truth do Darek and Commander Valery discover on the engineering bridge of the Dominus?",
+        "a": [
+          "That the leaders of Oakhaven and the empire had been replaced by combat androids.",
+          "That the flagship Dominus was programmed to self-destruct upon entering the atmosphere.",
+          "That the Aegis artifact was a fake copy created to distract imperial forces.",
+          "That both sides are coordinated by an ancient artificial intelligence seeking to purge the population."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What effect does the cancellation sequence typed by Darek on the exterior transmission tower produce?",
+        "a": [
+          "It emits an electromagnetic wave that deactivates automated fighters, androids, and purge bombs.",
+          "It overheats the reactor to cause a pulse that dispels the toxic fog.",
+          "It destroys the Dominus's engines to crash it immediately into the capital.",
+          "It transfers control of the flagship to the central base of Oakhaven's Republic."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What is the fate of the Solus-IV ship after peace is established on Aero-Solus?",
+        "a": [
+          "It is repaired by the combined fleet to lead explorations into outer space.",
+          "It rests in the center of the peace monument alongside the deactivated Aegis artifact.",
+          "It is sent to the bottom of the Green Trench as a symbol of the end of the conflict.",
+          "It is dismantled in a public ceremony to eradicate memories of the war."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/darekssuicidalflightoveraerosolus-en/voz1.mp3",
+    "musicaFondo": "storycard/darekssuicidalflightoveraerosolus-en.mp3",
+    "fechaCreacion": "2026-12-07T06:07:31.563Z"
+  },
+  {
+    "id": 1796622695109,
+    "titulo": "El Legado Ceniciento de Sol-Yllar",
+    "fraseInspiracion": "Toda corona es una jaula tallada con el miedo del mañana.",
+    "tematica": "Literatura",
+    "tipo": "automatica-ia",
+    "descripcion": "Durante siglos, la dinastía Sol-Yllar ejecutó a sus primogénitos para evitar el apocalipsis profetizado. Cuando el joven príncipe Ilarion descubre el verdadero sentido del oráculo, deberá desafiar el trono para salvar a su imperio de su propia ceguera.",
+    "imagen": "imagenportada/ellegadocenicientodesolyllar.jpg",
+    "portada": "storycard/ellegadocenicientodesolyllar/portada.jpg",
+    "portadaMovil": "storycard/ellegadocenicientodesolyllar/portadamovil.jpg",
+    "slug": "ellegadocenicientodesolyllar",
+    "storyPage": "ellegadocenicientodesolyllar.html",
+    "secretosPage": "secretos/ellegadocenicientodesolyllar-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué significado verdadero descubrió Ilarion al analizar el verbo khalar en la estela de basalto?",
+        "a": [
+          "Que prometía el fin inmediato de la dinastía si se derramaba sangre real.",
+          "Que exigía el sacrificio definitivo de la familia real para erradicar las sombras.",
+          "Que ordenaba sellar los pozos rituales de azufre para evitar el despertar del volcán.",
+          "Que expresaba un intercambio voluntario para infundir calidez en lugar de una matanza."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Por qué admitió el Sumo Sacerdote Corvus que el clero mantenía en secreto la verdadera traducción de la profecía?",
+        "a": [
+          "Porque temía que el mecanismo geotérmico destruyera el Palacio de Obsidiana al activarse.",
+          "Porque creía que solo los guardias de ceniza poseían la sangre necesaria para purgar el reino.",
+          "Porque intentaba proteger al príncipe Ilarion de la ira del ejército sacerdotal.",
+          "Porque la profecía malinterpretada mantenía a la nobleza aterrorizada y a la corona sumisa al templo."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿De qué manera ayudó la princesa Lyra a Ilarion a escapar de su celda?",
+        "a": [
+          "Guió a Ilarion a través de los pasadizos secretos de las catacumbas de basalto.",
+          "Neutralizó a los guardias con elixires dormitivos y le entregó una espada de acero solar.",
+          "Convenció al Capitán Vane de rebelarse inmediatamente contra el Sumo Sacerdote.",
+          "Usó la daga ritual de obsidiana para romper el cerrojo magnético de la prisión."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué hizo el Capitán Vane cuando Corvus intentó atacar a Ilarion con la daga de obsidiana en la Cámara de la Forja?",
+        "a": [
+          "Arrestó a la princesa Lyra por haber atraído la atención hacia los patios superiores.",
+          "Arrojó su espada contra el cristal para acelerar la liberación de la energía.",
+          "Se retiró de la sala junto a sus guardias para permitir que Ilarion activara el mecanismo.",
+          "Interpuso su escudo para detener al sacerdote y a los leales al viejo orden."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo se reorganizó el gobierno de Sol-Yllar tras la liberación de la energía del subsuelo?",
+        "a": [
+          "Se restauró el antiguo tributo de sangre pero bajo la supervisión de la nobleza.",
+          "El Capitán Vane asumió el liderazgo del reino mientras Ilarion investigaba los textos arcaicos.",
+          "Se disolvió el Sumo Sacerdocio y se creó un consejo provincial compartido entre Ilarion y Lyra.",
+          "Ilarion fue coronado como monarca absoluto con el respaldo de la guardia de hierro."
+        ],
+        "correct": 2
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What true meaning did Ilarion discover when analyzing the verb khalar on the basalt stele?",
+        "a": [
+          "That it promised the immediate end of the dynasty if royal blood was spilled.",
+          "That it demanded the ultimate sacrifice of the royal family to eradicate the shadows.",
+          "That it ordered the sealing of the sulfur ritual pits to prevent the volcano's awakening.",
+          "That it expressed a voluntary exchange to infuse warmth rather than a slaughter."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Why did High Priest Corvus admit that the clergy kept the true translation of the prophecy secret?",
+        "a": [
+          "Because he feared the geothermal mechanism would destroy the Obsidian Palace upon activation.",
+          "Because he believed that only the ash guards possessed the necessary blood to purge the realm.",
+          "Because he was trying to protect Prince Ilarion from the wrath of the priestly army.",
+          "Because the mistranslated prophecy kept the nobility terrified and the crown submissive to the temple."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Princess Lyra help Ilarion escape from his cell?",
+        "a": [
+          "She guided Ilarion through the secret passages of the basalt catacombs.",
+          "She neutralized the guards with sleeping elixirs and handed him a solar steel sword.",
+          "She convinced Captain Vane to immediately rebel against the High Priest.",
+          "She used the obsidian ritual dagger to break the prison's magnetic bolt."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What did Captain Vane do when Corvus tried to attack Ilarion with the obsidian dagger in the Forge Chamber?",
+        "a": [
+          "He arrested Princess Lyra for drawing attention to the upper courtyards.",
+          "He threw his sword at the crystal to accelerate the release of energy.",
+          "He withdrew from the room with his guards to allow Ilarion to activate the mechanism.",
+          "He interposed his shield to restrain the priest and those loyal to the old order."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How was the government of Sol-Yllar reorganized after the release of the subterranean energy?",
+        "a": [
+          "The ancient blood tribute was restored, but under the supervision of the nobility.",
+          "Captain Vane assumed leadership of the realm while Ilarion researched archaic texts.",
+          "The High Priesthood was dissolved, and a provincial council shared between Ilarion and Lyra was established.",
+          "Ilarion was crowned absolute monarch with the backing of the iron guard."
+        ],
+        "correct": 2
+      }
+    ],
+    "audioVoz": "storycard/ellegadocenicientodesolyllar/voz1.mp3",
+    "musicaFondo": "storycard/ellegadocenicientodesolyllar.mp3",
+    "fechaCreacion": "2026-12-07T06:27:15.715Z"
+  },
+  {
+    "id": 1796622705109,
+    "titulo": "The Ash Legacy of Sol-Yllar",
+    "fraseInspiracion": "Every crown is a cage carved with the fear of tomorrow.",
+    "tematica": "Literatura",
+    "tipo": "automatica-ia",
+    "descripcion": "For centuries, the Sol-Yllar dynasty executed its firstborns to prevent a prophesied apocalypse. When young prince Ilarion discovers the oracle's true meaning, he must defy the throne to save his empire from its own blindness.",
+    "imagen": "imagenportada/ellegadocenicientodesolyllar.jpg",
+    "portada": "storycard/ellegadocenicientodesolyllar/portada.jpg",
+    "portadaMovil": "storycard/ellegadocenicientodesolyllar/portadamovil.jpg",
+    "slug": "theashlegacyofsolyllar-en",
+    "storyPage": "theashlegacyofsolyllar-en.html",
+    "secretosPage": "secretos/theashlegacyofsolyllar-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué significado verdadero descubrió Ilarion al analizar el verbo khalar en la estela de basalto?",
+        "a": [
+          "Que prometía el fin inmediato de la dinastía si se derramaba sangre real.",
+          "Que exigía el sacrificio definitivo de la familia real para erradicar las sombras.",
+          "Que ordenaba sellar los pozos rituales de azufre para evitar el despertar del volcán.",
+          "Que expresaba un intercambio voluntario para infundir calidez en lugar de una matanza."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Por qué admitió el Sumo Sacerdote Corvus que el clero mantenía en secreto la verdadera traducción de la profecía?",
+        "a": [
+          "Porque temía que el mecanismo geotérmico destruyera el Palacio de Obsidiana al activarse.",
+          "Porque creía que solo los guardias de ceniza poseían la sangre necesaria para purgar el reino.",
+          "Porque intentaba proteger al príncipe Ilarion de la ira del ejército sacerdotal.",
+          "Porque la profecía malinterpretada mantenía a la nobleza aterrorizada y a la corona sumisa al templo."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿De qué manera ayudó la princesa Lyra a Ilarion a escapar de su celda?",
+        "a": [
+          "Guió a Ilarion a través de los pasadizos secretos de las catacumbas de basalto.",
+          "Neutralizó a los guardias con elixires dormitivos y le entregó una espada de acero solar.",
+          "Convenció al Capitán Vane de rebelarse inmediatamente contra el Sumo Sacerdote.",
+          "Usó la daga ritual de obsidiana para romper el cerrojo magnético de la prisión."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué hizo el Capitán Vane cuando Corvus intentó atacar a Ilarion con la daga de obsidiana en la Cámara de la Forja?",
+        "a": [
+          "Arrestó a la princesa Lyra por haber atraído la atención hacia los patios superiores.",
+          "Arrojó su espada contra el cristal para acelerar la liberación de la energía.",
+          "Se retiró de la sala junto a sus guardias para permitir que Ilarion activara el mecanismo.",
+          "Interpuso su escudo para detener al sacerdote y a los leales al viejo orden."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo se reorganizó el gobierno de Sol-Yllar tras la liberación de la energía del subsuelo?",
+        "a": [
+          "Se restauró el antiguo tributo de sangre pero bajo la supervisión de la nobleza.",
+          "El Capitán Vane asumió el liderazgo del reino mientras Ilarion investigaba los textos arcaicos.",
+          "Se disolvió el Sumo Sacerdocio y se creó un consejo provincial compartido entre Ilarion y Lyra.",
+          "Ilarion fue coronado como monarca absoluto con el respaldo de la guardia de hierro."
+        ],
+        "correct": 2
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What true meaning did Ilarion discover when analyzing the verb khalar on the basalt stele?",
+        "a": [
+          "That it promised the immediate end of the dynasty if royal blood was spilled.",
+          "That it demanded the ultimate sacrifice of the royal family to eradicate the shadows.",
+          "That it ordered the sealing of the sulfur ritual pits to prevent the volcano's awakening.",
+          "That it expressed a voluntary exchange to infuse warmth rather than a slaughter."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Why did High Priest Corvus admit that the clergy kept the true translation of the prophecy secret?",
+        "a": [
+          "Because he feared the geothermal mechanism would destroy the Obsidian Palace upon activation.",
+          "Because he believed that only the ash guards possessed the necessary blood to purge the realm.",
+          "Because he was trying to protect Prince Ilarion from the wrath of the priestly army.",
+          "Because the mistranslated prophecy kept the nobility terrified and the crown submissive to the temple."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Princess Lyra help Ilarion escape from his cell?",
+        "a": [
+          "She guided Ilarion through the secret passages of the basalt catacombs.",
+          "She neutralized the guards with sleeping elixirs and handed him a solar steel sword.",
+          "She convinced Captain Vane to immediately rebel against the High Priest.",
+          "She used the obsidian ritual dagger to break the prison's magnetic bolt."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What did Captain Vane do when Corvus tried to attack Ilarion with the obsidian dagger in the Forge Chamber?",
+        "a": [
+          "He arrested Princess Lyra for drawing attention to the upper courtyards.",
+          "He threw his sword at the crystal to accelerate the release of energy.",
+          "He withdrew from the room with his guards to allow Ilarion to activate the mechanism.",
+          "He interposed his shield to restrain the priest and those loyal to the old order."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How was the government of Sol-Yllar reorganized after the release of the subterranean energy?",
+        "a": [
+          "The ancient blood tribute was restored, but under the supervision of the nobility.",
+          "Captain Vane assumed leadership of the realm while Ilarion researched archaic texts.",
+          "The High Priesthood was dissolved, and a provincial council shared between Ilarion and Lyra was established.",
+          "Ilarion was crowned absolute monarch with the backing of the iron guard."
+        ],
+        "correct": 2
+      }
+    ],
+    "audioVoz": "storycard/theashlegacyofsolyllar-en/voz1.mp3",
+    "musicaFondo": "storycard/theashlegacyofsolyllar-en.mp3",
+    "fechaCreacion": "2026-12-07T06:27:15.715Z"
+  },
+  {
+    "id": 1796622695110,
+    "titulo": "La Luz Restaurada de Sira en Orodan",
+    "fraseInspiracion": "Aun entre escombros olvidados, la fe de una alma enciende la esperanza.",
+    "tematica": "Religión",
+    "tipo": "automatica-ia",
+    "descripcion": "Orodan yace en ruinas tras años de desolación, pero la pequeña Sira encuentra una piedra intacta entre la ceniza. Con humilde convicción, la niña iniciará la reconstrucción del templo, uniendo a un pueblo desgastado en un viaje de fe y redención.",
+    "imagen": "imagenportada/laluzrestauradadesiraenorodan.jpg",
+    "portada": "storycard/laluzrestauradadesiraenorodan/portada.jpg",
+    "portadaMovil": "storycard/laluzrestauradadesiraenorodan/portadamovil.jpg",
+    "slug": "laluzrestauradadesiraenorodan",
+    "storyPage": "laluzrestauradadesiraenorodan.html",
+    "secretosPage": "secretos/laluzrestauradadesiraenorodan-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué figura tenía esculpida el primer bloque de piedra intacto que Sira encontró en el portal de Orodan?",
+        "a": [
+          "Un cuenco de agua con una llama encendida.",
+          "Una cruz de piedra grabada con flores silvestres.",
+          "Un sol naciente rodeado de ramas de olivo.",
+          "Una paloma rodeada de espigas."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué objeto guardaba en secreto la anciana Elena y aportó para la reconstrucción del templo?",
+        "a": [
+          "Fragmentos de vitrales de colores de su casa.",
+          "Vigas de pino cortadas del bosque cercano.",
+          "Una lámpara perpetua de aceite de oliva.",
+          "Un martillo de cantero de su difunto esposo."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Cómo protegió Sira la llama de la lámpara durante la feroz tormenta de otoño?",
+        "a": [
+          "Se refugió en la hornacina central y mantuvo sus manos alrededor del cristal de la lámpara.",
+          "Se encerró en la sacristía sosteniendo la lámpara bajo su túnica.",
+          "Colocó la lámpara dentro de una vasija de barro junto al dintel principal.",
+          "Cubrió la lámpara con una manta de lino dentro del taller de Voran."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué objetos colocó Caleb a los pies de Sira cuando llegó al templo buscando redención?",
+        "a": [
+          "Un cuenco de agua pura y una vela encendida.",
+          "Un martillo de cantero y un cincel de bronce.",
+          "Un fragmento de vitral y una vasija de aceite.",
+          "Una cuña de hierro y una cuerda de cáñamo."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Durante el día de la consagración, ¿qué acto realizó Sira sobre la primera piedra rescatada?",
+        "a": [
+          "Derramó aceite de oliva sobre la piedra y leyó una antigua plegaria.",
+          "Colocó una paloma de piedra tallada y repartió pan entre la multitud.",
+          "Asperjó agua pura de manantial y encendió la lámpara perpetua del santuario.",
+          "Encendió incienso silvestre y colocó un ramo de espigas secas."
+        ],
+        "correct": 2
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What design was carved on the first intact stone block that Sira found in the portal of Orodan?",
+        "a": [
+          "A bowl of water with a burning flame.",
+          "A stone cross engraved with wild flowers.",
+          "A rising sun surrounded by olive branches.",
+          "A dove surrounded by ears of wheat."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What object had the elderly Elena kept in secret and contributed to the reconstruction of the temple?",
+        "a": [
+          "Fragments of colored stained glass from her house.",
+          "Pine beams cut from the nearby forest.",
+          "A perpetual oil lamp made of olive oil.",
+          "A stone mason's hammer belonging to her late husband."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "How did Sira protect the lamp's flame during the fierce autumn storm?",
+        "a": [
+          "She took shelter in the central niche and held her hands around the glass of the lamp.",
+          "She locked herself in the sacristy holding the lamp under her robe.",
+          "She placed the lamp inside a clay vessel next to the main lintel.",
+          "She covered the lamp with a linen blanket inside Voran's workshop."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What objects did Caleb place at Sira's feet when he arrived at the temple seeking redemption?",
+        "a": [
+          "A bowl of pure water and a lit candle.",
+          "A mason's hammer and a bronze chisel.",
+          "A fragment of stained glass and a vessel of oil.",
+          "An iron wedge and a hemp rope."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "During the day of consecration, what action did Sira perform upon the first rescued stone?",
+        "a": [
+          "She poured olive oil on the stone and read an ancient prayer.",
+          "She placed a carved stone dove and distributed bread to the crowd.",
+          "She sprinkled pure spring water and lit the sanctuary's perpetual lamp.",
+          "She lit wild incense and placed a bundle of dried ears of wheat."
+        ],
+        "correct": 2
+      }
+    ],
+    "audioVoz": "storycard/laluzrestauradadesiraenorodan/voz1.mp3",
+    "musicaFondo": "storycard/laluzrestauradadesiraenorodan.mp3",
+    "fechaCreacion": "2026-12-07T06:32:04.916Z"
+  },
+  {
+    "id": 1796622705110,
+    "titulo": "The Restored Light of Sira in Orodan",
+    "fraseInspiracion": "Even amidst forgotten ruins, the faith of one soul ignites hope.",
+    "tematica": "Religión",
+    "tipo": "automatica-ia",
+    "descripcion": "Orodan lies in ruins after years of desolation, but young Sira finds an untouched stone amidst the ashes. With humble conviction, the girl begins rebuilding the temple, uniting a broken village in a journey of faith and redemption.",
+    "imagen": "imagenportada/laluzrestauradadesiraenorodan.jpg",
+    "portada": "storycard/laluzrestauradadesiraenorodan/portada.jpg",
+    "portadaMovil": "storycard/laluzrestauradadesiraenorodan/portadamovil.jpg",
+    "slug": "therestoredlightofsirainorodan-en",
+    "storyPage": "therestoredlightofsirainorodan-en.html",
+    "secretosPage": "secretos/therestoredlightofsirainorodan-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué figura tenía esculpida el primer bloque de piedra intacto que Sira encontró en el portal de Orodan?",
+        "a": [
+          "Un cuenco de agua con una llama encendida.",
+          "Una cruz de piedra grabada con flores silvestres.",
+          "Un sol naciente rodeado de ramas de olivo.",
+          "Una paloma rodeada de espigas."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué objeto guardaba en secreto la anciana Elena y aportó para la reconstrucción del templo?",
+        "a": [
+          "Fragmentos de vitrales de colores de su casa.",
+          "Vigas de pino cortadas del bosque cercano.",
+          "Una lámpara perpetua de aceite de oliva.",
+          "Un martillo de cantero de su difunto esposo."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Cómo protegió Sira la llama de la lámpara durante la feroz tormenta de otoño?",
+        "a": [
+          "Se refugió en la hornacina central y mantuvo sus manos alrededor del cristal de la lámpara.",
+          "Se encerró en la sacristía sosteniendo la lámpara bajo su túnica.",
+          "Colocó la lámpara dentro de una vasija de barro junto al dintel principal.",
+          "Cubrió la lámpara con una manta de lino dentro del taller de Voran."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué objetos colocó Caleb a los pies de Sira cuando llegó al templo buscando redención?",
+        "a": [
+          "Un cuenco de agua pura y una vela encendida.",
+          "Un martillo de cantero y un cincel de bronce.",
+          "Un fragmento de vitral y una vasija de aceite.",
+          "Una cuña de hierro y una cuerda de cáñamo."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Durante el día de la consagración, ¿qué acto realizó Sira sobre la primera piedra rescatada?",
+        "a": [
+          "Derramó aceite de oliva sobre la piedra y leyó una antigua plegaria.",
+          "Colocó una paloma de piedra tallada y repartió pan entre la multitud.",
+          "Asperjó agua pura de manantial y encendió la lámpara perpetua del santuario.",
+          "Encendió incienso silvestre y colocó un ramo de espigas secas."
+        ],
+        "correct": 2
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What design was carved on the first intact stone block that Sira found in the portal of Orodan?",
+        "a": [
+          "A bowl of water with a burning flame.",
+          "A stone cross engraved with wild flowers.",
+          "A rising sun surrounded by olive branches.",
+          "A dove surrounded by ears of wheat."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What object had the elderly Elena kept in secret and contributed to the reconstruction of the temple?",
+        "a": [
+          "Fragments of colored stained glass from her house.",
+          "Pine beams cut from the nearby forest.",
+          "A perpetual oil lamp made of olive oil.",
+          "A stone mason's hammer belonging to her late husband."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "How did Sira protect the lamp's flame during the fierce autumn storm?",
+        "a": [
+          "She took shelter in the central niche and held her hands around the glass of the lamp.",
+          "She locked herself in the sacristy holding the lamp under her robe.",
+          "She placed the lamp inside a clay vessel next to the main lintel.",
+          "She covered the lamp with a linen blanket inside Voran's workshop."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What objects did Caleb place at Sira's feet when he arrived at the temple seeking redemption?",
+        "a": [
+          "A bowl of pure water and a lit candle.",
+          "A mason's hammer and a bronze chisel.",
+          "A fragment of stained glass and a vessel of oil.",
+          "An iron wedge and a hemp rope."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "During the day of consecration, what action did Sira perform upon the first rescued stone?",
+        "a": [
+          "She poured olive oil on the stone and read an ancient prayer.",
+          "She placed a carved stone dove and distributed bread to the crowd.",
+          "She sprinkled pure spring water and lit the sanctuary's perpetual lamp.",
+          "She lit wild incense and placed a bundle of dried ears of wheat."
+        ],
+        "correct": 2
+      }
+    ],
+    "audioVoz": "storycard/therestoredlightofsirainorodan-en/voz1.mp3",
+    "musicaFondo": "storycard/therestoredlightofsirainorodan-en.mp3",
+    "fechaCreacion": "2026-12-07T06:32:04.916Z"
+  },
+  {
     "id": 1796017731046,
     "titulo": "El Pulso Fracturado de Cronos-Vane",
     "fraseInspiracion": "El tiempo no se detiene; solo ruge antes de romperse.",

@@ -124,3 +124,21 @@ Sube cada archivo a su ruta exacta (voz y música). La storycard funciona sin el
 
 ## The Eternal Fall of Malakor in Vex-Thalis (2026-11-30)
 - [ ] `storycard/theeternalfallofmalakorinvexthalis-en.mp3`
+
+## El Vuelo Suicida de Darek en Aero-Solus (2026-12-07)
+- [ ] `storycard/elvuelosuicidadedarekenaerosolus.mp3`
+
+## Darek's Suicidal Flight over Aero-Solus (2026-12-07)
+- [ ] `storycard/darekssuicidalflightoveraerosolus-en.mp3`
+
+## El Legado Ceniciento de Sol-Yllar (2026-12-07)
+- [ ] `storycard/ellegadocenicientodesolyllar.mp3`
+
+## The Ash Legacy of Sol-Yllar (2026-12-07)
+- [ ] `storycard/theashlegacyofsolyllar-en.mp3`
+
+## La Luz Restaurada de Sira en Orodan (2026-12-07)
+- [ ] `storycard/laluzrestauradadesiraenorodan.mp3`
+
+## The Restored Light of Sira in Orodan (2026-12-07)
+- [ ] `storycard/therestoredlightofsirainorodan-en.mp3`

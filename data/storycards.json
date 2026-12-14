@@ -1,5 +1,741 @@
 [
   {
+    "id": 1797249930525,
+    "titulo": "La Carrera Desesperada por Aethel-Vorn",
+    "fraseInspiracion": "Incluso en el abismo, la voluntad humana enciende soles.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "Cuando los anclajes antigravitatorios de la ciudad vertical fallan, un piloto proscrito desciende al magma ardiente para reiniciar el núcleo. Cuarenta millones de vidas dependen de una última maniobra suicida.",
+    "imagen": "imagenportada/lacarreradesesperadaporaethelvorn.jpg",
+    "portada": "storycard/lacarreradesesperadaporaethelvorn/portada.jpg",
+    "portadaMovil": "storycard/lacarreradesesperadaporaethelvorn/portadamovil.jpg",
+    "slug": "lacarreradesesperadaporaethelvorn",
+    "storyPage": "lacarreradesesperadaporaethelvorn.html",
+    "secretosPage": "secretos/lacarreradesesperadaporaethelvorn-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué advertencia crítica transmite la ingeniera Lyra a Gideon durante su descenso en el Halcón Cenizo?",
+        "a": [
+          "Que los escudos térmicos de la nave fallarán si superan los diez mil metros de profundidad.",
+          "Que si la inclinación de la torre principal llega a doce grados, colapsará por cizalladura estructural.",
+          "Que las compuertas de la esclusa tres han quedado completamente bloqueadas por la lava.",
+          "Que el reactor ya ha consumido todas las reservas de deuterio disponibles en la plataforma."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cómo logra Gideon abrir una brecha en la compuerta de acceso número tres para entrar al complejo del Núcleo?",
+        "a": [
+          "Usando su cizalla de plasma para fundir los goznes del portalón desde la pasarela exterior.",
+          "Detonando una carga concentrada de refrigerante criogénico junto al enrejado metálico.",
+          "Estrellando deliberadamente el Halcón Cenizo contra el portalón tras eyectarse en el último segundo.",
+          "Disparando una salva de misiles de plasma desde el cañón rotatorio de su nave."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué contratiempo sufre Gideon al cruzar hacia la consola maestra sobre el foso de vacío térmico?",
+        "a": [
+          "Una ráfaga de vapor sulfuroso ciega por completo los sensores de navegación de su visor presurizado.",
+          "Un relámpago residual destruye los circuitos de su gancho magnético, obligándolo a avanzar a pulso por el cable.",
+          "Los electroimanes de sus botas se desactivan debido a la radiación que emana de la singularidad.",
+          "El cable de suspensión de alta tensión se rompe por la mitad, haciéndolo caer a una plataforma inferior."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué acción extrema realiza Gideon para proporcionar la chispa cinética que cierre el ciclo magnético del reactor?",
+        "a": [
+          "Sobrecarga la batería de su traje presurizado y la arroja directamente a la Esfera de Vorn.",
+          "Se suelta hacia el vórtice gravitatorio y dispara su última bengala térmica de emergencia al núcleo abierto.",
+          "Lanza una barra de titanio contra las bobinas de deuterio para provocar un cortocircuito mecánico.",
+          "Fuerza manualmente la tercera válvula de purga usando la cizalla de plasma como conductor."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿A qué distancia del lago de magma se detiene la ciudad de Aethel-Vorn antes de que los anillos magnéticos la eleven de nuevo?",
+        "a": [
+          "A cuatrocientos metros del borde inferior.",
+          "A quinientos metros del lecho volcánico.",
+          "A tres metros sobre el cráter de Caldera-Nadir.",
+          "Apenas a cincuenta metros de la superficie de lava."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What critical warning does the engineer Lyra relay to Gideon during his descent in the Halcón Cenizo?",
+        "a": [
+          "That the ship's thermal shields will fail if they exceed ten thousand meters of depth.",
+          "That if the main tower's tilt reaches twelve degrees, it will collapse from structural shear.",
+          "That the gates of airlock three have been completely blocked by lava.",
+          "That the reactor has already consumed all available deuterium reserves on the platform."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "How does Gideon breach access gate number three to enter the Core complex?",
+        "a": [
+          "By using his plasma shears to melt the hinges of the gate from the outer walkway.",
+          "By detonating a concentrated charge of cryogenic coolant beside the metal grating.",
+          "By deliberately crashing the Halcón Cenizo into the armored gate after ejecting at the last second.",
+          "By firing a salvo of plasma missiles from his ship's rotary cannon."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What setback does Gideon suffer while crossing toward the master console over the thermal vacuum pit?",
+        "a": [
+          "A blast of sulfurous steam completely blinds the navigation sensors on his pressurized visor.",
+          "A residual lightning bolt destroys the circuits of his magnetic hook, forcing him to pull himself along the cable by hand.",
+          "The electromagnets on his boots deactivate due to the radiation emanating from the singularity.",
+          "The high-voltage suspension cable snaps in half, causing him to fall onto a lower platform."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What extreme action does Gideon take to provide the kinetic spark needed to close the reactor's magnetic cycle?",
+        "a": [
+          "He overcharges his pressurized suit's battery and throws it directly into the Sphere of Vorn.",
+          "He releases himself into the gravitational vortex and fires his last emergency thermal flare into the open core.",
+          "He hurls a titanium bar into the deuterium coils to cause a mechanical short circuit.",
+          "He manually forces the third purge valve using his plasma shears as a conductor."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "At what distance from the magma lake does the city of Aethel-Vorn stop before the magnetic rings lift it back up?",
+        "a": [
+          "Four hundred meters from the lower rim.",
+          "Five hundred meters from the volcanic bed.",
+          "Three meters above the crater of Caldera-Nadir.",
+          "Barely fifty meters from the lava surface."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/lacarreradesesperadaporaethelvorn/voz1.mp3",
+    "musicaFondo": "storycard/lacarreradesesperadaporaethelvorn.mp3",
+    "fechaCreacion": "2026-12-14T12:13:48.686Z"
+  },
+  {
+    "id": 1797249940525,
+    "titulo": "The Desperate Race for Aethel-Vorn",
+    "fraseInspiracion": "Even in the abyss, human willpower ignites suns.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "When the anti-gravity anchors of a vertical city fail, an outlaw pilot plunges toward burning magma to reignite the core. Forty million lives depend on one final suicidal maneuver.",
+    "imagen": "imagenportada/lacarreradesesperadaporaethelvorn.jpg",
+    "portada": "storycard/lacarreradesesperadaporaethelvorn/portada.jpg",
+    "portadaMovil": "storycard/lacarreradesesperadaporaethelvorn/portadamovil.jpg",
+    "slug": "thedesperateraceforaethelvorn-en",
+    "storyPage": "thedesperateraceforaethelvorn-en.html",
+    "secretosPage": "secretos/thedesperateraceforaethelvorn-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué advertencia crítica transmite la ingeniera Lyra a Gideon durante su descenso en el Halcón Cenizo?",
+        "a": [
+          "Que los escudos térmicos de la nave fallarán si superan los diez mil metros de profundidad.",
+          "Que si la inclinación de la torre principal llega a doce grados, colapsará por cizalladura estructural.",
+          "Que las compuertas de la esclusa tres han quedado completamente bloqueadas por la lava.",
+          "Que el reactor ya ha consumido todas las reservas de deuterio disponibles en la plataforma."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cómo logra Gideon abrir una brecha en la compuerta de acceso número tres para entrar al complejo del Núcleo?",
+        "a": [
+          "Usando su cizalla de plasma para fundir los goznes del portalón desde la pasarela exterior.",
+          "Detonando una carga concentrada de refrigerante criogénico junto al enrejado metálico.",
+          "Estrellando deliberadamente el Halcón Cenizo contra el portalón tras eyectarse en el último segundo.",
+          "Disparando una salva de misiles de plasma desde el cañón rotatorio de su nave."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué contratiempo sufre Gideon al cruzar hacia la consola maestra sobre el foso de vacío térmico?",
+        "a": [
+          "Una ráfaga de vapor sulfuroso ciega por completo los sensores de navegación de su visor presurizado.",
+          "Un relámpago residual destruye los circuitos de su gancho magnético, obligándolo a avanzar a pulso por el cable.",
+          "Los electroimanes de sus botas se desactivan debido a la radiación que emana de la singularidad.",
+          "El cable de suspensión de alta tensión se rompe por la mitad, haciéndolo caer a una plataforma inferior."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué acción extrema realiza Gideon para proporcionar la chispa cinética que cierre el ciclo magnético del reactor?",
+        "a": [
+          "Sobrecarga la batería de su traje presurizado y la arroja directamente a la Esfera de Vorn.",
+          "Se suelta hacia el vórtice gravitatorio y dispara su última bengala térmica de emergencia al núcleo abierto.",
+          "Lanza una barra de titanio contra las bobinas de deuterio para provocar un cortocircuito mecánico.",
+          "Fuerza manualmente la tercera válvula de purga usando la cizalla de plasma como conductor."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿A qué distancia del lago de magma se detiene la ciudad de Aethel-Vorn antes de que los anillos magnéticos la eleven de nuevo?",
+        "a": [
+          "A cuatrocientos metros del borde inferior.",
+          "A quinientos metros del lecho volcánico.",
+          "A tres metros sobre el cráter de Caldera-Nadir.",
+          "Apenas a cincuenta metros de la superficie de lava."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What critical warning does the engineer Lyra relay to Gideon during his descent in the Halcón Cenizo?",
+        "a": [
+          "That the ship's thermal shields will fail if they exceed ten thousand meters of depth.",
+          "That if the main tower's tilt reaches twelve degrees, it will collapse from structural shear.",
+          "That the gates of airlock three have been completely blocked by lava.",
+          "That the reactor has already consumed all available deuterium reserves on the platform."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "How does Gideon breach access gate number three to enter the Core complex?",
+        "a": [
+          "By using his plasma shears to melt the hinges of the gate from the outer walkway.",
+          "By detonating a concentrated charge of cryogenic coolant beside the metal grating.",
+          "By deliberately crashing the Halcón Cenizo into the armored gate after ejecting at the last second.",
+          "By firing a salvo of plasma missiles from his ship's rotary cannon."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What setback does Gideon suffer while crossing toward the master console over the thermal vacuum pit?",
+        "a": [
+          "A blast of sulfurous steam completely blinds the navigation sensors on his pressurized visor.",
+          "A residual lightning bolt destroys the circuits of his magnetic hook, forcing him to pull himself along the cable by hand.",
+          "The electromagnets on his boots deactivate due to the radiation emanating from the singularity.",
+          "The high-voltage suspension cable snaps in half, causing him to fall onto a lower platform."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What extreme action does Gideon take to provide the kinetic spark needed to close the reactor's magnetic cycle?",
+        "a": [
+          "He overcharges his pressurized suit's battery and throws it directly into the Sphere of Vorn.",
+          "He releases himself into the gravitational vortex and fires his last emergency thermal flare into the open core.",
+          "He hurls a titanium bar into the deuterium coils to cause a mechanical short circuit.",
+          "He manually forces the third purge valve using his plasma shears as a conductor."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "At what distance from the magma lake does the city of Aethel-Vorn stop before the magnetic rings lift it back up?",
+        "a": [
+          "Four hundred meters from the lower rim.",
+          "Five hundred meters from the volcanic bed.",
+          "Three meters above the crater of Caldera-Nadir.",
+          "Barely fifty meters from the lava surface."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/thedesperateraceforaethelvorn-en/voz1.mp3",
+    "musicaFondo": "storycard/thedesperateraceforaethelvorn-en.mp3",
+    "fechaCreacion": "2026-12-14T12:13:48.687Z"
+  },
+  {
+    "id": 1797249930526,
+    "titulo": "La Chispa Olvidada de Pipp en Mirabilia-Nox",
+    "fraseInspiracion": "El amor que nos dieron jamás se oxida en el corazón.",
+    "tematica": "Animación",
+    "tipo": "automatica-ia",
+    "descripcion": "En una metrópoli secreta que florece a medianoche entre juguetes olvidados, un pequeño autómata de hojalata emprende un peligroso viaje para salvar a sus amigos del olvido antes de que el amanecer congele su mundo para siempre.",
+    "imagen": "imagenportada/lachispaolvidadadepippenmirabilianox.jpg",
+    "portada": "storycard/lachispaolvidadadepippenmirabilianox/portada.jpg",
+    "portadaMovil": "storycard/lachispaolvidadadepippenmirabilianox/portadamovil.jpg",
+    "slug": "lachispaolvidadadepippenmirabilianox",
+    "storyPage": "lachispaolvidadadepippenmirabilianox.html",
+    "secretosPage": "secretos/lachispaolvidadadepippenmirabilianox-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué objeto le faltaba a Pipp en el hueco redondo que tenía en su pecho de latón?",
+        "a": [
+          "Una canica de cristal azul.",
+          "Una brújula de bolsillo dorada.",
+          "Una caja de música.",
+          "Un reloj de péndulo en miniatura."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué suceso pone en grave peligro a Barnaby mientras cruzan el puente de dominó sobre el Gran Abismo?",
+        "a": [
+          "Una ficha de blanca-cuatro cede bajo sus patas y queda suspendido en el vacío.",
+          "Los cuervos de plástico le desgarran por completo la costura de su lomo.",
+          "La niebla de la Herrumbre congela instantáneamente sus articulaciones delanteras.",
+          "El viento arranca la mariposa de cuerda que llevaba sujeta a su espalda."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Por qué motivo Pipp se había arrancado a sí mismo el mecanismo musical del pecho?",
+        "a": [
+          "Para reparar con sus engranajes el ala rasgada de la polilla Gwendolyn.",
+          "Para poder encajar en su torso la canica azul que le regaló una niña.",
+          "Para aligerar su peso y lograr escalar con facilidad hacia las vigas del ático.",
+          "Para colocarlo bajo la almohada de un niño enfermo y ayudarle a dormir sin miedo."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué decide hacer Pipp cuando el Señor de los Hilos lo enfrenta blandiendo unas tijeras oxidadas?",
+        "a": [
+          "Abre los brazos y lo abraza con fuerza para recordarle que el amor recibido nunca desaparece.",
+          "Le arroja la canica de cristal a los ojos de vidrio para cegarlo y quitarle las tijeras.",
+          "Pide a Gwendolyn que corte las cuerdas podridas del arlequín con el borde de sus alas.",
+          "Rueda velozmente hacia la rueda de escape para arrancar la Cuerda Primordial del alambre."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué siente Pipp en su pecho vacío justo antes de detenerse al amanecer junto a Barnaby y Gwendolyn?",
+        "a": [
+          "El calor abrasador de la Cuerda Primordial girando a gran velocidad.",
+          "El eco dorado del latido de todos sus amigos en lugar de frío.",
+          "Una nueva melodía tocada por el mecanismo restaurado del arlequín.",
+          "El chasquido agónico de su resorte roto por el sobreesfuerzo de la noche."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What object was missing from the round hollow in Pipp's brass chest?",
+        "a": [
+          "A blue glass marble.",
+          "A golden pocket compass.",
+          "A music box.",
+          "A miniature pendulum clock."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What event puts Barnaby in grave danger while crossing the domino bridge over the Great Abyss?",
+        "a": [
+          "A blank-four tile gives way under his paws, leaving him suspended over the void.",
+          "Plastic crows completely tear apart the stitching along his back.",
+          "The mist of the Grey Rust instantly freezes his front joints.",
+          "The wind rips away the winding butterfly key fastened to his back."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Why had Pipp torn his own musical mechanism out of his chest?",
+        "a": [
+          "To repair the torn wing of Gwendolyn the moth using his own gears.",
+          "To be able to fit the blue marble gifted to him by a little girl into his torso.",
+          "To lighten his weight and easily climb toward the attic's main beams.",
+          "To place it under the pillow of a sick boy and help him sleep without fear."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What does Pipp decide to do when the Lord of Threads confronts him wielding rusty scissors?",
+        "a": [
+          "He opens his arms and hugs him tightly to remind him that the love once received never disappears.",
+          "He hurls the glass marble at his glass eyes to blind him and strip away the scissors.",
+          "He asks Gwendolyn to sever the harlequin's rotten strings with the edge of her wings.",
+          "He rolls swiftly toward the escape wheel to rip the Primordial Winding Key from the wire."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What does Pipp feel inside his empty chest just before winding down at dawn beside Barnaby and Gwendolyn?",
+        "a": [
+          "The scorching heat of the Primordial Winding Key spinning at high speed.",
+          "The golden echo of the heartbeat of all his friends instead of coldness.",
+          "A new melody played by the harlequin's restored mechanism.",
+          "The agonizing snap of his spring broken by the night's overexertion."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/lachispaolvidadadepippenmirabilianox/voz1.mp3",
+    "musicaFondo": "storycard/lachispaolvidadadepippenmirabilianox.mp3",
+    "fechaCreacion": "2026-12-14T12:21:19.958Z"
+  },
+  {
+    "id": 1797249940526,
+    "titulo": "Pipp's Forgotten Spark in Mirabilia-Nox",
+    "fraseInspiracion": "The love once given never gathers rust inside the heart.",
+    "tematica": "Animación",
+    "tipo": "automatica-ia",
+    "descripcion": "In a secret nocturnal city awakened among forgotten toys, a tiny tin automaton embarks on an epic quest to rescue his friends from creeping oblivion before dawn freezes their world forever.",
+    "imagen": "imagenportada/lachispaolvidadadepippenmirabilianox.jpg",
+    "portada": "storycard/lachispaolvidadadepippenmirabilianox/portada.jpg",
+    "portadaMovil": "storycard/lachispaolvidadadepippenmirabilianox/portadamovil.jpg",
+    "slug": "pippsforgottensparkinmirabilianox-en",
+    "storyPage": "pippsforgottensparkinmirabilianox-en.html",
+    "secretosPage": "secretos/pippsforgottensparkinmirabilianox-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué objeto le faltaba a Pipp en el hueco redondo que tenía en su pecho de latón?",
+        "a": [
+          "Una canica de cristal azul.",
+          "Una brújula de bolsillo dorada.",
+          "Una caja de música.",
+          "Un reloj de péndulo en miniatura."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué suceso pone en grave peligro a Barnaby mientras cruzan el puente de dominó sobre el Gran Abismo?",
+        "a": [
+          "Una ficha de blanca-cuatro cede bajo sus patas y queda suspendido en el vacío.",
+          "Los cuervos de plástico le desgarran por completo la costura de su lomo.",
+          "La niebla de la Herrumbre congela instantáneamente sus articulaciones delanteras.",
+          "El viento arranca la mariposa de cuerda que llevaba sujeta a su espalda."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Por qué motivo Pipp se había arrancado a sí mismo el mecanismo musical del pecho?",
+        "a": [
+          "Para reparar con sus engranajes el ala rasgada de la polilla Gwendolyn.",
+          "Para poder encajar en su torso la canica azul que le regaló una niña.",
+          "Para aligerar su peso y lograr escalar con facilidad hacia las vigas del ático.",
+          "Para colocarlo bajo la almohada de un niño enfermo y ayudarle a dormir sin miedo."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué decide hacer Pipp cuando el Señor de los Hilos lo enfrenta blandiendo unas tijeras oxidadas?",
+        "a": [
+          "Abre los brazos y lo abraza con fuerza para recordarle que el amor recibido nunca desaparece.",
+          "Le arroja la canica de cristal a los ojos de vidrio para cegarlo y quitarle las tijeras.",
+          "Pide a Gwendolyn que corte las cuerdas podridas del arlequín con el borde de sus alas.",
+          "Rueda velozmente hacia la rueda de escape para arrancar la Cuerda Primordial del alambre."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué siente Pipp en su pecho vacío justo antes de detenerse al amanecer junto a Barnaby y Gwendolyn?",
+        "a": [
+          "El calor abrasador de la Cuerda Primordial girando a gran velocidad.",
+          "El eco dorado del latido de todos sus amigos en lugar de frío.",
+          "Una nueva melodía tocada por el mecanismo restaurado del arlequín.",
+          "El chasquido agónico de su resorte roto por el sobreesfuerzo de la noche."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What object was missing from the round hollow in Pipp's brass chest?",
+        "a": [
+          "A blue glass marble.",
+          "A golden pocket compass.",
+          "A music box.",
+          "A miniature pendulum clock."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What event puts Barnaby in grave danger while crossing the domino bridge over the Great Abyss?",
+        "a": [
+          "A blank-four tile gives way under his paws, leaving him suspended over the void.",
+          "Plastic crows completely tear apart the stitching along his back.",
+          "The mist of the Grey Rust instantly freezes his front joints.",
+          "The wind rips away the winding butterfly key fastened to his back."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Why had Pipp torn his own musical mechanism out of his chest?",
+        "a": [
+          "To repair the torn wing of Gwendolyn the moth using his own gears.",
+          "To be able to fit the blue marble gifted to him by a little girl into his torso.",
+          "To lighten his weight and easily climb toward the attic's main beams.",
+          "To place it under the pillow of a sick boy and help him sleep without fear."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What does Pipp decide to do when the Lord of Threads confronts him wielding rusty scissors?",
+        "a": [
+          "He opens his arms and hugs him tightly to remind him that the love once received never disappears.",
+          "He hurls the glass marble at his glass eyes to blind him and strip away the scissors.",
+          "He asks Gwendolyn to sever the harlequin's rotten strings with the edge of her wings.",
+          "He rolls swiftly toward the escape wheel to rip the Primordial Winding Key from the wire."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What does Pipp feel inside his empty chest just before winding down at dawn beside Barnaby and Gwendolyn?",
+        "a": [
+          "The scorching heat of the Primordial Winding Key spinning at high speed.",
+          "The golden echo of the heartbeat of all his friends instead of coldness.",
+          "A new melody played by the harlequin's restored mechanism.",
+          "The agonizing snap of his spring broken by the night's overexertion."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/pippsforgottensparkinmirabilianox-en/voz1.mp3",
+    "musicaFondo": "storycard/pippsforgottensparkinmirabilianox-en.mp3",
+    "fechaCreacion": "2026-12-14T12:21:19.958Z"
+  },
+  {
+    "id": 1797249930527,
+    "titulo": "Apolo 13: La Odisea del Rescate Espacial",
+    "fraseInspiracion": "En la penumbra del vacío, el ingenio humano encendió la esperanza.",
+    "tematica": "Documentales y usuarios",
+    "tipo": "automatica-ia",
+    "genero": "Documental",
+    "esFiccion": false,
+    "descripcion": "A más de trescientos mil kilómetros de la Tierra, una explosión convirtió una misión lunar en una lucha desesperada por la supervivencia. Guiados por la ciencia y el coraje, tres astronautas desafiaron el abismo cósmico para regresar a casa.",
+    "imagen": "imagenportada/apolo13laodiseadelrescateespacial.jpg",
+    "portada": "storycard/apolo13laodiseadelrescateespacial/portada.jpg",
+    "portadaMovil": "storycard/apolo13laodiseadelrescateespacial/portadamovil.jpg",
+    "slug": "apolo13laodiseadelrescateespacial",
+    "storyPage": "apolo13laodiseadelrescateespacial.html",
+    "secretosPage": "secretos/apolo13laodiseadelrescateespacial-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué maniobra solicitada por el control de la misión provocó la explosión en el módulo de servicio?",
+        "a": [
+          "Encender los agitadores internos de los tanques de oxígeno líquido.",
+          "Alinear los giroscopios de navegación utilizando las estrellas guía.",
+          "Activar el motor de descenso para corregir la trayectoria hacia Fra Mauro.",
+          "Desconectar los calentadores internos del módulo de mando Odyssey."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué propulsor utilizaron Lovell y Haise para corregir el rumbo y colocar la nave en la trayectoria de retorno libre?",
+        "a": [
+          "El motor de descenso del módulo lunar Aquarius.",
+          "El motor principal del módulo de servicio Odyssey.",
+          "El motor de ascenso destinado a despegar de la Luna.",
+          "Los propulsores de actitud de la cápsula de mando."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Por qué los astronautas no podían usar directamente los botes de hidróxido de litio del Odyssey en el Aquarius?",
+        "a": [
+          "Porque se habían contaminado al condensarse la humedad en los paneles de navegación.",
+          "Porque estaban anclados de forma permanente a la estructura externa del módulo de servicio.",
+          "Porque los depósitos de repuesto eran cuadrados y las ranuras del módulo lunar eran redondas.",
+          "Porque el compuesto químico se había congelado debido a las bajas temperaturas de la cabina."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué referencia visual empleó la tripulación para orientar manualmente la nave durante la corrección crítica de trayectoria?",
+        "a": [
+          "La línea del terminador terrestre que separaba el día de la noche.",
+          "La constelación guía enfocada a través del telescopio de navegación.",
+          "El cráter más prominente visible en la cara oculta de la Luna.",
+          "La nube de fragmentos metálicos desprendida por la explosión inicial."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿De qué se percataron los astronautas al expulsar el módulo de servicio antes de iniciar la reentrada?",
+        "a": [
+          "De que el tanque de oxígeno número uno permanecía intacto y con reservas.",
+          "De que los tres paracaídas de aterrizaje se habían desprendido en el vacío.",
+          "De que el escudo térmico del Odyssey presentaba grietas irreparables.",
+          "De que la explosión había arrancado un panel exterior entero y calcinado su interior."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What maneuver requested by mission control triggered the explosion in the service module?",
+        "a": [
+          "Turning on the internal stirrers of the liquid oxygen tanks.",
+          "Aligning the navigation gyroscopes using the guide stars.",
+          "Activating the descent engine to correct the trajectory toward Fra Mauro.",
+          "Disconnecting the internal heaters of the Odyssey command module."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Which thruster did Lovell and Haise use to correct their course and place the spacecraft into a free-return trajectory?",
+        "a": [
+          "The descent engine of the Aquarius lunar module.",
+          "The main engine of the Odyssey service module.",
+          "The ascent engine intended for taking off from the Moon.",
+          "The attitude thrusters of the command capsule."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Why couldn't the astronauts directly use the lithium hydroxide canisters from Odyssey in Aquarius?",
+        "a": [
+          "Because they had been contaminated by condensing moisture on the navigation panels.",
+          "Because they were permanently bolted to the outer structure of the service module.",
+          "Because the spare canisters were square and the lunar module's receptacles were round.",
+          "Because the chemical compound had frozen due to the low cabin temperatures."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What visual reference did the crew use to manually orient the spacecraft during the critical course correction?",
+        "a": [
+          "The Earth's terminator line separating day from night.",
+          "The guide constellation focused through the navigation telescope.",
+          "The most prominent crater visible on the far side of the Moon.",
+          "The cloud of metallic fragments released by the initial explosion."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the astronauts notice upon jettisoning the service module prior to reentry?",
+        "a": [
+          "That oxygen tank number one remained intact with reserves.",
+          "That all three landing parachutes had detached into the vacuum.",
+          "That Odyssey's heat shield had suffered irreparable cracks.",
+          "That the explosion had blown off an entire outer panel and charred its interior."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/apolo13laodiseadelrescateespacial/voz1.mp3",
+    "musicaFondo": "storycard/apolo13laodiseadelrescateespacial.mp3",
+    "fechaCreacion": "2026-12-14T12:29:05.767Z"
+  },
+  {
+    "id": 1797249940527,
+    "titulo": "Apollo 13: The Space Rescue Odyssey",
+    "fraseInspiracion": "In the gloom of the void, human ingenuity kindled hope.",
+    "tematica": "Documentales y usuarios",
+    "tipo": "automatica-ia",
+    "genero": "Documentary",
+    "esFiccion": false,
+    "descripcion": "Over three hundred thousand kilometers from Earth, an explosion turned a lunar landing into a desperate fight for survival. Guided by science and courage, three astronauts defied the cosmic abyss to return home.",
+    "imagen": "imagenportada/apolo13laodiseadelrescateespacial.jpg",
+    "portada": "storycard/apolo13laodiseadelrescateespacial/portada.jpg",
+    "portadaMovil": "storycard/apolo13laodiseadelrescateespacial/portadamovil.jpg",
+    "slug": "apollo13thespacerescueodyssey-en",
+    "storyPage": "apollo13thespacerescueodyssey-en.html",
+    "secretosPage": "secretos/apollo13thespacerescueodyssey-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué maniobra solicitada por el control de la misión provocó la explosión en el módulo de servicio?",
+        "a": [
+          "Encender los agitadores internos de los tanques de oxígeno líquido.",
+          "Alinear los giroscopios de navegación utilizando las estrellas guía.",
+          "Activar el motor de descenso para corregir la trayectoria hacia Fra Mauro.",
+          "Desconectar los calentadores internos del módulo de mando Odyssey."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué propulsor utilizaron Lovell y Haise para corregir el rumbo y colocar la nave en la trayectoria de retorno libre?",
+        "a": [
+          "El motor de descenso del módulo lunar Aquarius.",
+          "El motor principal del módulo de servicio Odyssey.",
+          "El motor de ascenso destinado a despegar de la Luna.",
+          "Los propulsores de actitud de la cápsula de mando."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Por qué los astronautas no podían usar directamente los botes de hidróxido de litio del Odyssey en el Aquarius?",
+        "a": [
+          "Porque se habían contaminado al condensarse la humedad en los paneles de navegación.",
+          "Porque estaban anclados de forma permanente a la estructura externa del módulo de servicio.",
+          "Porque los depósitos de repuesto eran cuadrados y las ranuras del módulo lunar eran redondas.",
+          "Porque el compuesto químico se había congelado debido a las bajas temperaturas de la cabina."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué referencia visual empleó la tripulación para orientar manualmente la nave durante la corrección crítica de trayectoria?",
+        "a": [
+          "La línea del terminador terrestre que separaba el día de la noche.",
+          "La constelación guía enfocada a través del telescopio de navegación.",
+          "El cráter más prominente visible en la cara oculta de la Luna.",
+          "La nube de fragmentos metálicos desprendida por la explosión inicial."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿De qué se percataron los astronautas al expulsar el módulo de servicio antes de iniciar la reentrada?",
+        "a": [
+          "De que el tanque de oxígeno número uno permanecía intacto y con reservas.",
+          "De que los tres paracaídas de aterrizaje se habían desprendido en el vacío.",
+          "De que el escudo térmico del Odyssey presentaba grietas irreparables.",
+          "De que la explosión había arrancado un panel exterior entero y calcinado su interior."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What maneuver requested by mission control triggered the explosion in the service module?",
+        "a": [
+          "Turning on the internal stirrers of the liquid oxygen tanks.",
+          "Aligning the navigation gyroscopes using the guide stars.",
+          "Activating the descent engine to correct the trajectory toward Fra Mauro.",
+          "Disconnecting the internal heaters of the Odyssey command module."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Which thruster did Lovell and Haise use to correct their course and place the spacecraft into a free-return trajectory?",
+        "a": [
+          "The descent engine of the Aquarius lunar module.",
+          "The main engine of the Odyssey service module.",
+          "The ascent engine intended for taking off from the Moon.",
+          "The attitude thrusters of the command capsule."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Why couldn't the astronauts directly use the lithium hydroxide canisters from Odyssey in Aquarius?",
+        "a": [
+          "Because they had been contaminated by condensing moisture on the navigation panels.",
+          "Because they were permanently bolted to the outer structure of the service module.",
+          "Because the spare canisters were square and the lunar module's receptacles were round.",
+          "Because the chemical compound had frozen due to the low cabin temperatures."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What visual reference did the crew use to manually orient the spacecraft during the critical course correction?",
+        "a": [
+          "The Earth's terminator line separating day from night.",
+          "The guide constellation focused through the navigation telescope.",
+          "The most prominent crater visible on the far side of the Moon.",
+          "The cloud of metallic fragments released by the initial explosion."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the astronauts notice upon jettisoning the service module prior to reentry?",
+        "a": [
+          "That oxygen tank number one remained intact with reserves.",
+          "That all three landing parachutes had detached into the vacuum.",
+          "That Odyssey's heat shield had suffered irreparable cracks.",
+          "That the explosion had blown off an entire outer panel and charred its interior."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/apollo13thespacerescueodyssey-en/voz1.mp3",
+    "musicaFondo": "storycard/apollo13thespacerescueodyssey-en.mp3",
+    "fechaCreacion": "2026-12-14T12:29:05.767Z"
+  },
+  {
     "id": 1796622695108,
     "titulo": "El Vuelo Suicida de Darek en Aero-Solus",
     "fraseInspiracion": "Entre las nubes de fuego, la libertad no se concede; se arrebata.",

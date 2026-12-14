@@ -142,3 +142,21 @@ Sube cada archivo a su ruta exacta (voz y música). La storycard funciona sin el
 
 ## The Restored Light of Sira in Orodan (2026-12-07)
 - [ ] `storycard/therestoredlightofsirainorodan-en.mp3`
+
+## La Carrera Desesperada por Aethel-Vorn (2026-12-14)
+- [ ] `storycard/lacarreradesesperadaporaethelvorn.mp3`
+
+## The Desperate Race for Aethel-Vorn (2026-12-14)
+- [ ] `storycard/thedesperateraceforaethelvorn-en.mp3`
+
+## La Chispa Olvidada de Pipp en Mirabilia-Nox (2026-12-14)
+- [ ] `storycard/lachispaolvidadadepippenmirabilianox.mp3`
+
+## Pipp's Forgotten Spark in Mirabilia-Nox (2026-12-14)
+- [ ] `storycard/pippsforgottensparkinmirabilianox-en.mp3`
+
+## Apolo 13: La Odisea del Rescate Espacial (2026-12-14)
+- [ ] `storycard/apolo13laodiseadelrescateespacial.mp3`
+
+## Apollo 13: The Space Rescue Odyssey (2026-12-14)
+- [ ] `storycard/apollo13thespacerescueodyssey-en.mp3`

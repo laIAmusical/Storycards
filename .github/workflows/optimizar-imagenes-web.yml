@@ -1,0 +1,36 @@
+# Genera las versiones WebP ligeras de las imágenes visibles de la web
+# (portadas, salas, selección, podcast y revista) y las sube a esta rama.
+# Las páginas ya apuntan a los .webp; los .png originales no se borran.
+name: Optimizar imágenes web
+on:
+  push:
+    branches: [optimizacion-imagenes]
+    paths:
+      - '.github/workflows/optimizar-imagenes-web.yml'
+      - 'scripts/optimizar_imagenes.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: optimizacion-imagenes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python scripts/optimizar_imagenes.py imagenportada images podcastimages seleccionstorycard revista
+      - name: Subir imágenes WebP generadas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add imagenportada images podcastimages seleccionstorycard revista
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Imágenes WebP optimizadas [skip ci]"
+            git push origin optimizacion-imagenes
+          fi

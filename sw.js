@@ -1,7 +1,7 @@
 // Service Worker básico para La IA Musical - Storycards
 // Permite funcionamiento offline mínimo y cumple los requisitos de PWA Builder
 
-const CACHE_NAME = "laiamusical-storycards-v1";
+const CACHE_NAME = "laiamusical-storycards-v2";
 const OFFLINE_URLS = [
   "./",
   "./index.html",
@@ -31,14 +31,20 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  const esHTML = event.request.mode === "navigate" ||
+    event.request.destination === "document";
+  if (esHTML) {
+    // Red primero para páginas: así los cambios se ven sin borrar la caché.
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return (
         cached ||
-        fetch(event.request).catch(() => {
-          // Si falla la red y no hay caché, devuelve la portada como respaldo
-          return caches.match("./index.html");
-        })
+        fetch(event.request).catch(() => caches.match("./index.html"))
       );
     })
   );

@@ -5,15 +5,16 @@
  * convierte en storycards completas (Español e Inglés), con:
  *   - <slug>.html                    → libro interactivo ES
  *   - <slug>-en.html                 → libro interactivo EN
- *   - imagenportada/<slug>.jpg       → imagen de presentación panorámica 16:9 EXACTA (compartida ES/EN)
- *   - storycard/<slug>/portada.jpg   → portada cuadrada 1:1 EXACTA (compartida ES/EN)
- *   - storycard/<slug>/portadamovil.jpg→ portada vertical 9:16 EXACTA (compartida ES/EN)
- *   - storycard/<slug>/imagenN.jpg   → ilustración de cada capítulo (16:9)
+ *   - imagenportada/<slug>.webp       → imagen de presentación panorámica 16:9 EXACTA (compartida ES/EN)
+ *   - storycard/<slug>/portada.webp   → portada cuadrada 1:1 EXACTA (compartida ES/EN)
+ *   - storycard/<slug>/portadamovil.webp→ portada vertical 9:16 EXACTA (compartida ES/EN)
+ *   - storycard/<slug>/imagenN.webp   → ilustración de cada capítulo (16:9)
  *   - secretos/<slug>-secretos.html  → Página de Secretos (ES/EN en el mismo archivo)
  *   - quiz (5 preguntas) y quizEn guardados en data/storycards.json
  *   y las registra en data/storycards.json para que reproductor.html las muestre.
  *
- * IMPORTANTE: si ffmpeg no está instalado o falla, el script aborta.
+ * Todas las imágenes se guardan en WebP ligero (calidad 80) para que la web cargue rápido.
+ * IMPORTANTE: si ffmpeg no está instalado, no tiene el codificador libwebp o falla, el script aborta.
  * El robot NUNCA guarda una imagen que no sea exactamente 16:9, 1:1 o 9:16.
  */
 const fs = require('fs');
@@ -428,6 +429,13 @@ function rgbHex(h, s, l) {
 
 function verificarFfmpeg() {
     const r = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' });
+    if (r.status === 0) {
+        const enc = spawnSync('ffmpeg', ['-hide_banner', '-encoders'], { encoding: 'utf8' });
+        if (!/libwebp/.test(enc.stdout || '')) {
+            throw new Error('❌ ffmpeg no tiene el codificador libwebp: el robot guarda las imágenes en WebP ligero y no puede continuar.');
+        }
+        return;
+    }
     if (r.status !== 0) {
         throw new Error(
             '❌ ffmpeg NO está instalado o no es accesible en el PATH. ' +
@@ -522,15 +530,15 @@ async function imagenPollinations(prompt, ancho, alto, semilla) {
 function recortarAProporcion(buf, ext, ancho, alto) {
     const id = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const entrada = path.join(os.tmpdir(), `sc_in_${id}.${ext}`);
-    const salida = path.join(os.tmpdir(), `sc_out_${id}.jpg`);
+    const salida = path.join(os.tmpdir(), `sc_out_${id}.webp`);
     try {
         fs.writeFileSync(entrada, buf);
         const A = (ancho / alto).toFixed(5);
         const filtro = `crop=w='min(iw,round(min(iw,ih*${A})/2)*2)':h='min(ih,round(min(ih,iw/${A})/2)*2)'`;
-        const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', entrada, '-vf', filtro, '-q:v', '2', salida], { timeout: 60000, encoding: 'utf8' });
+        const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', entrada, '-vf', filtro, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', '-compression_level', '4', salida], { timeout: 60000, encoding: 'utf8' });
         if (r.status === 0 && fs.existsSync(salida)) {
             const out = fs.readFileSync(salida);
-            if (out.length > 3000) return { buf: out, ext: 'jpg' };
+            if (out.length > 3000) return { buf: out, ext: 'webp' };
         }
         const motivo = (r.stderr || r.error?.message || '').trim().slice(0, 300);
         throw new Error(`ffmpeg no pudo recortar la imagen a ${ancho}x${alto} (código ${r.status}). ${motivo}`);
@@ -544,14 +552,14 @@ function generarFondoFfmpeg(ancho, alto, tematica) {
     const c1 = `0x${rgbHex(h1, 60, 15)}`;
     const c2 = `0x${rgbHex(h2, 80, 55)}`;
     const id = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    const salida = path.join(os.tmpdir(), `sc_bg_${id}.jpg`);
+    const salida = path.join(os.tmpdir(), `sc_bg_${id}.webp`);
     try {
         const filtro = `gradients=s=${ancho}x${alto}:c0=${c1}:c1=${c2}:x0=0:y0=0:x1=${ancho}:y1=${alto},format=yuv420p`;
-        const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', filtro, '-frames:v', '1', '-q:v', '2', salida], { timeout: 60000, encoding: 'utf8' });
+        const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', filtro, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', '-compression_level', '4', salida], { timeout: 60000, encoding: 'utf8' });
         if (r.status !== 0 || !fs.existsSync(salida)) {
             throw new Error(`ffmpeg no pudo generar fondo degradado (código ${r.status}): ${(r.stderr || '').slice(0, 200)}`);
         }
-        return { buf: fs.readFileSync(salida), ext: 'jpg' };
+        return { buf: fs.readFileSync(salida), ext: 'webp' };
     } finally {
         try { fs.unlinkSync(salida); } catch (e) { /* ya no existe */ }
     }

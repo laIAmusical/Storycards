@@ -1,10 +1,13 @@
-# Genera las versiones WebP ligeras de las imágenes visibles de la web
-# (portadas, salas, selección, podcast y revista) y las sube a esta rama.
-# Las páginas ya apuntan a los .webp; los .png originales no se borran.
+# Fase 2: convierte las imágenes interiores de storycard/ a WebP ligero,
+# actualiza las referencias de las páginas y borra los originales ya
+# convertidos, para que el despliegue de GitHub Pages deje de pesar GB.
+# Se ejecuta al subir este archivo (o el script) a la rama fase2-imagenes,
+# o a mano desde GitHub > Actions > "Optimizar imágenes web" > Run workflow.
+# El robot semanal no se toca aquí: ya genera WebP por su propio script.
 name: Optimizar imágenes web
 on:
   push:
-    branches: [optimizacion-imagenes]
+    branches: [fase2-imagenes]
     paths:
       - '.github/workflows/optimizar-imagenes-web.yml'
       - 'scripts/optimizar_imagenes.py'
@@ -14,23 +17,26 @@ permissions:
 jobs:
   optimizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: optimizacion-imagenes
+          ref: fase2-imagenes
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install Pillow
-      - run: python scripts/optimizar_imagenes.py imagenportada images podcastimages seleccionstorycard revista
-      - name: Subir imágenes WebP generadas
+      - name: Convertir interiores de storycard a WebP y actualizar referencias
+        run: python scripts/optimizar_imagenes.py storycard --reescribir-referencias --borrar-originales
+      - name: Subir imágenes WebP, referencias y borrados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add imagenportada images podcastimages seleccionstorycard revista
+          git add -A storycard
+          git add -u -- '*.html' '*.json' data secretos
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else
-            git commit -m "Imágenes WebP optimizadas [skip ci]"
-            git push origin optimizacion-imagenes
+            git commit -m "Fase 2: interiores de storycard en WebP ligero [skip ci]"
+            git push origin fase2-imagenes
           fi

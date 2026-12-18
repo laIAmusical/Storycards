@@ -7,13 +7,13 @@
  * Reutiliza las MISMAS funciones del robot semanal (generador_semanal.js):
  * imágenes con Cloudflare/Pollinations + recorte exacto con ffmpeg, voz Edge TTS
  * (respaldo Piper), plantilla de libro interactivo, secretos y quiz.
- * Imágenes: SOLO Cloudflare (se fuerza SOLO_CLOUDFLARE=1; no se usa Pollinations ni degradados).
+ * Imágenes en WebP ligero (calidad 80). SOLO Cloudflare (se fuerza SOLO_CLOUDFLARE=1; no se usa Pollinations ni degradados).
  *
  * Carpetas de salida (por storycard, con el nombre que puso el usuario → slug):
- *   usuarios/español/<slug>/imagenportada.jpg  (16:9 · imagen de la tarjeta)
- *   usuarios/español/<slug>/portada.jpg        (1:1)
- *   usuarios/español/<slug>/portadamovil.jpg   (9:16)
- *   usuarios/español/<slug>/imagen1..N.jpg     (ilustración de cada capítulo)
+ *   usuarios/español/<slug>/imagenportada.webp  (16:9 · imagen de la tarjeta)
+ *   usuarios/español/<slug>/portada.webp        (1:1)
+ *   usuarios/español/<slug>/portadamovil.webp   (9:16)
+ *   usuarios/español/<slug>/imagen1..N.webp     (ilustración de cada capítulo)
  *   usuarios/español/<slug>/voz1..N.mp3        (voz en español)
  *   usuarios/ingles/<slug>/voz1..N.mp3         (voz en inglés; las imágenes NO se duplican)
  * Más: <slug>.html, <slug>-en.html, secretos/<slug>-secretos.html y las dos tarjetas
@@ -467,7 +467,7 @@ async function procesarDocumento(doc, idCarta, opciones = {}) {
 
     // ── Portadas 16:9 · 1:1 · 9:16 EXACTAS ──
     console.log('  🖼️  Portadas (16:9, 1:1, 9:16 exactas)...');
-    const rImg = `${dirEs}/imagenportada.jpg`, rPor = `${dirEs}/portada.jpg`, rMov = `${dirEs}/portadamovil.jpg`;
+    const rImg = `${dirEs}/imagenportada.webp`, rPor = `${dirEs}/portada.webp`, rMov = `${dirEs}/portadamovil.webp`;
     if (portadaUsuario) {
         guardarRecorte(portadaUsuario, rImg, 1280, 720);
         guardarRecorte(portadaUsuario, rPor, 768, 768);
@@ -475,7 +475,7 @@ async function procesarDocumento(doc, idCarta, opciones = {}) {
     } else {
         const promptPortada = `${plan.portada_en || hist.en.titulo}. ${estilo}`;
         const crear = async (rel, sufijo, w, h, off) => {
-            if (!existe(rel)) await R.crearImagenEnRuta({ rutaRelativa: rel.replace(/\.jpg$/, ''), prompt: `${promptPortada}. ${sufijo}`, tematica: sala, ancho: w, alto: h, semilla: semilla + off });
+            if (!existe(rel)) await R.crearImagenEnRuta({ rutaRelativa: rel.replace(/\.webp$/, ''), prompt: `${promptPortada}. ${sufijo}`, tematica: sala, ancho: w, alto: h, semilla: semilla + off });
         };
         await crear(rImg, 'Wide cinematic composition, main subject centered', 1280, 720, 0);
         await crear(rPor, 'Square composition, centered subject, portrait of the scene', 768, 768, 2);
@@ -487,9 +487,9 @@ async function procesarDocumento(doc, idCarta, opciones = {}) {
     let vocesEs = 0, vocesEn = 0;
     for (let i = 0; i < N; i++) {
         console.log(`  📑 Capítulo ${i + 1}/${N}: ilustración y voces...`);
-        const relIlu = `${dirEs}/imagen${i + 1}.jpg`;
+        const relIlu = `${dirEs}/imagen${i + 1}.webp`;
         if (!existe(relIlu)) {
-            await R.crearImagenEnRuta({ rutaRelativa: relIlu.replace(/\.jpg$/, ''), prompt: `${plan.escenas_en[i]}. ${estilo}`, tematica: sala, ancho: 768, alto: 512, semilla: semilla + 100 + i });
+            await R.crearImagenEnRuta({ rutaRelativa: relIlu.replace(/\.webp$/, ''), prompt: `${plan.escenas_en[i]}. ${estilo}`, tematica: sala, ancho: 768, alto: 512, semilla: semilla + 100 + i });
         }
         const vozEs = `${dirEs}/voz${i + 1}.mp3`, vozEn = `${dirEn}/voz${i + 1}.mp3`;
         const okEs = existe(vozEs) || await R.crearVoz(hist.es.capitulos[i].texto, vozEs, R.EDGE_VOICE, 'es');

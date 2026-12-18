@@ -3,12 +3,13 @@
  * Genera las imágenes de los capítulos de una storycard (1 por capítulo).
  *
  *  - Lee <storycard>.html y saca capítulos, textos y la RUTA EXACTA de cada
- *    imagen (illustrationSrc), p. ej. storycard/eldestino/imagen1.png
+ *    imagen (illustrationSrc), p. ej. storycard/eldestino/imagen1.webp
  *  - Busca la portada ya subida en imagenportada/ (o storycard/<slug>/portada.*)
  *    y la usa como referencia: Gemini (visión) describe su estilo y sus
  *    personajes, y esa "biblia de estilo" se aplica a todos los capítulos.
  *  - Las imágenes salen con la resolución de la portada (mín. 1024 px de ancho)
- *    en 16:9, recortadas con ffmpeg.
+ *    en 16:9, recortadas con ffmpeg y guardadas en WebP ligero (calidad 80);
+ *    si la página apuntaba a .png/.jpg, se actualiza su referencia a .webp.
  *
  * Uso:
  *   node scripts/generar_imagenes_storycard.js eldestino.html
@@ -207,8 +208,9 @@ function guardarExacto(buffer, destino, w, h) {
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   const tmp = destino + '.tmp';
   fs.writeFileSync(tmp, buffer);
+  const esWebp = /\.webp$/i.test(destino);
   const esJpg = /\.jpe?g$/i.test(destino);
-  const out = esJpg ? ['-q:v', '2'] : [];
+  const out = esWebp ? ['-c:v', 'libwebp', '-quality', '80', '-compression_level', '4'] : (esJpg ? ['-q:v', '2'] : []);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf',
     `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h}`, '-frames:v', '1', ...out, destino]);
   fs.unlinkSync(tmp);
@@ -256,8 +258,11 @@ async function procesarPagina(htmlPath, op) {
   // Carpeta de la storycard: storycard/<nombre de la página>/ (se crea si no existe).
   // Si la página ya indica la ruta de cada imagen se respeta; si no la indica, se usa esta carpeta.
   const carpetaBase = path.join('storycard', slug.replace(/-en$/, ''));
-  const extDefecto = (capitulos.find((c) => c.ruta) || { ruta: '' }).ruta.match(/\.(png|jpe?g)$/i)?.[0] || '.png';
-  capitulos.forEach((c, i) => { if (!c.ruta) c.ruta = `${carpetaBase}/imagen${i + 1}${extDefecto}`; });
+  capitulos.forEach((c, i) => {
+    if (!c.ruta) c.ruta = `${carpetaBase}/imagen${i + 1}.webp`;
+    c.rutaOriginal = c.ruta;
+    c.ruta = c.ruta.replace(/\.(png|jpe?g)$/i, '.webp');
+  });
 
   const portada = buscarPortada(slug, op.portada);
   const { w, h } = tamanoObjetivo(portada);
@@ -293,6 +298,13 @@ async function procesarPagina(htmlPath, op) {
     } catch (e) { console.log(`  ERROR capítulo ${c.n}: ${e.message}`); fallos.push(c.n); }
     await sleep(+ENV.PAUSA_MS || 4000);
   }
+  // Actualiza las referencias de la página a .webp solo de las imágenes que ya existen
+  let html = fs.readFileSync(htmlPath, 'utf8');
+  const htmlAntes = html;
+  for (const c of capitulos) {
+    if (c.rutaOriginal !== c.ruta && fs.existsSync(c.ruta)) html = html.split(c.rutaOriginal).join(c.ruta);
+  }
+  if (html !== htmlAntes) { fs.writeFileSync(htmlPath, html); console.log(`Referencias actualizadas a .webp en ${htmlPath}`); }
   if (fallos.length) throw new Error(`Fallaron los capítulos ${fallos.join(', ')}. Relanza el workflow: solo repetirá esos.`);
   console.log('Listo.');
 }

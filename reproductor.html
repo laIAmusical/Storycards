@@ -3691,7 +3691,7 @@ const songsI18n = {
         if (song.esIA) return (isMobileViewport() && song.coverMobile) ? song.coverMobile : song.cover;
         if (isMobileViewport()) {
             const folder = getStorycardFolderName(song);
-            return `storycard/${folder}/portadamovil.png`;
+            return `storycard/${folder}/portadamovil.webp`;
         }
         return song.cover;
     }

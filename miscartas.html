@@ -618,7 +618,7 @@
             card.innerHTML = `
                 <div class="relative"><img src="${displayCover}" onerror="this.onerror=null;this.src='./images/usuarios.webp';" class="w-full h-36 object-cover ${isDiscarded ? 'grayscale' : ''}">${isDiscarded ? `<div class="absolute top-2 right-2 bg-red-700/90 px-2 py-1 rounded-full text-[10px] font-bold">${t('perfil.desechada', lang)}</div>`:''}</div>
                 <div class="p-3 bg-slate-800/95">
-                    <h4 class="text-[11px] font-black truncate text-white mb-2 uppercase">${escapeHtml(displayTitle)}</h4>
+                    <h4 class="text-[11px] font-black break-words leading-tight text-white mb-2 uppercase">${escapeHtml(displayTitle)}</h4>
                     <div class="space-y-1.5 text-[10px]">
                         <div class="flex justify-between bg-slate-900/70 px-2 py-1 rounded-lg"><span>${t('perfil.tu_voto', lang)}</span><span class="text-yellow-400 font-bold">${userStarsGiven}⭐</span></div>
                         <div class="flex justify-between bg-slate-900/70 px-2 py-1 rounded-lg"><span>${t('perfil.quiz_estrellas', lang)}</span><span class="text-teal-400 font-bold">${quiz.stars}⭐</span></div>

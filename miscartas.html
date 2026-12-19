@@ -16,7 +16,7 @@
         body {
             font-family: 'Arial', sans-serif;
             background-color: #0f172a;
-            background-image: url('./images/fondo3.png');
+            background-image: url('./images/fondo3.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -365,69 +365,69 @@
     let selectedCardForDiscard = null;
 
     const songsList = [
-        { id: 5,   title: "El lenguaje del mundo", titleEn: "The Language of the World", cover: "./imagenportada/lit_lenguajedelmundo.png" },
-        { id: 21,  title: "La herencia del olvido", titleEn: "The Inheritance of Oblivion", cover: "./imagenportada/lit_herencia.png" },
-        { id: 7,   title: "El ojo que todo lo ve", titleEn: "The All-Seeing Eye", cover: "./imagenportada/lit_1984.png" },
-        { id: 8,   title: "El ruido de la conciencia", titleEn: "The Noise of Consciousness", cover: "./imagenportada/lit_ruidodelaconciencia.png" },
-        { id: 17,  title: "La conversion", titleEn: "The Conversion", cover: "./imagenportada/lit_conversion.png" },
-        { id: 18,  title: "La cicatriz invisible", titleEn: "The Invisible Scar", cover: "./imagenportada/lit_cicatriz.png" },
-        { id: 22,  title: "El señor de los locos y sabios", titleEn: "The Lord of Madmen and Sages", cover: "./imagenportada/lit_quijote.png" },
-        { id: 23,  title: "El largo regreso a Ítaca", titleEn: "The Long Return to Ithaca", cover: "./imagenportada/lit_regresoitaca.png" },
-        { id: 24,  title: "Amor y conveniencias", titleEn: "Love and Conveniences", cover: "./imagenportada/lit_amoryconveniencias.png" },
-        { id: 1,   title: "La novena sinfonía del mundo", titleEn: "The 9th Symphony of the World", cover: "./imagenportada/opera_sinfoniamundo.png" },
-        { id: 2,   title: "Amar eternamente", titleEn: "To Love Eternally", cover: "./imagenportada/opera_amareternamente.png" },
-        { id: 100, title: "Vivir en un suspiro", titleEn: "Living in a Sigh", cover: "./imagenportada/opera_vivirenunsuspiro.png" },
-        { id: 101, title: "El reloj de la naturaleza", titleEn: "The Clock of Nature", cover: "./imagenportada/opera_relojdelanaturaleza.png" },
-        { id: 102, title: "Donde muere la noche", titleEn: "Where the Night Dies", cover: "./imagenportada/opera_dondemuerelanoche.png" },
-        { id: 103, title: "Sinfonía de los jardines reales", titleEn: "Symphony of the Royal Gardens", cover: "./imagenportada/opera_jardinesreales.png" },
-        { id: 104, title: "El Ave sin jaula", titleEn: "The Bird Without a Cage", cover: "./imagenportada/opera_avesinjaula.png" },
-        { id: 13,  title: "Tiempospeligrosos", titleEn: "Dangerous Times", cover: "./imagenportada/cine_tiempospeligrosos.png" },
-        { id: 14,  title: "La línea temporal perdida", titleEn: "The Lost Timeline", cover: "./imagenportada/cine_lineatemporal.png" },
-        { id: 15,  title: "Biblioteca de horizontes", titleEn: "Library of Horizons", cover: "./imagenportada/cine_bibliotecadehorizontes.png" },
-        { id: 16,  title: "Alas de libertad", titleEn: "Wings of Freedom", cover: "./imagenportada/cine_alasdelibertad.png" },
-        { id: 19,  title: "El Elegido", titleEn: "The Chosen One", cover: "./imagenportada/cine_elegido.png" },
-        { id: 20,  title: "El imperio del trueno", titleEn: "The Empire of Thunder", cover: "./imagenportada/cine_imperiodeltrueno.png" },
-        { id: 26,  title: "Voces entre chapas", titleEn: "Voices Between Plates", cover: "./imagenportada/cine_vocesentrechapas.png" },
-        { id: 27,  title: "Semilla de luz", titleEn: "Seed of Light", cover: "./imagenportada/cine_semilladeluz.png" },
-        { id: 28,  title: "El Destino", titleEn: "The Destiny", cover: "./imagenportada/cine_eldestino.png" },
-        { id: 29,  title: "El grito en el espacio", titleEn: "The Scream in Space", cover: "./imagenportada/cine_grito.png" },
-        { id: 200, title: "Una jungla divertida", titleEn: "A Funny Jungle", cover: "./imagenportada/animacion_jungladivertida.png" },
-        { id: 201, title: "Despierta mi constelación", titleEn: "Wake Up My Constellation", cover: "./imagenportada/animacion_miconstelacion.png" },
-        { id: 202, title: "La aventura de tu vida", titleEn: "The Adventure of Your Life", cover: "./imagenportada/animacion_aventuradetuvida.png" },
-        { id: 203, title: "Latidos de papel", titleEn: "Paper Heartbeats", cover: "./imagenportada/animacion_latidosdepapel.png" },
-        { id: 204, title: "¡Qué pasó!, mi mundo es un desmadre", titleEn: "What Happened!", cover: "./imagenportada/animacion_mimundo.png" },
-        { id: 205, title: "Compañeros de juguete", titleEn: "Toy Partners", cover: "./imagenportada/animacion_compañeros.png" },
-        { id: 206, title: "La capa interior", titleEn: "The Inner Layer", cover: "./imagenportada/animacion_capainterior.png" },
-        { id: 300, title: "El eco de la libertad", titleEn: "The Echo of Freedom", cover: "./imagenportada/teatro_ecodelalibertad.png" },
-        { id: 301, title: "El ángel de la música", titleEn: "The Angel of Music", cover: "./imagenportada/teatro_angeldelamusica.png" },
-        { id: 302, title: "El ladrón de historias", titleEn: "The Story Thief", cover: "./imagenportada/teatro_ladrondehistorias.png" },
-        { id: 303, title: "El brillo del pecado", titleEn: "The Glitter of Sin", cover: "./imagenportada/teatro_brillodelpecado.png" },
-        { id: 304, title: "Sin más día que hoy", titleEn: "No More Day Than Today", cover: "./imagenportada/teatro_sinmasdiaquehoy.png" },
-        { id: 305, title: "Un verano prohibido", titleEn: "A Forbidden Summer", cover: "./imagenportada/teatro_veranoprohibido.png" },
-        { id: 306, title: "El vuelo de dos mundos", titleEn: "The Flight of Two Worlds", cover: "./imagenportada/teatro_vuelodedosmundos.png" },
-        { id: 400, title: "Canto de Escarcha", titleEn: "Frost Song", cover: "./imagenportada/series_cantoescarcha.png" },
-        { id: 401, title: "El club del faro", titleEn: "The Lighthouse Club", cover: "./imagenportada/series_clubdelfaro.png" },
-        { id: 402, title: "El precio de la tierra", titleEn: "The Price of Land", cover: "./imagenportada/series_preciodelatierra.png" },
-        { id: 403, title: "Albion Heritage", titleEn: "Albion Heritage", cover: "./imagenportada/series_albionheritage.png" },
-        { id: 404, title: "El juego ha comenzado", titleEn: "The Game Has Begun", cover: "./imagenportada/series_juegocomenzado.png" },
-        { id: 405, title: "La fuente de los buenos tiempos", titleEn: "The Fountain of Good Times", cover: "./imagenportada/series_fuentebuenostiempos.png" },
-        { id: 406, title: "La niña estelar", titleEn: "The Stellar Girl", cover: "./imagenportada/series_niñaestelar.png" },
-        { id: 500, title: "El juramento de las murallas", titleEn: "The Oath of the Walls", cover: "./imagenportada/anime_juramentomurallas.png" },
-        { id: 501, title: "Loto de sangre", titleEn: "Blood Lotus", cover: "./imagenportada/anime_lotodesangre.png" },
-        { id: 502, title: "Rumbo al amanecer", titleEn: "Towards Dawn", cover: "./imagenportada/anime_rumboalamanecer.png" },
-        { id: 503, title: "Pájaro azul", titleEn: "Blue Bird", cover: "./imagenportada/anime_bluebird.png" },
-        { id: 504, title: "El deber del héroe", titleEn: "The Charge of Hero", cover: "./imagenportada/anime_eldeber.png" },
-        { id: 505, title: "La rueda de las sombras", titleEn: "The Wheel of Shadows", cover: "./imagenportada/anime_ruedasombras.png" },
-        { id: 506, title: "El mundo", titleEn: "The World", cover: "./imagenportada/anime_deathnote.png" },
-        { id: 25,  title: "Sin rostro", titleEn: "Faceless", cover: "./imagenportada/anime_sinrostro.png" },
-        { id: 600, title: "Planeta tierra", titleEn: "Planet Earth", cover: "./imagenportada/doc_planetatierra.png" },
-        { id: 601, title: "El baile de hielo", titleEn: "Ice Dance", cover: "./imagenportada/doc_bailedehielo.png" },
-        { id: 602, title: "La aguja del silencio", titleEn: "The Needle of Silence", cover: "./imagenportada/doc_agujadelsilencio.png" },
-        { id: 604, title: "Sombras en el cristal", titleEn: "Shadows in the Crystal", cover: "./imagenportada/doc_sombrasenelcristal.png" },
-        { id: 605, title: "El algoritmo silencioso", titleEn: "The Silent Algorithm", cover: "./imagenportada/doc_algoritmosilencioso.png" },
-        { id: 700, title: "El profeta fugitivo", titleEn: "The Fugitive Prophet", cover: "./imagenportada/religion_jonas.png" },
-        { id: 800, title: "La caída del príncipe", titleEn: "The Fall of the Prince", cover: "./imagenportada/videojuegos_caidadelprincipe.png" },
-        { id: 606, title: "User Generated Content Theme", titleEn: "User Generated Content Theme", cover: "./imagenportada/user_usuarios.png" }
+        { id: 5,   title: "El lenguaje del mundo", titleEn: "The Language of the World", cover: "./imagenportada/lit_lenguajedelmundo.webp" },
+        { id: 21,  title: "La herencia del olvido", titleEn: "The Inheritance of Oblivion", cover: "./imagenportada/lit_herencia.webp" },
+        { id: 7,   title: "El ojo que todo lo ve", titleEn: "The All-Seeing Eye", cover: "./imagenportada/lit_1984.webp" },
+        { id: 8,   title: "El ruido de la conciencia", titleEn: "The Noise of Consciousness", cover: "./imagenportada/lit_ruidodelaconciencia.webp" },
+        { id: 17,  title: "La conversion", titleEn: "The Conversion", cover: "./imagenportada/lit_conversion.webp" },
+        { id: 18,  title: "La cicatriz invisible", titleEn: "The Invisible Scar", cover: "./imagenportada/lit_cicatriz.webp" },
+        { id: 22,  title: "El señor de los locos y sabios", titleEn: "The Lord of Madmen and Sages", cover: "./imagenportada/lit_quijote.webp" },
+        { id: 23,  title: "El largo regreso a Ítaca", titleEn: "The Long Return to Ithaca", cover: "./imagenportada/lit_regresoitaca.webp" },
+        { id: 24,  title: "Amor y conveniencias", titleEn: "Love and Conveniences", cover: "./imagenportada/lit_amoryconveniencias.webp" },
+        { id: 1,   title: "La novena sinfonía del mundo", titleEn: "The 9th Symphony of the World", cover: "./imagenportada/opera_sinfoniamundo.webp" },
+        { id: 2,   title: "Amar eternamente", titleEn: "To Love Eternally", cover: "./imagenportada/opera_amareternamente.webp" },
+        { id: 100, title: "Vivir en un suspiro", titleEn: "Living in a Sigh", cover: "./imagenportada/opera_vivirenunsuspiro.webp" },
+        { id: 101, title: "El reloj de la naturaleza", titleEn: "The Clock of Nature", cover: "./imagenportada/opera_relojdelanaturaleza.webp" },
+        { id: 102, title: "Donde muere la noche", titleEn: "Where the Night Dies", cover: "./imagenportada/opera_dondemuerelanoche.webp" },
+        { id: 103, title: "Sinfonía de los jardines reales", titleEn: "Symphony of the Royal Gardens", cover: "./imagenportada/opera_jardinesreales.webp" },
+        { id: 104, title: "El Ave sin jaula", titleEn: "The Bird Without a Cage", cover: "./imagenportada/opera_avesinjaula.webp" },
+        { id: 13,  title: "Tiempospeligrosos", titleEn: "Dangerous Times", cover: "./imagenportada/cine_tiempospeligrosos.webp" },
+        { id: 14,  title: "La línea temporal perdida", titleEn: "The Lost Timeline", cover: "./imagenportada/cine_lineatemporal.webp" },
+        { id: 15,  title: "Biblioteca de horizontes", titleEn: "Library of Horizons", cover: "./imagenportada/cine_bibliotecadehorizontes.webp" },
+        { id: 16,  title: "Alas de libertad", titleEn: "Wings of Freedom", cover: "./imagenportada/cine_alasdelibertad.webp" },
+        { id: 19,  title: "El Elegido", titleEn: "The Chosen One", cover: "./imagenportada/cine_elegido.webp" },
+        { id: 20,  title: "El imperio del trueno", titleEn: "The Empire of Thunder", cover: "./imagenportada/cine_imperiodeltrueno.webp" },
+        { id: 26,  title: "Voces entre chapas", titleEn: "Voices Between Plates", cover: "./imagenportada/cine_vocesentrechapas.webp" },
+        { id: 27,  title: "Semilla de luz", titleEn: "Seed of Light", cover: "./imagenportada/cine_semilladeluz.webp" },
+        { id: 28,  title: "El Destino", titleEn: "The Destiny", cover: "./imagenportada/cine_eldestino.webp" },
+        { id: 29,  title: "El grito en el espacio", titleEn: "The Scream in Space", cover: "./imagenportada/cine_grito.webp" },
+        { id: 200, title: "Una jungla divertida", titleEn: "A Funny Jungle", cover: "./imagenportada/animacion_jungladivertida.webp" },
+        { id: 201, title: "Despierta mi constelación", titleEn: "Wake Up My Constellation", cover: "./imagenportada/animacion_miconstelacion.webp" },
+        { id: 202, title: "La aventura de tu vida", titleEn: "The Adventure of Your Life", cover: "./imagenportada/animacion_aventuradetuvida.webp" },
+        { id: 203, title: "Latidos de papel", titleEn: "Paper Heartbeats", cover: "./imagenportada/animacion_latidosdepapel.webp" },
+        { id: 204, title: "¡Qué pasó!, mi mundo es un desmadre", titleEn: "What Happened!", cover: "./imagenportada/animacion_mimundo.webp" },
+        { id: 205, title: "Compañeros de juguete", titleEn: "Toy Partners", cover: "./imagenportada/animacion_compañeros.webp" },
+        { id: 206, title: "La capa interior", titleEn: "The Inner Layer", cover: "./imagenportada/animacion_capainterior.webp" },
+        { id: 300, title: "El eco de la libertad", titleEn: "The Echo of Freedom", cover: "./imagenportada/teatro_ecodelalibertad.webp" },
+        { id: 301, title: "El ángel de la música", titleEn: "The Angel of Music", cover: "./imagenportada/teatro_angeldelamusica.webp" },
+        { id: 302, title: "El ladrón de historias", titleEn: "The Story Thief", cover: "./imagenportada/teatro_ladrondehistorias.webp" },
+        { id: 303, title: "El brillo del pecado", titleEn: "The Glitter of Sin", cover: "./imagenportada/teatro_brillodelpecado.webp" },
+        { id: 304, title: "Sin más día que hoy", titleEn: "No More Day Than Today", cover: "./imagenportada/teatro_sinmasdiaquehoy.webp" },
+        { id: 305, title: "Un verano prohibido", titleEn: "A Forbidden Summer", cover: "./imagenportada/teatro_veranoprohibido.webp" },
+        { id: 306, title: "El vuelo de dos mundos", titleEn: "The Flight of Two Worlds", cover: "./imagenportada/teatro_vuelodedosmundos.webp" },
+        { id: 400, title: "Canto de Escarcha", titleEn: "Frost Song", cover: "./imagenportada/series_cantoescarcha.webp" },
+        { id: 401, title: "El club del faro", titleEn: "The Lighthouse Club", cover: "./imagenportada/series_clubdelfaro.webp" },
+        { id: 402, title: "El precio de la tierra", titleEn: "The Price of Land", cover: "./imagenportada/series_preciodelatierra.webp" },
+        { id: 403, title: "Albion Heritage", titleEn: "Albion Heritage", cover: "./imagenportada/series_albionheritage.webp" },
+        { id: 404, title: "El juego ha comenzado", titleEn: "The Game Has Begun", cover: "./imagenportada/series_juegocomenzado.webp" },
+        { id: 405, title: "La fuente de los buenos tiempos", titleEn: "The Fountain of Good Times", cover: "./imagenportada/series_fuentebuenostiempos.webp" },
+        { id: 406, title: "La niña estelar", titleEn: "The Stellar Girl", cover: "./imagenportada/series_niñaestelar.webp" },
+        { id: 500, title: "El juramento de las murallas", titleEn: "The Oath of the Walls", cover: "./imagenportada/anime_juramentomurallas.webp" },
+        { id: 501, title: "Loto de sangre", titleEn: "Blood Lotus", cover: "./imagenportada/anime_lotodesangre.webp" },
+        { id: 502, title: "Rumbo al amanecer", titleEn: "Towards Dawn", cover: "./imagenportada/anime_rumboalamanecer.webp" },
+        { id: 503, title: "Pájaro azul", titleEn: "Blue Bird", cover: "./imagenportada/anime_bluebird.webp" },
+        { id: 504, title: "El deber del héroe", titleEn: "The Charge of Hero", cover: "./imagenportada/anime_eldeber.webp" },
+        { id: 505, title: "La rueda de las sombras", titleEn: "The Wheel of Shadows", cover: "./imagenportada/anime_ruedasombras.webp" },
+        { id: 506, title: "El mundo", titleEn: "The World", cover: "./images/usuarios.webp" },
+        { id: 25,  title: "Sin rostro", titleEn: "Faceless", cover: "./imagenportada/anime_sinrostro.webp" },
+        { id: 600, title: "Planeta tierra", titleEn: "Planet Earth", cover: "./imagenportada/doc_planetatierra.webp" },
+        { id: 601, title: "El baile de hielo", titleEn: "Ice Dance", cover: "./imagenportada/doc_bailedehielo.webp" },
+        { id: 602, title: "La aguja del silencio", titleEn: "The Needle of Silence", cover: "./imagenportada/doc_agujadelsilencio.webp" },
+        { id: 604, title: "Sombras en el cristal", titleEn: "Shadows in the Crystal", cover: "./imagenportada/doc_sombrasenelcristal.webp" },
+        { id: 605, title: "El algoritmo silencioso", titleEn: "The Silent Algorithm", cover: "./imagenportada/doc_algoritmosilencioso.webp" },
+        { id: 700, title: "El profeta fugitivo", titleEn: "The Fugitive Prophet", cover: "./imagenportada/religion_jonas.webp" },
+        { id: 800, title: "La caída del príncipe", titleEn: "The Fall of the Prince", cover: "./imagenportada/videojuegos_caidadelprincipe.webp" },
+        { id: 606, title: "User Generated Content Theme", titleEn: "User Generated Content Theme", cover: "./images/usuarios.webp" }
     ];
 
     const ROBOT_STORYCARDS_SOURCES = [
@@ -440,7 +440,8 @@
         if (!path) return '';
         const value = String(path);
         if (/^(?:https?:|data:|blob:|\/)/i.test(value)) return value;
-        const relativePath = value.replace(/^[./\\]+/, '');
+        const relativePath = value.replace(/^[./\\]+/, '')
+            .replace(/^(imagenportada\/[^/]+)\.(?:png|jpe?g)$/i, '$1.webp');
         return assetPrefix && !relativePath.startsWith(assetPrefix)
             ? `${assetPrefix}${relativePath}`
             : relativePath;
@@ -501,8 +502,8 @@
                         altKeys: pair ? [String(idFor(pair.id)), String(id)] : [],
                         title: spanishCard.titulo || card.titulo || 'Storycard',
                         titleEn: englishCard.titulo || card.titulo || 'Storycard',
-                        cover: resolveRobotAsset(spanishCard.imagen || spanishCard.portada || './images/usuarios.png', result.assetPrefix),
-                        coverEn: resolveRobotAsset(englishCard.imagen || englishCard.portada || './images/usuarios.png', result.assetPrefix),
+                        cover: resolveRobotAsset(spanishCard.imagen || spanishCard.portada || './images/usuarios.webp', result.assetPrefix),
+                        coverEn: resolveRobotAsset(englishCard.imagen || englishCard.portada || './images/usuarios.webp', result.assetPrefix),
                         esIA: true
                     });
                 });
@@ -583,7 +584,7 @@
                 id: songId,
                 title: voteData?.songTitle || `#${songId}`,
                 titleEn: voteData?.songTitle || `#${songId}`,
-                cover: './images/usuarios.png'
+                cover: './images/usuarios.webp'
             };
             const isDiscarded = isCardDiscarded(songId);
             const userStarsGiven = voteData.starsGiven || voteData;
@@ -604,7 +605,7 @@
             if (!isDiscarded) card.onclick = () => openDiscardModal(song, voteData);
 
             card.innerHTML = `
-                <div class="relative"><img src="${displayCover}" onerror="this.onerror=null;this.src='./images/usuarios.png';" class="w-full h-36 object-cover ${isDiscarded ? 'grayscale' : ''}">${isDiscarded ? `<div class="absolute top-2 right-2 bg-red-700/90 px-2 py-1 rounded-full text-[10px] font-bold">${t('perfil.desechada', lang)}</div>`:''}</div>
+                <div class="relative"><img src="${displayCover}" onerror="this.onerror=null;this.src='./images/usuarios.webp';" class="w-full h-36 object-cover ${isDiscarded ? 'grayscale' : ''}">${isDiscarded ? `<div class="absolute top-2 right-2 bg-red-700/90 px-2 py-1 rounded-full text-[10px] font-bold">${t('perfil.desechada', lang)}</div>`:''}</div>
                 <div class="p-3 bg-slate-800/95">
                     <h4 class="text-[11px] font-black truncate text-white mb-2 uppercase">${escapeHtml(displayTitle)}</h4>
                     <div class="space-y-1.5 text-[10px]">
@@ -625,7 +626,7 @@
         selectedCardForDiscard = { song, voteData };
         const displayTitle = getSongTitle(song, lang);
         const displayCover = getSongCover(song, lang);
-        document.getElementById('cardInfoDisplay').innerHTML = `<img src="${displayCover}" onerror="this.onerror=null;this.src='./images/usuarios.png';" class="w-28 h-28 object-cover rounded-xl mx-auto mb-3 border-2 border-red-500 shadow-lg"><p class="text-lg font-bold">${escapeHtml(displayTitle)}</p>`;
+        document.getElementById('cardInfoDisplay').innerHTML = `<img src="${displayCover}" onerror="this.onerror=null;this.src='./images/usuarios.webp';" class="w-28 h-28 object-cover rounded-xl mx-auto mb-3 border-2 border-red-500 shadow-lg"><p class="text-lg font-bold">${escapeHtml(displayTitle)}</p>`;
         document.getElementById('userResourcesDisplay').innerHTML = `<div class="flex justify-center gap-8 text-sm"><div class="text-center"><p class="text-gray-400 text-xs">${t('modal.tus_diamantes', lang)}</p><p class="font-bold text-blue-400">${userProfileData.userDiamonds || 0} 💎</p></div><div class="text-center"><p class="text-gray-400 text-xs">${t('modal.recibiras', lang)}</p><p class="font-bold text-green-400">+3 💎</p></div></div>`;
         document.getElementById('purchaseModal').style.display = 'flex';
     }

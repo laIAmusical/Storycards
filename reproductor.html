@@ -158,14 +158,30 @@
             position: relative;
             width: 100%;
             overflow: hidden;
+            background: #0b2229;
+        }
+        /* Fondo suave con los colores de la propia portada: la imagen se
+           muestra completa, sin recortes, y los huecos se rellenan. */
+        .story-card .card-cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: var(--cover-bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) brightness(0.75);
+            transform: scale(1.15);
         }
         .story-card.top-card .card-cover { height: 300px; }
         .story-card:not(.top-card) .card-cover { height: 220px; }
         .story-card .card-cover img {
+            position: relative;
+            z-index: 1;
             width: 100%; height: 100%; object-fit: contain;
             transition: transform 0.5s;
         }
         .story-card:hover .card-cover img { transform: scale(1.06); }
+        .story-card .card-cover > *:not(img) { z-index: 2; }
         .story-card .card-body {
             padding: 14px 16px 16px;
             background: rgba(0, 0, 0, 0.18);
@@ -384,7 +400,7 @@
                 aspect-ratio: 9 / 16;
             }
             .story-card .card-cover img {
-                object-fit: cover;
+                object-fit: contain;
             }
         }
     </style>
@@ -4115,9 +4131,10 @@ const songsI18n = {
 
         const card = document.createElement('div');
         card.className = cardClasses;
+        const coverSrc = getCardCoverSrc(song);
         card.innerHTML = `
-            <div class="card-cover">
-                <img loading="lazy" decoding="async" src="${escapeHtml(getCardCoverSrc(song))}" alt="${_cardTitleHtml}" onerror="this.onerror=null;this.src='./images/usuarios.webp';">
+            <div class="card-cover" style="--cover-bg:url('${escapeHtml(coverSrc)}')">
+                <img loading="lazy" decoding="async" src="${escapeHtml(coverSrc)}" alt="${_cardTitleHtml}" onerror="this.onerror=null;this.src='./images/usuarios.webp';">
         ${rank ? `<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-lg text-sm font-bold ${trophyColor} flex items-center">${trophyHTML} #${rank}</div>` : ''}
         ${esNuevaIA(song) ? `<span class="nuevo-blink-label" data-expira="${song.creadaEn + NUEVO_DURACION_MS}">NUEVO</span>` : ''}
         ${`

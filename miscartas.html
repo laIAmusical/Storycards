@@ -151,8 +151,9 @@
             header > div { flex-wrap: wrap; gap: 0.5rem; justify-content: center !important; }
             header > div > a { padding: 0.45rem 0.7rem !important; }
             header > div > a span { font-size: 0.85rem; }
-            header > div > div { flex-wrap: wrap; justify-content: center; gap: 0.5rem !important; }
-            .reset-chip { order: 3; }
+            header > div > div { flex-wrap: nowrap; justify-content: center; gap: 0.4rem !important; width: 100%; }
+            header > div > div > a, header > div > div > button { padding: 0.45rem 0.6rem !important; font-size: 0.82rem; white-space: nowrap; }
+            .reset-chip { order: 0; font-size: 0.65rem; padding: 0.3rem 0.55rem; white-space: nowrap; }
         }
     </style>
 </head>
@@ -225,7 +226,7 @@
             <div>
                 <h2 class="text-2xl sm:text-3xl font-black text-teal-300 uppercase tracking-tighter flex items-center gap-3">
                     <i class="fas fa-layer-group"></i>
-                    <span data-i18n="perfil.mis_storycards">Mis storycards votadas esta semana</span>
+                    <span data-i18n="perfil.mis_storycards">Mis cartas votadas esta semana</span>
                 </h2>
             </div>
             <div class="flex flex-wrap gap-2" id="statsRow">
@@ -277,7 +278,7 @@
             "header.title": "La IA Musical", "header.salir": "Salir", "header.coleccion": "Colección", "cartas.reset_label": "Reset en",
             "cartas.total": "cartas", "cartas.activas": "activas", "cartas.desechadas": "desechadas",
             "cartas.leyenda_1": "1.º puesto: triple ⭐ + 3💎", "cartas.leyenda_2": "2.º puesto: doble ⭐ + 2💎", "cartas.leyenda_3": "3.º puesto: mitad ⭐ + 1💎",
-            "cartas.leyenda_norank": "puesto #4 o inferior / sin ranking: +10⭐", "cartas.leyenda_desc": "desechada, sin puntos", "perfil.mis_storycards": "Mis storycards votadas esta semana",
+            "cartas.leyenda_norank": "puesto #4 o inferior / sin ranking: +10⭐", "cartas.leyenda_desc": "desechada, sin puntos", "perfil.mis_storycards": "Mis cartas votadas esta semana",
             "perfil.vote_reminder": "Recuerda que para seleccionar una storycard y que aparezca en esta sección debes de votarla.",
             "perfil.storycard_info": "Haz clic en una storycard para <span class='text-red-400 font-semibold'>desecharla</span> y obtener +3💎. Las storycards desechadas no puntúan al reseteo semanal.",
             "perfil.ranking_info": "Al finalizar la semana se otorgarán estrellas y diamantes adicionales por cada storycard que tengas en esta sección, según la posición EXACTA que ocupe esa semana en la Clasificación (storycardsranking.html). 🥇 Puesto #1: el triple (×3) de estrellas de esa carta + 3💎 fijos. 🥈 Puesto #2: el doble (×2) de estrellas + 2💎 fijos. 🥉 Puesto #3: la mitad de estrellas + 1💎 fijo. Desde el puesto #4 en adelante, o si la carta no está en el ranking, suma +10⭐ fijas (sin diamantes). Puedes ver tu posición exacta en cada storycard de esta sección.",

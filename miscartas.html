@@ -144,6 +144,16 @@
             font-size: 0.78rem;
             font-weight: 700;
         }
+
+        /* ── Cabecera limpia en móvil ── */
+        @media (max-width: 640px) {
+            header { padding: 0.75rem !important; }
+            header > div { flex-wrap: wrap; gap: 0.5rem; justify-content: center !important; }
+            header > div > a { padding: 0.45rem 0.7rem !important; }
+            header > div > a span { font-size: 0.85rem; }
+            header > div > div { flex-wrap: wrap; justify-content: center; gap: 0.5rem !important; }
+            .reset-chip { order: 3; }
+        }
     </style>
 </head>
 <body>

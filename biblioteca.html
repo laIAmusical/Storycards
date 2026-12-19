@@ -271,6 +271,24 @@
         .sala-view .storycard-category { color:#5cd3f0; }
         .sala-view .not-voted-badge { color:#cbd5e1; }
         .sala-view .storycard-img { background:transparent; border-color: rgba(20,184,166,0.45); }
+
+        /* ── Cabecera limpia en móvil ── */
+        @media (max-width: 640px) {
+            body { margin: 10px; }
+            .biblioteca-view .container, .sala-view .container { padding: 16px 14px; }
+            .header-wrapper { flex-wrap: wrap; }
+            .header-wrapper .temas-btn { flex: 1 1 0; text-align: center; padding: 10px 6px; font-size: 0.9rem; white-space: nowrap; }
+            .biblioteca-view h1 { flex: 1 1 100%; order: 3; font-size: 1.45rem; line-height: 1.25; }
+            .search-container { flex-wrap: wrap; }
+            #search-input { min-width: 0; flex: 1 1 180px; }
+            .search-btn { flex: 0 0 auto; padding: 10px 16px; }
+            .header-links { flex-wrap: wrap; gap: 10px; }
+            .header-buttons { flex-wrap: wrap; gap: 8px; }
+            .header-buttons .temas-btn { padding: 9px 12px; font-size: 0.9rem; white-space: nowrap; }
+            .entrada-item { flex-wrap: wrap; gap: 12px; }
+            .controles-votacion { min-width: 0; width: 100%; align-items: stretch; }
+            .bib-salas-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body class="biblioteca-view">

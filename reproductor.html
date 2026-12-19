@@ -393,14 +393,20 @@
             color: rgba(45, 212, 191, 0.9);
         }
 
-        /* ── PORTADAS 9:16 EN MÓVIL ── */
+        /* ── PORTADAS 9:16 EN MÓVIL ──
+           Recuadro alto como la portada de móvil: imagen completa,
+           sin relleno en los lados. */
         @media (max-width: 767px) {
-            .story-card .card-cover {
+            .story-card.top-card .card-cover,
+            .story-card:not(.top-card) .card-cover {
                 height: auto;
                 aspect-ratio: 9 / 16;
             }
+            .story-card .card-cover::before {
+                display: none;
+            }
             .story-card .card-cover img {
-                object-fit: contain;
+                object-fit: cover;
             }
         }
     </style>

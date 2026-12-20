@@ -247,8 +247,9 @@
   </main>
 
   <footer>
-    &copy; 2026 Storybook — Cada página, un mundo nuevo
+    &copy; <span id="footerYear">2026</span> Storybook — Cada página, un mundo nuevo
   </footer>
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear(); // Año automático del pie de página</script>
 
 </body>
 </html>

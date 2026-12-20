@@ -23,7 +23,7 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 
 /* LOGIN */
 #sc-login{flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#0d2a40 0%,#060c16 70%);}
-.logo-big{font-family:'Cinzel Decorative',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:900;background:linear-gradient(135deg,#2dd4bf,#f59e0b,#2dd4bf);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s ease infinite;text-align:center;}
+.logo-big{font-family:'Cinzel Decorative',serif;font-size:clamp(1.3rem,6.2vw,3rem);line-height:1.2;max-width:94vw;padding:0 8px;box-sizing:border-box;overflow-wrap:break-word;font-weight:900;background:linear-gradient(135deg,#2dd4bf,#f59e0b,#2dd4bf);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s ease infinite;text-align:center;}
 .logo-sub{font-family:'Cinzel',serif;color:var(--teal);font-size:.78rem;letter-spacing:.35em;text-transform:uppercase;margin:6px 0 28px;}
 .glass-box{background:rgba(13,148,136,.07);backdrop-filter:blur(20px);border:1px solid rgba(45,212,191,.2);border-radius:20px;padding:28px 32px;width:min(420px,92vw);box-shadow:0 24px 60px rgba(0,0,0,.6);}
 .auth-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;margin-bottom:18px;}
@@ -627,6 +627,12 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 .menu-btn-row .btn-rules{margin-top:0;width:auto;flex:1;}
 .btn-lang{height:42px;padding:0 16px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.28);border-radius:11px;color:var(--teal);font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.06em;cursor:pointer;transition:all .2s;white-space:nowrap;}
 .btn-lang:hover{background:rgba(45,212,191,.18);border-color:rgba(45,212,191,.5);transform:translateY(-1px);}
+/* Cabecera del duelo limpia en móvil: título entero, sin recorte */
+@media (max-width:639px){
+  .logo-big{font-size:clamp(1.15rem,6vw,1.6rem);}
+  .logo-sub{letter-spacing:.22em;text-align:center;}
+  .bar-logo,.gbar-logo{font-size:.95rem !important;max-width:62vw;overflow-wrap:break-word;line-height:1.15;}
+}
 </style>
 </head>
 <body>

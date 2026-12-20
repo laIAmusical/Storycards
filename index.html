@@ -4613,6 +4613,80 @@ window.addEventListener('languageChanged', cmApplyLanguage);
 document.addEventListener('DOMContentLoaded', cmApplyLanguage);
 </script>
 
+<!-- Vídeo explicativo: modal la primera vez y botón para volver a verlo -->
+<style>
+#videoExplicativoModal{position:fixed;inset:0;z-index:100000;background:rgba(3,10,18,.92);display:none;align-items:center;justify-content:center;padding:18px;}
+#videoExplicativoModal.abierto{display:flex;}
+#videoExplicativoCaja{background:#0a1a28;border:2px solid rgba(245,158,11,.55);border-radius:22px;max-width:520px;width:100%;padding:28px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.7);}
+#videoExplicativoCaja h2{color:#f5c04e;font-size:1.55rem;margin:0 0 10px;}
+#videoExplicativoCaja p{color:#dbe7f3;margin:0 0 22px;font-size:1rem;line-height:1.45;}
+#videoExplicativoCaja .botones{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+#videoExplicativoCaja button{border:none;border-radius:999px;padding:14px 26px;font-size:1rem;font-weight:700;cursor:pointer;}
+#videoExplicativoVer{background:linear-gradient(135deg,#0d9488,#2dd4bf);color:#022c22;}
+#videoExplicativoSaltar{background:transparent;border:1px solid rgba(255,255,255,.35) !important;color:#e2e8f0;}
+#videoExplicativoReproductor{position:fixed;inset:0;z-index:100001;background:#000;display:none;align-items:center;justify-content:center;}
+#videoExplicativoReproductor.abierto{display:flex;}
+#videoExplicativoReproductor video{width:100%;height:100%;object-fit:contain;background:#000;}
+#videoExplicativoCerrar{position:absolute;top:16px;right:16px;z-index:2;border:none;border-radius:999px;padding:11px 20px;font-weight:700;background:rgba(6,18,28,.9);color:#2dd4bf;border:1px solid rgba(45,212,191,.5);cursor:pointer;}
+#videoExplicativoBoton{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:99990;border:1px solid rgba(245,158,11,.6);background:rgba(6,18,28,.92);color:#f5c04e;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+</style>
+<div id="videoExplicativoModal" role="dialog" aria-modal="true">
+  <div id="videoExplicativoCaja">
+    <h2 id="videoExplicativoTitulo">🎬 ¿Quieres ver el vídeo explicativo?</h2>
+    <p id="videoExplicativoTexto">En unos 4 minutos te enseño cómo funciona La IA Musical: las salas, las cartas de historia, el duelo y mucho más.</p>
+    <div class="botones">
+      <button id="videoExplicativoVer">▶ Ver el vídeo</button>
+      <button id="videoExplicativoSaltar">Saltar el vídeo</button>
+    </div>
+  </div>
+</div>
+<div id="videoExplicativoReproductor">
+  <button id="videoExplicativoCerrar">✕ Cerrar</button>
+  <video id="videoExplicativoVideo" controls playsinline preload="none"></video>
+</div>
+<button id="videoExplicativoBoton">🎬 Vídeo explicativo</button>
+<script>
+(function(){
+  var CLAVE='videoExplicativoVisto';
+  var modal=document.getElementById('videoExplicativoModal');
+  var reproductor=document.getElementById('videoExplicativoReproductor');
+  var video=document.getElementById('videoExplicativoVideo');
+  function idioma(){return localStorage.getItem('selectedLanguage')==='en'?'en':'es';}
+  function textos(){
+    if(idioma()==='en'){
+      document.getElementById('videoExplicativoTitulo').textContent='🎬 Would you like to watch the explainer video?';
+      document.getElementById('videoExplicativoTexto').textContent='In about 4 minutes I will show you how The Musical AI works: the rooms, the story cards, the duel and much more.';
+      document.getElementById('videoExplicativoVer').textContent='▶ Watch the video';
+      document.getElementById('videoExplicativoSaltar').textContent='Skip the video';
+      document.getElementById('videoExplicativoCerrar').textContent='✕ Close';
+      document.getElementById('videoExplicativoBoton').textContent='🎬 Explainer video';
+    }
+  }
+  function abrirVideo(){
+    modal.classList.remove('abierto');
+    video.src=idioma()==='en'?'video/video-explicativo-en.mp4':'video/video-explicativo-es.mp4';
+    reproductor.classList.add('abierto');
+    localStorage.setItem(CLAVE,'1');
+    video.play().catch(function(){});
+  }
+  function cerrarVideo(){
+    video.pause(); video.removeAttribute('src'); video.load();
+    reproductor.classList.remove('abierto');
+    localStorage.setItem(CLAVE,'1');
+  }
+  document.getElementById('videoExplicativoVer').addEventListener('click',abrirVideo);
+  document.getElementById('videoExplicativoSaltar').addEventListener('click',function(){
+    modal.classList.remove('abierto'); localStorage.setItem(CLAVE,'1');
+  });
+  document.getElementById('videoExplicativoCerrar').addEventListener('click',cerrarVideo);
+  document.getElementById('videoExplicativoBoton').addEventListener('click',abrirVideo);
+  video.addEventListener('ended',cerrarVideo);
+  textos();
+  if(!localStorage.getItem(CLAVE)){
+    setTimeout(function(){textos(); modal.classList.add('abierto');},1200);
+  }
+})();
+</script>
 </body>
 
 </html>

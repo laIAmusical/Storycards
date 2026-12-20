@@ -4687,7 +4687,22 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
   video.addEventListener('ended',cerrarVideo);
   textos();
   if(!localStorage.getItem(CLAVE)){
-    setTimeout(function(){textos(); modal.classList.add('abierto');},1200);
+    /* El modal espera a que la intro corta termine o se salte,
+       para no taparla a quien entra por primera vez sin sesión.
+       Si la intro nunca llega a salir (sesión iniciada o fallo),
+       el modal se abre igualmente tras una espera prudente. */
+    var espera=0, introVista=false;
+    (function esperarIntro(){
+      var intro=document.getElementById('introOverlay');
+      var introVisible=!!(intro && intro.classList.contains('intro-visible') && !intro.classList.contains('intro-fade-out'));
+      if(introVisible) introVista=true;
+      espera+=500;
+      if(!intro || (introVista && !introVisible) || (!introVista && espera>=20000) || espera>=90000){
+        setTimeout(function(){textos(); modal.classList.add('abierto');},700);
+        return;
+      }
+      setTimeout(esperarIntro,500);
+    })();
   }
 })();
 </script>

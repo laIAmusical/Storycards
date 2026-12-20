@@ -27,6 +27,7 @@
             "header.usuario": "Usuario",
             "header.login": '<i class="fas fa-sign-in-alt"></i> Entrar',
             "header.salir": "Salir",
+            "header.borrar_cuenta": "Borrar mi cuenta",
             "header.visitantes": "Visitantes",
             "header.registrados": "Registrados",
             // Sidebar
@@ -219,6 +220,7 @@
             "header.usuario": "User",
             "header.login": '<i class="fas fa-sign-in-alt"></i> Login',
             "header.salir": "Logout",
+            "header.borrar_cuenta": "Delete my account",
             "header.visitantes": "Visitors",
             "header.registrados": "Registered",
             // Sidebar
@@ -1959,7 +1961,12 @@ background: url('images/fondostorycards.webp') no-repeat center center fixed;
             </div>
 
             <div class="flex flex-row items-center gap-2 sm:gap-3 text-sm">
-                <span id="headerUsername" class="text-teal-300 font-medium hidden sm:block">...</span>
+                <div class="relative" id="userMenuWrap" style="display:none;">
+                    <button type="button" id="headerUsername" onclick="toggleUserMenu(event)" class="text-teal-300 font-medium cursor-pointer bg-slate-700/50 hover:bg-slate-600/60 px-3 py-2 rounded-full border border-slate-600/50 whitespace-nowrap max-w-[110px] sm:max-w-[180px] overflow-hidden text-ellipsis" title="Mi cuenta">...</button>
+                    <div id="userMenu" class="absolute right-0 mt-2 w-52 rounded-xl bg-slate-800 border border-slate-600 shadow-2xl overflow-hidden" style="display:none; z-index:60;">
+                        <button type="button" onclick="confirmDeleteAccount()" class="w-full text-left px-4 py-3 text-red-300 hover:bg-red-500/20 transition cursor-pointer" data-i18n="header.borrar_cuenta">Borrar mi cuenta</button>
+                    </div>
+                </div>
                 
                 <!-- Language Selector -->
                 <div class="language-selector" id="languageSelector">
@@ -3122,6 +3129,8 @@ async function loadUserData() {
                 const logoutBtn = document.getElementById('logoutBtn');
                 if (loginBtn) loginBtn.style.display = 'none';
                 if (logoutBtn) logoutBtn.style.display = 'flex';
+                const userMenuWrap = document.getElementById('userMenuWrap');
+                if (userMenuWrap) userMenuWrap.style.display = 'block';
                 loadUserData();
                 // Usuario logueado: la intro no debe mostrarse
                 decideIntroVisibility(true);
@@ -3131,6 +3140,8 @@ async function loadUserData() {
                 const logoutBtn = document.getElementById('logoutBtn');
                 if (loginBtn) loginBtn.style.display = 'flex';
                 if (logoutBtn) logoutBtn.style.display = 'none';
+                const userMenuWrap2 = document.getElementById('userMenuWrap');
+                if (userMenuWrap2) userMenuWrap2.style.display = 'none';
                 // index.html es pública - sin redirección para usuarios sin login
                 console.log('Usuario no autenticado - página pública');
                 // Ocultar elementos que requieren autenticación
@@ -3150,6 +3161,58 @@ async function loadUserData() {
         });
     }
     window.logout = logout;
+
+    // --- MENÚ DE USUARIO Y BORRADO DE CUENTA ---
+    function toggleUserMenu(event) {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById('userMenu');
+        if (menu) menu.style.display = (menu.style.display === 'none' || !menu.style.display) ? 'block' : 'none';
+    }
+    window.toggleUserMenu = toggleUserMenu;
+    document.addEventListener('click', function(e) {
+        const wrap = document.getElementById('userMenuWrap');
+        const menu = document.getElementById('userMenu');
+        if (menu && wrap && !wrap.contains(e.target)) menu.style.display = 'none';
+    });
+
+    async function confirmDeleteAccount() {
+        const menu = document.getElementById('userMenu');
+        if (menu) menu.style.display = 'none';
+        if (!currentUser) return;
+        const es = (localStorage.getItem('selectedLanguage') || 'es') !== 'en';
+        const msg = es
+            ? '¿Seguro que quieres borrar tu cuenta? Se eliminarán tu perfil, tus estrellas, tus votos y tu progreso. Esta acción no se puede deshacer.'
+            : 'Are you sure you want to delete your account? Your profile, stars, votes and progress will be deleted. This cannot be undone.';
+        if (!confirm(msg)) return;
+        try {
+            // Borrar primero el perfil en Firestore
+            try { await db.collection(usersCollectionName()).doc(currentUser.uid).delete(); } catch(e) { console.warn('Perfil:', e); }
+            try { await db.collection('users').doc(currentUser.uid).delete(); } catch(e) {}
+            // Borrar la cuenta de acceso
+            await currentUser.delete();
+            alert(es ? 'Tu cuenta se ha borrado. Gracias por haber formado parte de La IA Musical.' : 'Your account has been deleted. Thank you for being part of The Musical AI.');
+            location.reload();
+        } catch (error) {
+            if (error && error.code === 'auth/requires-recent-login') {
+                const pwd = prompt(es ? 'Por seguridad, escribe tu contraseña para confirmar el borrado:' : 'For security, enter your password to confirm deletion:');
+                if (!pwd) return;
+                try {
+                    const cred = firebase.auth.EmailAuthProvider.credential(currentUser.email, pwd);
+                    await currentUser.reauthenticateWithCredential(cred);
+                    try { await db.collection(usersCollectionName()).doc(currentUser.uid).delete(); } catch(e) {}
+                    await currentUser.delete();
+                    alert(es ? 'Tu cuenta se ha borrado.' : 'Your account has been deleted.');
+                    location.reload();
+                } catch (e2) {
+                    alert(es ? 'No se pudo borrar la cuenta. Comprueba la contraseña e inténtalo de nuevo.' : 'Could not delete the account. Check your password and try again.');
+                }
+            } else {
+                console.error(error);
+                alert(es ? 'No se pudo borrar la cuenta. Inténtalo de nuevo en unos minutos.' : 'Could not delete the account. Please try again in a few minutes.');
+            }
+        }
+    }
+    window.confirmDeleteAccount = confirmDeleteAccount;
 
     // --- CHAT GLOBAL Y LISTA DE INVITADOS ---
     

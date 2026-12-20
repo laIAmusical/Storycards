@@ -741,7 +741,7 @@ const i18nForo = {
     // Reply error
     "rep.err":             "Error al enviar la respuesta.",
     // Footer
-    "footer.copy":         "© 2026 <strong>LaIAmusical</strong> · Música original generada con Inteligencia Artificial",
+    "footer.copy":         "© {year} <strong>LaIAmusical</strong> · Música original generada con Inteligencia Artificial",
     // fmtDate locale
     "date.locale":         "es-ES"
   },
@@ -856,7 +856,7 @@ const i18nForo = {
     "del.ok":              "✅ Topic deleted successfully",
     "del.err":             "❌ Error deleting. Check console (F12)",
     "rep.err":             "Error sending the reply.",
-    "footer.copy":         "© 2026 <strong>The Musical AI</strong> · Original music generated with Artificial Intelligence",
+    "footer.copy":         "© {year} <strong>The Musical AI</strong> · Original music generated with Artificial Intelligence",
     "date.locale":         "en-GB"
   }
 };
@@ -865,7 +865,7 @@ function getLangF() { return localStorage.getItem('selectedLanguage') || 'es'; }
 
 function trF(key) {
   const l = getLangF();
-  return (i18nForo[l] && i18nForo[l][key]) || (i18nForo['es'] && i18nForo['es'][key]) || key;
+  return ((i18nForo[l] && i18nForo[l][key]) || (i18nForo['es'] && i18nForo['es'][key]) || key).replace('{year}', new Date().getFullYear()); // Año automático del pie de página
 }
 
 function applyLangForo() {
@@ -1102,7 +1102,7 @@ window.addEventListener('storage', e => {
     <a href="https://www.facebook.com/profile.php?id=61567957016250&locale=es_ES" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
     <a href="https://x.com/LaIAmusical1978" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
   </div>
-  <p data-i18n="footer.copy">© 2026 <strong>LaIAmusical</strong> · Música original generada con Inteligencia Artificial</p>
+  <p data-i18n="footer.copy">© {year} <strong>LaIAmusical</strong> · Música original generada con Inteligencia Artificial</p>
 </footer>
 
 <!-- ══ MODAL DE LECTURA Y RESPUESTA DE TEMAS ══ -->

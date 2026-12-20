@@ -4668,7 +4668,7 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
   }
   function abrirVideo(){
     modal.classList.remove('abierto');
-    video.src=idioma()==='en'?'video/video-explicativo-en.mp4':'video/video-explicativo-es.mp4';
+    var pc=window.innerWidth>767; video.src='video/video-explicativo-'+idioma()+(pc?'-pc':'')+'.mp4'; // PC 16:9, móvil 9:16
     reproductor.classList.add('abierto');
     localStorage.setItem(CLAVE,'1');
     video.play().catch(function(){});

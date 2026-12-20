@@ -1912,6 +1912,15 @@ background: url('images/fondostorycards.webp') no-repeat center center fixed;
             .stat-dot { width: 6px; height: 6px; min-width: 6px; }
             .stat-badge .stat-label { display: none; }
         }
+        /* Cabecera limpia en móvil: todo en una fila, nada cortado */
+        @media (max-width: 639px) {
+            header .max-w-6xl { gap: 0.35rem; }
+            header .header-left i.fa-music { display: none; }
+            #headerUsername { max-width: 72px; padding: 0.45rem 0.6rem; font-size: 0.82rem; }
+            .language-selector-toggle { padding: 0.45rem 0.6rem !important; font-size: 0.82rem; }
+            #logoutBtn, #loginBtn { padding: 0.45rem 0.6rem !important; }
+            #logoutBtn span, #loginBtn span { font-size: 0.82rem; }
+        }
         @media (max-width: 380px) {
             .header-title { font-size: 0.85rem; }
             .storycards-title-row .storycards-heading { font-size: 1.1rem; }

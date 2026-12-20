@@ -642,6 +642,11 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 /* Botón de inicio del duelo: regresar a la portada principal */
 .btn-inicio-duelo{position:fixed;top:14px;left:14px;z-index:1200;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(6,18,28,.92);border:1px solid rgba(45,212,191,.35);color:#2dd4bf;font-family:'Cinzel',serif;font-size:.82rem;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.5);}
 .btn-inicio-duelo:hover{background:rgba(13,148,136,.25);}
+/* Cabecera del duelo en móvil: botón de regreso y música sin taparse */
+@media (max-width:639px){
+  .btn-inicio-duelo{top:12px;left:10px;padding:8px 11px;font-size:.74rem;white-space:nowrap;}
+  #music-widget{left:auto;right:10px;transform:none;align-items:flex-end;}
+}
 </style>
 </head>
 <body>

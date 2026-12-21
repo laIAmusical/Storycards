@@ -1929,6 +1929,17 @@ background: url('images/fondostorycards.webp') no-repeat center center fixed;
 @media (max-width:767px){
   footer{padding-bottom:190px !important;}
 }
+                .header-break { display: none; }
+        @media (max-width: 639px) { .header-break { display: block; } }
+        /* Cabecera en dos filas en móvil: título y usuario arriba, idioma y salir/entrar debajo */
+        @media (max-width: 639px) {
+            header .max-w-6xl { flex-wrap: wrap; row-gap: 0.5rem; column-gap: 0.5rem; }
+            header .max-w-6xl > div:last-child { display: contents; }
+            #userMenuWrap { margin-left: auto; }
+            .header-break { flex-basis: 100%; height: 0; }
+            #languageSelector { margin-left: auto; }
+            #headerUsername { max-width: 55vw !important; }
+        }
 </style>
 </head>
 <body>
@@ -1981,6 +1992,7 @@ background: url('images/fondostorycards.webp') no-repeat center center fixed;
                     </div>
                 </div>
                 
+                <div class="header-break"></div>
                 <!-- Language Selector -->
                 <div class="language-selector" id="languageSelector">
                     <button type="button" class="language-selector-toggle" id="languageToggle" onclick="toggleLanguageDropdown()" aria-haspopup="true" aria-expanded="false" title="Seleccionar idioma">
@@ -4684,6 +4696,8 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
   });
   document.getElementById('videoExplicativoCerrar').addEventListener('click',cerrarVideo);
   document.getElementById('videoExplicativoBoton').addEventListener('click',abrirVideo);
+  // Botón del vídeo en el idioma elegido, también al cambiarlo
+  setInterval(function(){document.getElementById('videoExplicativoBoton').textContent=idioma()==='en'?'🎬 Explainer video':'🎬 Vídeo explicativo';},500);
   video.addEventListener('ended',cerrarVideo);
   textos();
   if(!localStorage.getItem(CLAVE)){

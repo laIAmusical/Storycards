@@ -160,3 +160,21 @@ Sube cada archivo a su ruta exacta (voz y música). La storycard funciona sin el
 
 ## Apollo 13: The Space Rescue Odyssey (2026-12-14)
 - [ ] `storycard/apollo13thespacerescueodyssey-en.mp3`
+
+## El Vuelo Carmesí de Alastor en Nemesis-Varn (2026-12-21)
+- [ ] `storycard/elvuelocarmesidealastorennemesisvarn.mp3`
+
+## The Crimson Flight of Alastor over Nemesis-Varn (2026-12-21)
+- [ ] `storycard/thecrimsonflightofalastorovernemesisvarn-en.mp3`
+
+## El Juramento Roto de Zul-Mireth (2026-12-21)
+- [ ] `storycard/eljuramentorotodezulmireth.mp3`
+
+## The Broken Oath of Zul-Mireth (2026-12-21)
+- [ ] `storycard/thebrokenoathofzulmireth-en.mp3`
+
+## El Canto Prohibido de Vael-Syrath (2026-12-21)
+- [ ] `storycard/elcantoprohibidodevaelsyrath.mp3`
+
+## The Forbidden Song of Vael-Syrath (2026-12-21)
+- [ ] `storycard/theforbiddensongofvaelsyrath-en.mp3`

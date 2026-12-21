@@ -1,5 +1,737 @@
 [
   {
+    "id": 1797824383072,
+    "titulo": "El Vuelo Carmesí de Alastor en Nemesis-Varn",
+    "fraseInspiracion": "En el abismo del deber florece la verdadera libertad de los cielos.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "Enviado a ejecutar un ataque devastador contra su propio pueblo, un condecorado piloto de combate se rebela en la estratosfera. Su vuelo solitario desatará una cacería supersónica capaz de redefinir el destino de la nación.",
+    "imagen": "imagenportada/elvuelocarmesidealastorennemesisvarn.webp",
+    "portada": "storycard/elvuelocarmesidealastorennemesisvarn/portada.webp",
+    "portadaMovil": "storycard/elvuelocarmesidealastorennemesisvarn/portadamovil.webp",
+    "slug": "elvuelocarmesidealastorennemesisvarn",
+    "storyPage": "elvuelocarmesidealastorennemesisvarn.html",
+    "secretosPage": "secretos/elvuelocarmesidealastorennemesisvarn-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué arma clasificada transportaba el caza Nexo-Siete bajo sus alas al inicio de la misión?",
+        "a": [
+          "La ojiva termobárica 'Lanza del Alba'.",
+          "Un enjambre de misiles cinéticos guiados.",
+          "El cañón orbital de partículas pesadas.",
+          "Un generador de pulsos electromagnéticos."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué descubrió Alastor en la computadora de tiro tras triangular las coordenadas de impacto?",
+        "a": [
+          "Que la ojiva estaba programada para detonar en la academia militar de vuelo.",
+          "Que el objetivo era Kaelis-Mer, una metrópoli civil con tres millones de habitantes.",
+          "Que el blanco asignado era una base de silos de artillería rebelde subterránea.",
+          "Que las coordenadas apuntaban a la propia fortaleza orbital Nemesis-Varn."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cómo logró Alastor neutralizar el caza del coronel Drake durante la persecución?",
+        "a": [
+          "Atrajo la nave de Drake hacia la Garganta del Trueno para que colisionara con un monolito.",
+          "Ejecutó una maniobra Cobra y disparó a los estabilizadores criogénicos para forzar su eyección.",
+          "Disparó proyectiles de riel a los alerones de titanio para destruir el motor central.",
+          "Detonó una bengala de plasma directamente dentro de la cabina del piloto pretoriano."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cómo utilizó Alastor la ojiva 'Lanza del Alba' para derrotar a la nave nodriza Nemesis-Varn?",
+        "a": [
+          "Transfirió el combustible criogénico de la bomba al cañón de partículas para sobrecargarlo.",
+          "Lanzó la ojiva hacia la antena de retransmisión regional para amplificar la detonación.",
+          "Ascendió hacia el cañón orbital y detonó la bomba a quemarropa con sus propios cañones frontales.",
+          "Fijó el blanco de la ojiva en el puente de mando y la disparó mientras planeaba a baja altura."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué observó Alastor al salir de los restos de su nave tras estrellarse en la llanura?",
+        "a": [
+          "Las ruinas humeantes de la metrópoli civil tras el impacto secundario de la explosión.",
+          "La llegada del mariscal Valen con refuerzos terrestres para exigir su rendición.",
+          "Un escuadrón de naves pretorianas patrullando los riscos de la Garganta del Trueno.",
+          "El domo intacto de Kaelis-Mer al amanecer y las campanas de libertad resonando."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What classified weapon was the Nexo-Siete fighter carrying beneath its wings at the start of the mission?",
+        "a": [
+          "The 'Lanza del Alba' thermobaric warhead.",
+          "A swarm of guided kinetic missiles.",
+          "The heavy particle orbital cannon.",
+          "An electromagnetic pulse generator."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Alastor discover on the targeting computer after triangulating the impact coordinates?",
+        "a": [
+          "That the warhead was programmed to detonate at the military flight academy.",
+          "That the target was Kaelis-Mer, a civilian metropolis home to three million people.",
+          "That the assigned target was an underground rebel artillery silo base.",
+          "That the coordinates pointed directly to the orbital fortress Nemesis-Varn."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "How did Alastor neutralize Colonel Drake's fighter during the pursuit?",
+        "a": [
+          "He lured Drake's ship into the Garganta del Trueno to make it collide with a monolith.",
+          "He executed a Cobra maneuver and shot the cryogenic stabilizers to force his ejection.",
+          "He fired rail projectiles at the titanium ailerons to destroy the main engine.",
+          "He detonated a plasma flare directly inside the Praetorian pilot's cockpit."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "How did Alastor use the 'Lanza del Alba' warhead to defeat the mothership Nemesis-Varn?",
+        "a": [
+          "He transferred the bomb's cryogenic fuel into the particle cannon to overload it.",
+          "He launched the warhead into the regional relay antenna to amplify the blast.",
+          "He climbed toward the orbital cannon and detonated the bomb at point-blank range with his forward cannons.",
+          "He locked the warhead onto the command bridge and launched it while gliding at low altitude."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What did Alastor see upon emerging from the wreckage of his ship after crashing on the plain?",
+        "a": [
+          "The smoking ruins of the civilian metropolis following the explosion's secondary blast.",
+          "Marshal Valen arriving with ground reinforcements to demand his surrender.",
+          "A squadron of Praetorian ships patrolling the ridges of the Garganta del Trueno.",
+          "The intact dome of Kaelis-Mer at dawn and distant bells ringing for freedom."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/elvuelocarmesidealastorennemesisvarn/voz1.mp3",
+    "musicaFondo": "storycard/elvuelocarmesidealastorennemesisvarn.mp3",
+    "fechaCreacion": "2026-12-21T03:50:22.865Z"
+  },
+  {
+    "id": 1797824393072,
+    "titulo": "The Crimson Flight of Alastor over Nemesis-Varn",
+    "fraseInspiracion": "In the chasm of duty blooms the true freedom of skies.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "Ordered to execute a catastrophic strike against his own people, a decorated fighter pilot rebels in the stratosphere. His solitary flight ignites a supersonic hunt that will forever alter his nation's destiny.",
+    "imagen": "imagenportada/elvuelocarmesidealastorennemesisvarn.webp",
+    "portada": "storycard/elvuelocarmesidealastorennemesisvarn/portada.webp",
+    "portadaMovil": "storycard/elvuelocarmesidealastorennemesisvarn/portadamovil.webp",
+    "slug": "thecrimsonflightofalastorovernemesisvarn-en",
+    "storyPage": "thecrimsonflightofalastorovernemesisvarn-en.html",
+    "secretosPage": "secretos/thecrimsonflightofalastorovernemesisvarn-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué arma clasificada transportaba el caza Nexo-Siete bajo sus alas al inicio de la misión?",
+        "a": [
+          "La ojiva termobárica 'Lanza del Alba'.",
+          "Un enjambre de misiles cinéticos guiados.",
+          "El cañón orbital de partículas pesadas.",
+          "Un generador de pulsos electromagnéticos."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué descubrió Alastor en la computadora de tiro tras triangular las coordenadas de impacto?",
+        "a": [
+          "Que la ojiva estaba programada para detonar en la academia militar de vuelo.",
+          "Que el objetivo era Kaelis-Mer, una metrópoli civil con tres millones de habitantes.",
+          "Que el blanco asignado era una base de silos de artillería rebelde subterránea.",
+          "Que las coordenadas apuntaban a la propia fortaleza orbital Nemesis-Varn."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cómo logró Alastor neutralizar el caza del coronel Drake durante la persecución?",
+        "a": [
+          "Atrajo la nave de Drake hacia la Garganta del Trueno para que colisionara con un monolito.",
+          "Ejecutó una maniobra Cobra y disparó a los estabilizadores criogénicos para forzar su eyección.",
+          "Disparó proyectiles de riel a los alerones de titanio para destruir el motor central.",
+          "Detonó una bengala de plasma directamente dentro de la cabina del piloto pretoriano."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Cómo utilizó Alastor la ojiva 'Lanza del Alba' para derrotar a la nave nodriza Nemesis-Varn?",
+        "a": [
+          "Transfirió el combustible criogénico de la bomba al cañón de partículas para sobrecargarlo.",
+          "Lanzó la ojiva hacia la antena de retransmisión regional para amplificar la detonación.",
+          "Ascendió hacia el cañón orbital y detonó la bomba a quemarropa con sus propios cañones frontales.",
+          "Fijó el blanco de la ojiva en el puente de mando y la disparó mientras planeaba a baja altura."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué observó Alastor al salir de los restos de su nave tras estrellarse en la llanura?",
+        "a": [
+          "Las ruinas humeantes de la metrópoli civil tras el impacto secundario de la explosión.",
+          "La llegada del mariscal Valen con refuerzos terrestres para exigir su rendición.",
+          "Un escuadrón de naves pretorianas patrullando los riscos de la Garganta del Trueno.",
+          "El domo intacto de Kaelis-Mer al amanecer y las campanas de libertad resonando."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What classified weapon was the Nexo-Siete fighter carrying beneath its wings at the start of the mission?",
+        "a": [
+          "The 'Lanza del Alba' thermobaric warhead.",
+          "A swarm of guided kinetic missiles.",
+          "The heavy particle orbital cannon.",
+          "An electromagnetic pulse generator."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Alastor discover on the targeting computer after triangulating the impact coordinates?",
+        "a": [
+          "That the warhead was programmed to detonate at the military flight academy.",
+          "That the target was Kaelis-Mer, a civilian metropolis home to three million people.",
+          "That the assigned target was an underground rebel artillery silo base.",
+          "That the coordinates pointed directly to the orbital fortress Nemesis-Varn."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "How did Alastor neutralize Colonel Drake's fighter during the pursuit?",
+        "a": [
+          "He lured Drake's ship into the Garganta del Trueno to make it collide with a monolith.",
+          "He executed a Cobra maneuver and shot the cryogenic stabilizers to force his ejection.",
+          "He fired rail projectiles at the titanium ailerons to destroy the main engine.",
+          "He detonated a plasma flare directly inside the Praetorian pilot's cockpit."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "How did Alastor use the 'Lanza del Alba' warhead to defeat the mothership Nemesis-Varn?",
+        "a": [
+          "He transferred the bomb's cryogenic fuel into the particle cannon to overload it.",
+          "He launched the warhead into the regional relay antenna to amplify the blast.",
+          "He climbed toward the orbital cannon and detonated the bomb at point-blank range with his forward cannons.",
+          "He locked the warhead onto the command bridge and launched it while gliding at low altitude."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What did Alastor see upon emerging from the wreckage of his ship after crashing on the plain?",
+        "a": [
+          "The smoking ruins of the civilian metropolis following the explosion's secondary blast.",
+          "Marshal Valen arriving with ground reinforcements to demand his surrender.",
+          "A squadron of Praetorian ships patrolling the ridges of the Garganta del Trueno.",
+          "The intact dome of Kaelis-Mer at dawn and distant bells ringing for freedom."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/thecrimsonflightofalastorovernemesisvarn-en/voz1.mp3",
+    "musicaFondo": "storycard/thecrimsonflightofalastorovernemesisvarn-en.mp3",
+    "fechaCreacion": "2026-12-21T03:50:22.865Z"
+  },
+  {
+    "id": 1797824383073,
+    "titulo": "El Juramento Roto de Zul-Mireth",
+    "fraseInspiracion": "Donde tres reyes sospechan, una daga invisible corta la corona.",
+    "tematica": "Series",
+    "tipo": "automatica-ia",
+    "descripcion": "En la abismal ciudad de Zul-Mireth, tres dinastías rivales sostienen una frágil paz al borde del colapso. Cuando un traidor en las sombras desata la discordia, deberán descubrir la verdad antes de que el abismo los devore.",
+    "imagen": "imagenportada/eljuramentorotodezulmireth.webp",
+    "portada": "storycard/eljuramentorotodezulmireth/portada.webp",
+    "portadaMovil": "storycard/eljuramentorotodezulmireth/portadamovil.webp",
+    "slug": "eljuramentorotodezulmireth",
+    "storyPage": "eljuramentorotodezulmireth.html",
+    "secretosPage": "secretos/eljuramentorotodezulmireth-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué sustancia carcomió la copa de cristal negro de Lord Cassian Vorash durante el banquete del Cónclave?",
+        "a": [
+          "Icor de dragón ancestral",
+          "Ácido de forja de vapor",
+          "Veneno de daga de mercurio",
+          "Extracto de raíz de sombra"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué pista falsa fue dejada en la mano del vigía Vorash asesinado en los túneles de suministro?",
+        "a": [
+          "Un fragmento del cáliz de obsidiana",
+          "Una daga con runas del culto subterráneo",
+          "Un anillo con el sello de un cisne de zafiro",
+          "Una hacha de guerra de los Theron"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿A qué dinastía pertenecía realmente el maestro escriba Ordan según su revelación en el Gran Atrio del Cénit?",
+        "a": [
+          "Casa Vorash",
+          "Casa Theron",
+          "Dinastía Kael-Vael",
+          "Casa Elyndar"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿En qué orden exacto debían introducirse las llaves dinásticas en la consola del Núcleo para detener la catástrofe?",
+        "a": [
+          "Hierro, Seda, Roca",
+          "Hierro, Roca, Seda",
+          "Roca, Hierro, Seda",
+          "Seda, Roca, Hierro"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué nueva amenaza advirtió Cassian al mirar hacia el abismo de bruma al final de la historia?",
+        "a": [
+          "Una profunda vibración desconocida que emergía de las profundidades del continente",
+          "La llegada de las flotas subterráneas de la Casa Theron en pie de guerra",
+          "El colapso total inmediato de las cadenas magnéticas restantes",
+          "Un ejército de autómatas de bronce liderado por un nuevo escriba"
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What substance corroded Lord Cassian Vorash's black crystal cup during the Conclave banquet?",
+        "a": [
+          "Ancient dragon ichor",
+          "Steam forge acid",
+          "Mercury dagger poison",
+          "Shadow root extract"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What false clue was left in the hand of the murdered Vorash watchman in the supply tunnels?",
+        "a": [
+          "A fragment of the obsidian chalice",
+          "A dagger with underground cult runes",
+          "A ring with the seal of a sapphire swan",
+          "A Theron war axe"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "To which dynasty did master scribe Ordan truly belong according to his revelation in the Grand Atrium of the Zenith?",
+        "a": [
+          "House Vorash",
+          "House Theron",
+          "Kael-Vael dynasty",
+          "House Elyndar"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "In what exact order must the dynastic keys be inserted into the Core console to stop the catastrophe?",
+        "a": [
+          "Iron, Silk, Rock",
+          "Iron, Rock, Silk",
+          "Rock, Iron, Silk",
+          "Silk, Rock, Iron"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What new threat did Cassian notice when looking down into the fog abyss at the end of the story?",
+        "a": [
+          "A deep unknown vibration emerging from the depths of the continent",
+          "The arrival of House Theron's underground fleets ready for war",
+          "The immediate total collapse of the remaining magnetic chains",
+          "An army of bronze automatons led by a new scribe"
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/eljuramentorotodezulmireth/voz1.mp3",
+    "musicaFondo": "storycard/eljuramentorotodezulmireth.mp3",
+    "fechaCreacion": "2026-12-21T04:03:04.758Z"
+  },
+  {
+    "id": 1797824393073,
+    "titulo": "The Broken Oath of Zul-Mireth",
+    "fraseInspiracion": "Where three kings suspect, an unseen blade cuts the crown.",
+    "tematica": "Series",
+    "tipo": "automatica-ia",
+    "descripcion": "In the abyssal cliff-city of Zul-Mireth, three rival dynasties maintain an uneasy truce. When a hidden traitor ignites mutual paranoia, they must uncover the conspiracy before the abyss swallows them all.",
+    "imagen": "imagenportada/eljuramentorotodezulmireth.webp",
+    "portada": "storycard/eljuramentorotodezulmireth/portada.webp",
+    "portadaMovil": "storycard/eljuramentorotodezulmireth/portadamovil.webp",
+    "slug": "thebrokenoathofzulmireth-en",
+    "storyPage": "thebrokenoathofzulmireth-en.html",
+    "secretosPage": "secretos/thebrokenoathofzulmireth-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué sustancia carcomió la copa de cristal negro de Lord Cassian Vorash durante el banquete del Cónclave?",
+        "a": [
+          "Icor de dragón ancestral",
+          "Ácido de forja de vapor",
+          "Veneno de daga de mercurio",
+          "Extracto de raíz de sombra"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué pista falsa fue dejada en la mano del vigía Vorash asesinado en los túneles de suministro?",
+        "a": [
+          "Un fragmento del cáliz de obsidiana",
+          "Una daga con runas del culto subterráneo",
+          "Un anillo con el sello de un cisne de zafiro",
+          "Una hacha de guerra de los Theron"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿A qué dinastía pertenecía realmente el maestro escriba Ordan según su revelación en el Gran Atrio del Cénit?",
+        "a": [
+          "Casa Vorash",
+          "Casa Theron",
+          "Dinastía Kael-Vael",
+          "Casa Elyndar"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿En qué orden exacto debían introducirse las llaves dinásticas en la consola del Núcleo para detener la catástrofe?",
+        "a": [
+          "Hierro, Seda, Roca",
+          "Hierro, Roca, Seda",
+          "Roca, Hierro, Seda",
+          "Seda, Roca, Hierro"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué nueva amenaza advirtió Cassian al mirar hacia el abismo de bruma al final de la historia?",
+        "a": [
+          "Una profunda vibración desconocida que emergía de las profundidades del continente",
+          "La llegada de las flotas subterráneas de la Casa Theron en pie de guerra",
+          "El colapso total inmediato de las cadenas magnéticas restantes",
+          "Un ejército de autómatas de bronce liderado por un nuevo escriba"
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What substance corroded Lord Cassian Vorash's black crystal cup during the Conclave banquet?",
+        "a": [
+          "Ancient dragon ichor",
+          "Steam forge acid",
+          "Mercury dagger poison",
+          "Shadow root extract"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What false clue was left in the hand of the murdered Vorash watchman in the supply tunnels?",
+        "a": [
+          "A fragment of the obsidian chalice",
+          "A dagger with underground cult runes",
+          "A ring with the seal of a sapphire swan",
+          "A Theron war axe"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "To which dynasty did master scribe Ordan truly belong according to his revelation in the Grand Atrium of the Zenith?",
+        "a": [
+          "House Vorash",
+          "House Theron",
+          "Kael-Vael dynasty",
+          "House Elyndar"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "In what exact order must the dynastic keys be inserted into the Core console to stop the catastrophe?",
+        "a": [
+          "Iron, Silk, Rock",
+          "Iron, Rock, Silk",
+          "Rock, Iron, Silk",
+          "Silk, Rock, Iron"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What new threat did Cassian notice when looking down into the fog abyss at the end of the story?",
+        "a": [
+          "A deep unknown vibration emerging from the depths of the continent",
+          "The arrival of House Theron's underground fleets ready for war",
+          "The immediate total collapse of the remaining magnetic chains",
+          "An army of bronze automatons led by a new scribe"
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/thebrokenoathofzulmireth-en/voz1.mp3",
+    "musicaFondo": "storycard/thebrokenoathofzulmireth-en.mp3",
+    "fechaCreacion": "2026-12-21T04:03:04.758Z"
+  },
+  {
+    "id": 1797824383074,
+    "titulo": "El Canto Prohibido de Vael-Syrath",
+    "fraseInspiracion": "Donde el silencio teme cantar, la música incendia los abismos del alma.",
+    "tematica": "Ópera y conciertos",
+    "tipo": "automatica-ia",
+    "descripcion": "Dos teatros rivales se baten a duelo interpretando una partitura maldita capaz de rasgar la realidad. Entre odios centenarios y acordes prohibidos, su última aria desatará un éxtasis cósmico e irreversible.",
+    "imagen": "imagenportada/elcantoprohibidodevaelsyrath.webp",
+    "portada": "storycard/elcantoprohibidodevaelsyrath/portada.webp",
+    "portadaMovil": "storycard/elcantoprohibidodevaelsyrath/portadamovil.webp",
+    "slug": "elcantoprohibidodevaelsyrath",
+    "storyPage": "elcantoprohibidodevaelsyrath.html",
+    "secretosPage": "secretos/elcantoprohibidodevaelsyrath-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Por qué protestó el concertino del Teatro Áureo ante el conde von Graff antes de iniciar la función?",
+        "a": [
+          "Señaló que era un suicidio tímbrico porque las frecuencias ya oxidaban las cuerdas de su violín.",
+          "Aseguró que la Ópera Nocturna había contratado a músicos mercenarios para sabotear el compás.",
+          "Advirtió que el papel curtido con ceniza de cedro se desintegraría bajo la llovizna exterior.",
+          "Denunció que la partitura encontrada carecía de las partes correspondientes a las maderas y metales."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué fenómeno ocurrió sobre el canal cuando colisionaron las voces de Elissa Voss y Tristan Thorne?",
+        "a": [
+          "Una onda expansiva derribó los carruajes y arrojó a los guardias hacia el fondo de las criptas.",
+          "La lluvia dejó de caer y quedó suspendida en esferas luminosas que vibraban al compás de sus cantos.",
+          "Una densa niebla helada invadió la plaza y apagó de golpe todas las farolas de gas circundantes.",
+          "El agua del canal comenzó a hervir desprendiendo vapores ambarinos que cubrieron los palcos."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Durante la ejecución coral del tercer acto, ¿qué efecto físico causó la música en los camerinos de ambas salas?",
+        "a": [
+          "Los diamantes y adornos de los atuendos de gala estallaron transformándose en esquirlas de vidrio.",
+          "Las partituras de reserva guardadas en los archivadores comenzaron a arder en llamas azules.",
+          "Los espejos se agrietaron reproduciendo las figuras geométricas de la partitura de Vael-Syrath.",
+          "Las puertas de madera maciza se desencajaron y sellaron el paso de los músicos hacia el proscenio."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué decisión tomaron Elissa Voss y Tristan Thorne en el octavo capítulo que rompió el curso de la obra?",
+        "a": [
+          "Cantaron un dúo a capela a través del vacío sin ningún acompañamiento orquestal.",
+          "Descendieron a la plaza de las Cadenas para entonar juntos el tritono prohibido.",
+          "Arrojaron sus pliegos al canal para frenar el colapso inminente de los dos edificios.",
+          "Intercambiaron sus melodías para obligar a los directores a detener el tempo orquestal."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué encontraron los habitantes de la ciudad en la plaza de las Cadenas tras el cataclismo sonoro?",
+        "a": [
+          "Un cráter inundado de agua cristalina donde flotaban los pliegos intactos del maestro Vael-Syrath.",
+          "Un único arco gigantesco de piedra vitrificada coronado por los cuerpos petrificados de los cantantes.",
+          "Dos pirámides de mármol y obsidiana unidas por las cuerdas metálicas de los violines destrozados.",
+          "Las fachadas de ambos teatros completamente ilesas pero vacías de cualquier objeto o vestigio humano."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "Why did the concertmaster of the Gran Teatro Áureo protest to Count von Graff before the performance began?",
+        "a": [
+          "He pointed out that it was timbral suicide because the frequencies were already rusting his violin strings.",
+          "He stated that the Nocturnal Opera had hired mercenary musicians to sabotage their tempo.",
+          "He warned that the paper tanned with cedar ash would disintegrate under the outdoor drizzle.",
+          "He claimed that the recovered score lacked the parts corresponding to the woodwinds and brass."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What phenomenon occurred above the canal when the voices of Elissa Voss and Tristan Thorne collided?",
+        "a": [
+          "A shockwave overturned the carriages and threw the guards toward the depths of the crypts.",
+          "The rain stopped falling and hung suspended in glowing spheres that vibrated to the beat of their singing.",
+          "A dense, freezing fog invaded the square and suddenly blew out all surrounding gas lamps.",
+          "The canal water began to boil, giving off amber steam that covered the theater balconies."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "During the choral performance of the third act, what physical effect did the music cause in the dressing rooms of both opera houses?",
+        "a": [
+          "The diamonds and ornaments on the formal attire shattered into sharp shards of glass.",
+          "The spare sheet music stored inside the filing cabinets began burning in blue flames.",
+          "The mirrors cracked, reproducing the geometric figures of Vael-Syrath's score.",
+          "The solid wood doors warped off their hinges and sealed off the musicians' path to the proscenium."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What decision did Elissa Voss and Tristan Thorne make in the eighth chapter that broke the performance's flow?",
+        "a": [
+          "They sang an a cappella duet across the open void without any orchestral accompaniment.",
+          "They walked down to the Plaza de las Cadenas to sing the forbidden tritone together.",
+          "They threw their sheet music into the canal to halt the imminent collapse of both buildings.",
+          "They swapped their vocal melodies to force the conductors to halt the orchestral tempo."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the city's inhabitants find in the Plaza de las Cadenas following the sonic cataclysm?",
+        "a": [
+          "A crater flooded with clear water where the intact folios of master Vael-Syrath floated.",
+          "A single gigantic arch of vitrified stone topped by the petrified bodies of the two singers.",
+          "Two pyramids of marble and obsidian joined together by the metallic strings of shattered violins.",
+          "Both theater facades completely unharmed but entirely stripped of any objects or human traces."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/elcantoprohibidodevaelsyrath/voz1.mp3",
+    "musicaFondo": "storycard/elcantoprohibidodevaelsyrath.mp3",
+    "fechaCreacion": "2026-12-21T04:26:06.603Z"
+  },
+  {
+    "id": 1797824393074,
+    "titulo": "The Forbidden Song of Vael-Syrath",
+    "fraseInspiracion": "Where silence fears to sing, music sets the soul's abyss ablaze.",
+    "tematica": "Ópera y conciertos",
+    "tipo": "automatica-ia",
+    "descripcion": "Two rival opera houses clash while performing an unholy score capable of tearing reality apart. Amid century-old rivalries and broken loves, their final aria unleashes an irreversible, cosmic ecstasy.",
+    "imagen": "imagenportada/elcantoprohibidodevaelsyrath.webp",
+    "portada": "storycard/elcantoprohibidodevaelsyrath/portada.webp",
+    "portadaMovil": "storycard/elcantoprohibidodevaelsyrath/portadamovil.webp",
+    "slug": "theforbiddensongofvaelsyrath-en",
+    "storyPage": "theforbiddensongofvaelsyrath-en.html",
+    "secretosPage": "secretos/theforbiddensongofvaelsyrath-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Por qué protestó el concertino del Teatro Áureo ante el conde von Graff antes de iniciar la función?",
+        "a": [
+          "Señaló que era un suicidio tímbrico porque las frecuencias ya oxidaban las cuerdas de su violín.",
+          "Aseguró que la Ópera Nocturna había contratado a músicos mercenarios para sabotear el compás.",
+          "Advirtió que el papel curtido con ceniza de cedro se desintegraría bajo la llovizna exterior.",
+          "Denunció que la partitura encontrada carecía de las partes correspondientes a las maderas y metales."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué fenómeno ocurrió sobre el canal cuando colisionaron las voces de Elissa Voss y Tristan Thorne?",
+        "a": [
+          "Una onda expansiva derribó los carruajes y arrojó a los guardias hacia el fondo de las criptas.",
+          "La lluvia dejó de caer y quedó suspendida en esferas luminosas que vibraban al compás de sus cantos.",
+          "Una densa niebla helada invadió la plaza y apagó de golpe todas las farolas de gas circundantes.",
+          "El agua del canal comenzó a hervir desprendiendo vapores ambarinos que cubrieron los palcos."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Durante la ejecución coral del tercer acto, ¿qué efecto físico causó la música en los camerinos de ambas salas?",
+        "a": [
+          "Los diamantes y adornos de los atuendos de gala estallaron transformándose en esquirlas de vidrio.",
+          "Las partituras de reserva guardadas en los archivadores comenzaron a arder en llamas azules.",
+          "Los espejos se agrietaron reproduciendo las figuras geométricas de la partitura de Vael-Syrath.",
+          "Las puertas de madera maciza se desencajaron y sellaron el paso de los músicos hacia el proscenio."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué decisión tomaron Elissa Voss y Tristan Thorne en el octavo capítulo que rompió el curso de la obra?",
+        "a": [
+          "Cantaron un dúo a capela a través del vacío sin ningún acompañamiento orquestal.",
+          "Descendieron a la plaza de las Cadenas para entonar juntos el tritono prohibido.",
+          "Arrojaron sus pliegos al canal para frenar el colapso inminente de los dos edificios.",
+          "Intercambiaron sus melodías para obligar a los directores a detener el tempo orquestal."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué encontraron los habitantes de la ciudad en la plaza de las Cadenas tras el cataclismo sonoro?",
+        "a": [
+          "Un cráter inundado de agua cristalina donde flotaban los pliegos intactos del maestro Vael-Syrath.",
+          "Un único arco gigantesco de piedra vitrificada coronado por los cuerpos petrificados de los cantantes.",
+          "Dos pirámides de mármol y obsidiana unidas por las cuerdas metálicas de los violines destrozados.",
+          "Las fachadas de ambos teatros completamente ilesas pero vacías de cualquier objeto o vestigio humano."
+        ],
+        "correct": 1
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "Why did the concertmaster of the Gran Teatro Áureo protest to Count von Graff before the performance began?",
+        "a": [
+          "He pointed out that it was timbral suicide because the frequencies were already rusting his violin strings.",
+          "He stated that the Nocturnal Opera had hired mercenary musicians to sabotage their tempo.",
+          "He warned that the paper tanned with cedar ash would disintegrate under the outdoor drizzle.",
+          "He claimed that the recovered score lacked the parts corresponding to the woodwinds and brass."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What phenomenon occurred above the canal when the voices of Elissa Voss and Tristan Thorne collided?",
+        "a": [
+          "A shockwave overturned the carriages and threw the guards toward the depths of the crypts.",
+          "The rain stopped falling and hung suspended in glowing spheres that vibrated to the beat of their singing.",
+          "A dense, freezing fog invaded the square and suddenly blew out all surrounding gas lamps.",
+          "The canal water began to boil, giving off amber steam that covered the theater balconies."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "During the choral performance of the third act, what physical effect did the music cause in the dressing rooms of both opera houses?",
+        "a": [
+          "The diamonds and ornaments on the formal attire shattered into sharp shards of glass.",
+          "The spare sheet music stored inside the filing cabinets began burning in blue flames.",
+          "The mirrors cracked, reproducing the geometric figures of Vael-Syrath's score.",
+          "The solid wood doors warped off their hinges and sealed off the musicians' path to the proscenium."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What decision did Elissa Voss and Tristan Thorne make in the eighth chapter that broke the performance's flow?",
+        "a": [
+          "They sang an a cappella duet across the open void without any orchestral accompaniment.",
+          "They walked down to the Plaza de las Cadenas to sing the forbidden tritone together.",
+          "They threw their sheet music into the canal to halt the imminent collapse of both buildings.",
+          "They swapped their vocal melodies to force the conductors to halt the orchestral tempo."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the city's inhabitants find in the Plaza de las Cadenas following the sonic cataclysm?",
+        "a": [
+          "A crater flooded with clear water where the intact folios of master Vael-Syrath floated.",
+          "A single gigantic arch of vitrified stone topped by the petrified bodies of the two singers.",
+          "Two pyramids of marble and obsidian joined together by the metallic strings of shattered violins.",
+          "Both theater facades completely unharmed but entirely stripped of any objects or human traces."
+        ],
+        "correct": 1
+      }
+    ],
+    "audioVoz": "storycard/theforbiddensongofvaelsyrath-en/voz1.mp3",
+    "musicaFondo": "storycard/theforbiddensongofvaelsyrath-en.mp3",
+    "fechaCreacion": "2026-12-21T04:26:06.603Z"
+  },
+  {
     "id": 1797249930525,
     "titulo": "La Carrera Desesperada por Aethel-Vorn",
     "fraseInspiracion": "Incluso en el abismo, la voluntad humana enciende soles.",

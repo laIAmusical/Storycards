@@ -3457,6 +3457,16 @@ quiz: [
     { q: "Cuando Jonás predicó en Nínive, ¿cómo respondió el pueblo al escucharle?", a: ["Creyó a Dios, proclamó ayuno y se vistió de cilicio", "Lo expulsó de la ciudad entre insultos", "Lo ignoró y continuó en sus malos caminos", "Le exigió más señales antes de creerle"], correct: 0 }
 ]
         },
+        { id: 701, title: "Feliz Navidad", originalTitle: "La luz que nació en un pesebre sigue cantando en cada corazón.", author: "", year: 2026, category: "NARRATIVA BÍBLICA", topic: "Religión", totalStars: 0, cover: "./imagenportada/religion_feliznavidad.webp", audio: "./storycard/feliznavidad.mp3", storyPage: "feliznavidad.html",
+            synopsis: "Tras cuatrocientos años de silencio, un decreto de César Augusto pone en camino a José y María hacia Belén. Allí, entre puertas cerradas y un pesebre humilde, nace la luz que anunciaron los profetas: pastores, magos de Oriente y un cántico que cruzará los siglos celebran la primera Navidad, hasta el regreso a Nazaret.",
+            quiz: [
+    { q: "¿Por qué viajaron José y María de Nazaret a Belén?", a: ["Por el censo ordenado por César Augusto", "Para visitar a unos parientes", "Huyendo de Herodes", "Para celebrar una fiesta"], correct: 0 },
+    { q: "¿Dónde fue recostado el Niño al nacer?", a: ["En una cuna de palacio", "En un pesebre", "En una posada de lujo", "En el templo"], correct: 1 },
+    { q: "¿Quiénes recibieron primero el anuncio de los ángeles?", a: ["Los magos de Oriente", "Herodes", "Los pastores", "Los sacerdotes"], correct: 2 },
+    { q: "¿Qué guiaba a los magos de Oriente hasta Belén?", a: ["Un mapa antiguo", "Una estrella", "El río Jordán", "Una paloma"], correct: 1 },
+    { q: "¿A dónde huyó la familia para escapar de Herodes?", a: ["A Roma", "A Nazaret", "A Egipto", "A Galilea"], correct: 2 }
+]
+        },
 // VIDEOJUEGOS
         { id: 800, title: "La caída del príncipe", originalTitle: "Nadie cae tan lejos como el que una vez tocó la luz.", author: "", year: 2026, category: "VIDEOJUEGO RPG", topic: "Videojuegos", totalStars: 0, cover: "./imagenportada/videojuegos_caidadelprincipe.webp", audio: "./audio/videojuegos_lichking.mp3", storyPage: "caidadelprincipe.html",
             synopsis: "Arthas Menethil, príncipe heredero de Lordaeron y paladín de la Mano de Plata, parte en una cruzada para erradicar una plaga nigromántica que transforma a los vivos en horrores sedientos de sangre. La búsqueda del origen de la enfermedad lo arrastra de aldea en aldea, de ciudad en ciudad, mientras cada decisión que toma resulta más oscura que la anterior y la línea entre proteger a su pueblo y destruirlo se difumina con cada paso que da.",
@@ -3670,6 +3680,13 @@ const songsI18n = {
     { q: "What action did the sailors take to discover who was responsible for the storm?", a: ["They cast lots, and the lot fell on Jonah", "They questioned every passenger one by one", "They consulted their gods through sacrifices", "They searched each traveller's luggage"], correct: 0 },
     { q: "How long did Jonah remain in the belly of the great fish?", a: ["Three days and three nights", "Seven days and seven nights", "Forty days and forty nights", "A single full day without rest"], correct: 0 },
     { q: "When Jonah preached in Nineveh, how did the people respond upon hearing him?", a: ["They believed God, proclaimed a fast, and put on sackcloth", "They drove him out of the city amid insults", "They ignored him and continued in their wicked ways", "They demanded more signs before believing him"], correct: 0 }
+  ] },
+  701: { titleEn: "Merry Christmas", originalTitleEn: "The light born in a manger still sings in every heart.", categoryEn: "BIBLICAL NARRATIVE", synopsisEn: "After four hundred years of silence, a decree from Caesar Augustus sends Joseph and Mary on the road to Bethlehem. There, among closed doors and a humble manger, the light foretold by the prophets is born: shepherds, Magi from the East and a canticle that will cross the centuries celebrate the first Christmas, until the return to Nazareth.", quizEn: [
+    { q: "Why did Joseph and Mary travel from Nazareth to Bethlehem?", a: ["Because of the census ordered by Caesar Augustus", "To visit relatives", "Fleeing from Herod", "To celebrate a feast"], correct: 0 },
+    { q: "Where was the Child laid when he was born?", a: ["In a palace cradle", "In a manger", "In a luxury inn", "In the temple"], correct: 1 },
+    { q: "Who first received the angels' announcement?", a: ["The Magi from the East", "Herod", "The shepherds", "The priests"], correct: 2 },
+    { q: "What guided the Magi from the East to Bethlehem?", a: ["An ancient map", "A star", "The River Jordan", "A dove"], correct: 1 },
+    { q: "Where did the family flee to escape Herod?", a: ["To Rome", "To Nazareth", "To Egypt", "To Galilee"], correct: 2 }
   ] },
   800: { titleEn: "The Fall of the Prince", originalTitleEn: "No one falls as far as one who once touched the light.", categoryEn: "RPG VIDEO GAME", synopsisEn: "Arthas Menethil, crown prince of Lordaeron and paladin of the Silver Hand, sets out on a crusade to wipe out a necromantic plague that turns the living into blood-thirsty horrors. The search for the origin of the disease drags him from village to village, from city to city, while every decision he makes grows darker than the last, and the line between protecting his people and destroying them blurs with every step he takes.", quizEn: [
     { q: "Under whose tutelage was Arthas invested as a paladin of the Silver Hand?", a: ["Uther the Lightbringer, the first paladin of Lordaeron", "Medivh, the last Guardian of Tirisfal", "Kel'Thuzad, the Archmage exiled from Dalaran", "Antonidas, the Archmage of the violet city"], correct: 0 },
@@ -6314,6 +6331,7 @@ return;
     // Add an entry here whenever a new English version of a story is created.
     // Only songs with an existing English file need an entry.
     const storyPagesEn = {
+        701: "feliznavidad-en.html",       // Feliz Navidad
         5:   "languageoftheworld.html",   // El lenguaje del mundo
         21:  "inheritanceofoblivion.html", // La herencia del olvido
         7:   "theallseeingeye.html",       // El ojo que todo lo ve

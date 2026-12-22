@@ -342,6 +342,13 @@ function validarHistoria(j) {
     if (!Array.isArray(j.es.capitulos) || j.es.capitulos.length < NUM_CAPITULOS) return `faltan capítulos ES (${(j.es.capitulos || []).length}/${NUM_CAPITULOS})`;
     if (!Array.isArray(j.en.capitulos) || j.en.capitulos.length < NUM_CAPITULOS) return `faltan capítulos EN (${(j.en.capitulos || []).length}/${NUM_CAPITULOS})`;
 
+    // Consistencia visual: sin biblia visual no se acepta la historia (se reintenta).
+    const biblia = j.biblia_visual_en;
+    if (!biblia || typeof biblia !== 'object') return 'falta biblia_visual_en';
+    if (!Array.isArray(biblia.personajes) || !biblia.personajes.length) return 'biblia_visual_en sin personajes';
+    if (!biblia.estilo || !biblia.paleta || !biblia.epoca) return 'biblia_visual_en incompleta (estilo/paleta/epoca)';
+    if (!Array.isArray(j.escenas_en) || j.escenas_en.length < NUM_CAPITULOS) return `faltan escenas_en (${(j.escenas_en || []).length}/${NUM_CAPITULOS})`;
+
     const minimo = Math.round(PALABRAS_CAPITULO * 0.45);
     for (let i = 0; i < NUM_CAPITULOS; i++) {
         const tEs = String(j.es.capitulos[i]?.texto || '');
@@ -387,9 +394,10 @@ async function escribirHistoria(tema, usados) {
         usados.length ? `- Títulos ya usados (NO repetir ni imitar): ${usados.slice(0, 20).join(' | ')}.` : '',
         '',
         'Además, proporciona la traducción al INGLÉS de la historia completa (título, frase, sinopsis y capítulos).',
+        '- CONSISTENCIA VISUAL (obligatoria): define UNA sola biblia visual para toda la historia y úsala en la portada y en TODOS los capítulos: mismo estilo de ilustración, misma paleta de colores, misma época, y los personajes principales con descripción física fija (edad, rostro, pelo, piel, complexión) y vestuario fijo (prendas y colores exactos). En "portada_en" y en cada "escenas_en" nombra a los personajes por su nombre y repite su descripción y vestuario tal cual, sin cambiarlos nunca entre capítulos. Si un personaje no sale en una escena, no lo metas; si sale, debe ser reconocible como el mismo.',
         '',
         'Responde SOLO con JSON válido con esta forma exacta:',
-        '{"portada_en":"visual description in English of the cover art, no text, no letters","escenas_en":["visual description in English of chapter 1 key scene", "..."],"es":{"titulo":"…","fraseInspiracion":"…","sinopsis":"2 frases atractivas, máx. 45 palabras","capitulos":[{"titulo":"título breve","texto":"…"}]},"en":{"titulo":"…","fraseInspiracion":"…","sinopsis":"2 frases atractivas, máx. 45 palabras","capitulos":[{"titulo":"título breve","texto":"…"}]}}'
+        '{"biblia_visual_en":{"estilo":"one fixed illustration style in English","paleta":"fixed color palette in English","epoca":"fixed era/setting in English","personajes":[{"nombre":"Name","descripcion":"fixed physical description in English: age, face, hair, skin, build","vestuario":"fixed outfit with exact garments and colors in English"}],"escenarios":"recurring settings/props in English"},"portada_en":"visual description in English of the cover art naming the characters with their fixed description and outfit, no text, no letters","escenas_en":["visual description in English of chapter 1 key scene naming the characters present with their fixed description and outfit", "..."],"es":{"titulo":"…","fraseInspiracion":"…","sinopsis":"2 frases atractivas, máx. 45 palabras","capitulos":[{"titulo":"título breve","texto":"…"}]},"en":{"titulo":"…","fraseInspiracion":"…","sinopsis":"2 frases atractivas, máx. 45 palabras","capitulos":[{"titulo":"título breve","texto":"…"}]}}'
     ].filter(Boolean).join('\n');
 
     let motivo = '';
@@ -602,6 +610,29 @@ function guardarImagen({ rutaRelativa, baseRecortada }) {
     const rutaFinal = `${rutaRelativa}.${baseRecortada.ext}`;
     fs.writeFileSync(path.join(RAIZ, rutaFinal), baseRecortada.buf);
     return { ruta: rutaFinal, ia: true };
+}
+
+// Biblia visual de UNA historia: se repite literal en el prompt de la portada (16:9, 1:1, 9:16)
+// y en el de cada capítulo, para que estilo, paleta, época, personajes y vestuario no cambien
+// entre imágenes. La misma imagen sirve para ES y EN (no se genera por idioma).
+function construirBibliaVisual(hist, estiloSala) {
+    const b = (hist && hist.biblia_visual_en) || {};
+    const recorte = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+    const personajes = (Array.isArray(b.personajes) ? b.personajes : [])
+        .slice(0, 4)
+        .map(p => `${recorte(p.nombre, 40)}: ${recorte(p.descripcion, 160)}, wearing ${recorte(p.vestuario, 120)}`)
+        .filter(Boolean)
+        .join('; ');
+    const partes = [
+        'VISUAL CONSISTENCY BIBLE, identical in every image of this story, do not redesign anything',
+        `style: ${recorte(b.estilo, 140) || estiloSala}`,
+        b.paleta ? `fixed color palette: ${recorte(b.paleta, 120)}` : '',
+        b.epoca ? `fixed era and setting: ${recorte(b.epoca, 120)}` : '',
+        personajes ? `same characters with the same faces, hair, age and outfits in every image: ${personajes}` : '',
+        b.escenarios ? `recurring settings and props: ${recorte(b.escenarios, 140)}` : '',
+        'keep the same character design, wardrobe colors and art style across the cover and all chapters'
+    ].filter(Boolean);
+    return partes.join('. ');
 }
 
 async function crearImagenEnRuta({ rutaRelativa, prompt, tematica, ancho, alto, semilla }) {
@@ -953,7 +984,11 @@ async function crearStorycardCompleta({ tema, usados, idBase, indice }) {
 
     const semilla = hashTexto(slug);
     const estilo = `${(hist.modo === 'real' && tema.estiloReal) ? tema.estiloReal : tema.estilo}, highly detailed, dramatic composition, volumetric light, no text, no letters, no watermark`;
-    const promptPortada = `${hist.portada_en || titulo}. ${estilo}`;
+    // Consistencia visual automática: la biblia va en TODOS los prompts de imagen de esta
+    // historia y todas comparten la misma semilla base (ayuda en Pollinations; Cloudflare
+    // no acepta semilla y se apoya en la biblia repetida).
+    const bibliaVisual = construirBibliaVisual(hist, estilo);
+    const promptPortada = `${hist.portada_en || titulo}. ${bibliaVisual}. ${estilo}`;
     const pistasPortada = `${hist.portada_en || ''} ${titulo} ${hist.es.sinopsis || ''}`;
 
     console.log('  🖼️  Creando la imagen de presentación (16:9, 1:1, 9:16 EXACTOS)...');
@@ -975,14 +1010,14 @@ async function crearStorycardCompleta({ tema, usados, idBase, indice }) {
     const rPortada = await crearImagenEnRuta({
         rutaRelativa: `storycard/${slug}/portada`,
         prompt: promptSquare, tematica: tema.nombre, ancho: 768, alto: 768,
-        semilla: semilla + 2
+        semilla
     });
 
     // 9:16 → storycard/<slug>/portadamovil
     const rMovil = await crearImagenEnRuta({
         rutaRelativa: `storycard/${slug}/portadamovil`,
         prompt: promptPortrait, tematica: tema.nombre, ancho: 576, alto: 1024,
-        semilla: semilla + 7
+        semilla
     });
 
     // La versión inglesa reutiliza exactamente las mismas rutas
@@ -1009,9 +1044,9 @@ async function crearStorycardCompleta({ tema, usados, idBase, indice }) {
         const escenaPrompt = hist.escenas_en && hist.escenas_en[i] ? hist.escenas_en[i] : (cEs.escena_en || cEs.titulo);
         const rIlu = await crearImagenEnRuta({
             rutaRelativa: `storycard/${slug}/imagen${i + 1}`,
-            prompt: `${escenaPrompt}. ${estilo}`,
+            prompt: `${escenaPrompt}. ${bibliaVisual}. ${estilo}`,
             tematica: tema.nombre, ancho: 768, alto: 512,
-            semilla: semilla + 100 + i
+            semilla
         });
 
         const vozEs = `storycard/${slug}/voz${i + 1}.mp3`;
@@ -1181,7 +1216,7 @@ module.exports = {
     RAIZ, GEMINI_KEY, EDGE_VOICE, EDGE_VOICE_EN, dormir, slugify, safeJson, asegurarCarpeta, hashTexto,
     stripWrappingQuotes, limpiarTextoCapitulo, parseJsonSuelto, leerJson, fetchConTimeout,
     listarModelosGemini, detectarImagen, recortarAProporcion, verificarFfmpeg,
-    crearImagenEnRuta, crearVoz, generarHtmlStory, generarSecretosHtml, construirSecretos, construirQuiz,
+    crearImagenEnRuta, construirBibliaVisual, crearVoz, generarHtmlStory, generarSecretosHtml, construirSecretos, construirQuiz,
     get imagenesIA() { return imagenesIA; }
 };
 

@@ -80,16 +80,18 @@ const TEMAS = [
         semillas: ['una compañía ambulante que representa una obra que empieza a hacerse realidad', 'un teatro abandonado cuyos fantasmas piden un último estreno', 'un joven apuntador que descubre que el guion de la obra es una carta de amor del siglo pasado', 'un musical sobre una revolución que se canta desde un balcón', 'una actriz que debe elegir entre el papel de su vida y la verdad']
     },
     {
-        nombre: 'Documentales y usuarios', alias: ['DOCUMENTALES', 'DOCUMENTAL', 'EXTRA Y DOCUMENTALES', 'DOCUMENTALES Y USUARIOS'],
+        nombre: 'Documentales y usuarios', alias: ['DOCUMENTALES', 'DOCUMENTAL', 'EXTRA Y DOCUMENTALES', 'DOCUMENTALES Y USUARIOS', 'FICCIONES Y REALIDADES DE LA NATURALEZA, HISTORIA Y CIENCIA', 'NATURALEZA, HISTORIA Y CIENCIA', 'CIENCIA E HISTORIA'],
         // Por defecto se crean historias REALES (documental basado en hechos verificables).
         // Solo una minoría (FICCION_DOCUMENTALES, por defecto 15 %) son ficticias y entonces se marcan como «Ficción».
-        probFiccion: Math.min(1, Math.max(0, parseFloat(process.env.FICCION_DOCUMENTALES || '0.15') || 0)),
-        formatoReal: 'un documental narrado de tono épico y riguroso sobre un asunto REAL: un hecho histórico, un descubrimiento científico, una expedición, una obra de ingeniería, un fenómeno natural o un lugar del mundo, con voz de narrador y un cierre que invite a reflexionar. Todo debe ser VERÍDICO y contrastable',
+        probFiccion: 0, // SIEMPRE historias reales documentadas (decisión del usuario, 2026-12-23)
+        formatoReal: 'un documental narrado de tono épico y riguroso sobre un asunto REAL documentado en libros actuales de historia, ciencia o naturaleza: un hecho histórico, un descubrimiento científico, una expedición, una obra de ingeniería, un fenómeno natural o un lugar del mundo, con voz de narrador y un cierre que invite a reflexionar. Todo debe ser VERÍDICO y contrastable; nada inventado',
+        generoReal: ['Documental', 'Documentary'],
+        fuentesReales: 'libros actuales y obras de divulgación de historia, ciencia y naturaleza ampliamente aceptados',
         formatoFiccion: 'un documental narrado de tono épico sobre un asunto FICTICIO (personajes, lugares y hechos inventados, sin relación con personas ni sucesos reales), con voz de narrador, entrevistas imaginadas y un descubrimiento final',
         formato: 'un documental narrado de tono épico',
         estilo: 'epic nature and expedition documentary photography, dramatic landscape, golden hour, cinematic',
         estiloReal: 'realistic documentary photography, authentic location or historical site, natural light, photojournalism style, no recognizable real people, no faces',
-        semillasReales: ['la construcción de la Gran Pirámide de Guiza y lo que sabemos de cómo se levantó', 'la vuelta al mundo de la expedición de Magallanes y Elcano', 'cómo se descifró la piedra de Rosetta y se abrieron los jeroglíficos', 'la erupción del Vesubio y el hallazgo de Pompeya', 'la carrera por llegar al Polo Sur: Amundsen frente a Scott', 'el descubrimiento de las pinturas de la cueva de Altamira', 'la misión Apolo 13 y el regreso con vida de su tripulación', 'las líneas de Nazca y lo que la arqueología ha podido averiguar', 'la excavación del Canal de Panamá y sus enormes retos de ingeniería', 'la migración de las mariposas monarca a lo largo de miles de kilómetros', 'los arrecifes de coral: cómo viven, por qué enferman y cómo se recuperan', 'el Camino de Santiago como ruta de peregrinación a lo largo de los siglos'],
+        semillasReales: ['la construcción de la Gran Pirámide de Guiza y lo que sabemos de cómo se levantó', 'la vuelta al mundo de la expedición de Magallanes y Elcano', 'cómo se descifró la piedra de Rosetta y se abrieron los jeroglíficos', 'la erupción del Vesubio y el hallazgo de Pompeya', 'la carrera por llegar al Polo Sur: Amundsen frente a Scott', 'el descubrimiento de las pinturas de la cueva de Altamira', 'la misión Apolo 13 y el regreso con vida de su tripulación', 'las líneas de Nazca y lo que la arqueología ha podido averiguar', 'la excavación del Canal de Panamá y sus enormes retos de ingeniería', 'la migración de las mariposas monarca a lo largo de miles de kilómetros', 'los arrecifes de coral: cómo viven, por qué enferman y cómo se recuperan', 'el Camino de Santiago como ruta de peregrinación a lo largo de los siglos', 'el viaje de Darwin en el Beagle y las islas Galápagos', 'Marie Curie y el descubrimiento del polonio y el radio', 'Alexander Fleming y el hallazgo de la penicilina', 'Rosalind Franklin y la estructura del ADN', 'el telescopio Hubble y lo que reveló del universo', 'la primera ascensión al Everest de Hillary y Norgay en 1953'],
         semillas: ['la expedición imaginaria a una cordillera donde el eco responde con voces antiguas', 'el último guardián de un archivo submarino de mapas perdidos', 'la historia de un río ficticio que cambió de curso y con él, el destino de tres pueblos', 'una orquesta de ballenas y el científico que tardó veinte años en comprenderla', 'el inventor de una ciudad flotante que nunca llegó a verla terminada']
     },
     {
@@ -99,10 +101,18 @@ const TEMAS = [
         semillas: ['una jugadora que descubre que cada nivel de un juego olvidado esconde un recuerdo real', 'un reino digital que se desmorona cuando sus habitantes se dan cuenta de que alguien está jugando', 'un mercenario que persigue al jefe final de una mazmorra que lleva mil años sin ser derrotado', 'un piloto de una carrera interestelar donde perder significa borrar su propio mundo', 'un guardián de un servidor abandonado que protege a los últimos personajes de un juego apagado']
     },
     {
-        nombre: 'Religión', alias: ['RELIGION', 'RELIGIÓN', 'FE', 'ESPIRITUALIDAD', 'RELIGION Y FE'],
-        formato: 'una narración espiritual y de fe, de tono respetuoso, solemne e inspirador: parábolas, peregrinaciones, dilemas de conciencia, esperanza y redención. Debe tratar la fe con reverencia, sin proselitismo y sin ridiculizar ni atacar a ninguna religión ni creencia; los personajes y hechos son inventados o de inspiración atemporal',
+        nombre: 'Religión', alias: ['RELIGION', 'RELIGIÓN', 'FE', 'ESPIRITUALIDAD', 'RELIGION Y FE', 'FE E INSPIRACIÓN ESPIRITUAL', 'FE E INSPIRACION ESPIRITUAL'],
+        // SIEMPRE historias reales bíblicas documentadas, como «La noche en que entró la historia» (decisión del usuario, 2026-12-23).
+        probFiccion: 0,
+        formatoReal: 'una narración bíblica real, respetuosa, solemne e inspiradora, basada en los relatos de la Biblia y en libros actuales de historia bíblica: personajes y hechos tal como los cuentan las Escrituras, con su contexto histórico conocido. Sin proselitismo, sin ridiculizar ni atacar a ninguna religión ni creencia, y sin inventar hechos, personajes ni diálogos',
+        formatoFiccion: 'una narración espiritual inventada (no debe usarse: esta sala es siempre real)',
+        formato: 'una narración bíblica real y documentada',
+        generoReal: ['Narrativa bíblica', 'Biblical narrative'],
+        fuentesReales: 'la Biblia y libros actuales de historia y contexto bíblico ampliamente aceptados',
         estilo: 'reverent sacred art, painterly, soft golden light through stained glass, ancient temple or desert landscape, serene and solemn atmosphere',
-        semillas: ['una peregrina que cruza el desierto buscando una promesa que oyó en sueños', 'un monje copista que descubre que una página en blanco de su manuscrito se llena sola cada noche', 'un pueblo en ruinas que reconstruye su templo gracias a la fe de una niña', 'un pastor que debe elegir entre la venganza y el perdón la noche más oscura del invierno', 'un viajero que encuentra en una tormenta la voz que llevaba años buscando']
+        estiloReal: 'reverent biblical illustration, ancient Middle East, painterly, soft golden light, historically plausible clothing and architecture, no text',
+        semillasReales: ['José en Egipto: de la cisterna de sus hermanos al gobierno del faraón (Génesis)', 'Moisés y la salida de Egipto: la Pascua y el paso del mar Rojo (Éxodo)', 'Rut la moabita y su fidelidad a Noemí hasta Belén (libro de Rut)', 'Ester, la reina que arriesgó su vida por su pueblo (libro de Ester)', 'Daniel en Babilonia: el foso de los leones y la fidelidad en el exilio (Daniel)', 'David y Goliat y el camino del pastor a rey de Israel (1 Samuel)', 'Elías en el monte Carmelo y la sequía en tiempos de Acab (1 Reyes)', 'Nehemías y la reconstrucción de las murallas de Jerusalén (Nehemías)', 'los viajes misioneros de Pablo por el Mediterráneo (Hechos de los Apóstoles)', 'la conversión de Pablo camino de Damasco (Hechos 9)', 'Abraham y Sara: la promesa y el viaje a Canaán (Génesis)', 'Salomón y la construcción del templo de Jerusalén (1 Reyes)'],
+        semillas: []
     },
     {
         nombre: 'Anime', alias: ['ANIME', 'ANIME EXTRA', 'MANGA', 'SHONEN', 'SHOUNEN'],
@@ -346,7 +356,7 @@ function validarHistoria(j) {
 function generoDe(tema, hist, idioma) {
     if (!Array.isArray(tema.semillasReales)) return {};
     const ficcion = hist.modo === 'ficcion';
-    return { genero: idioma === 'en' ? (ficcion ? 'Fiction' : 'Documentary') : (ficcion ? 'Ficción' : 'Documental'), esFiccion: ficcion };
+    const g = tema.generoReal || ['Documental', 'Documentary']; return { genero: idioma === 'en' ? (ficcion ? 'Fiction' : g[1]) : (ficcion ? 'Ficción' : g[0]), esFiccion: ficcion };
 }
 function etiquetaFiccion(tema, hist, idioma) {
     return (Array.isArray(tema.semillasReales) && hist.modo === 'ficcion') ? (idioma === 'en' ? '[Fiction] ' : '[Ficción] ') : '';
@@ -370,7 +380,7 @@ async function escribirHistoria(tema, usados) {
         esReal
             ? '- TÍTULO: un título claro y atractivo que incluya el NOMBRE REAL del hecho, lugar, expedición, descubrimiento u obra. Máximo 8 palabras.'
             : '- TÍTULO: un título propio y memorable, con un NOMBRE PROPIO inventado (de personaje, lugar, reino, nave, obra…) ligado a la trama. Máximo 8 palabras.',
-        esReal ? '- VERACIDAD: usa solo datos históricos o científicos bien documentados y ampliamente aceptados. NO inventes citas textuales, cifras exactas, fechas ni personajes. Si dudas de un dato, omítelo o exprésalo con cautela («según los registros», «se calcula que»). Evita teorías conspirativas y afirmaciones sin pruebas.' : '',
+        esReal ? `- VERACIDAD: basa la historia en ${tema.fuentesReales || 'fuentes documentadas ampliamente aceptadas'}, como la carta «La noche en que entró la historia». Usa solo hechos bien documentados. NO inventes citas textuales, cifras exactas, fechas, personajes ni diálogos presentados como reales. Si dudas de un dato, omítelo o exprésalo con cautela («según los registros», «se calcula que», «según el relato bíblico»). Distingue lo que cuenta la fuente de lo que es contexto histórico. Evita teorías conspirativas y afirmaciones sin pruebas.` : '',
         esReal ? '- Los capítulos deben ser narrativos y emocionantes, pero siempre fieles a los hechos reales.' : '',
         '- FRASE DE INSPIRACIÓN: Una frase poética, inspiradora o enigmática que defina el tema de la historia (máx. 12 palabras).',
         `- Exactamente ${NUM_CAPITULOS} capítulos de unas ${PALABRAS_CAPITULO} palabras cada uno.`,

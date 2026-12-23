@@ -388,27 +388,34 @@ renderBook();
     /* ── Móviles: pegado al borde inferior, respetando el "safe area"
          del notch/barra de gestos, y sin desbordar horizontalmente ── */
     @media (max-width: 640px) {
+        /* Botón volver: pequeño, centrado verticalmente y pegado a la
+           derecha, para no tapar el título de la portada */
         #backToRoomBtn {
-            left: 12px;
-            right: 12px;
-            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            left: auto;
+            right: 8px;
+            bottom: auto;
+            top: 50%;
+            transform: translateY(-50%);
             width: auto;
-            max-width: calc(100vw - 24px);
-            padding: 11px 16px;
-            font-size: 0.78rem;
+            max-width: 42vw;
+            padding: 7px 10px;
+            font-size: 0.68rem;
+            gap: 5px;
             justify-content: center;
         }
+        #backToRoomBtn i { font-size: 0.75rem; }
+        #backToRoomBtn:hover { transform: translateY(-50%); }
+        #backToRoomBtn:active { transform: translateY(-50%) scale(0.97); }
     }
 
     /* Pantallas muy pequeñas (≤360px) */
     @media (max-width: 360px) {
         #backToRoomBtn {
-            left: 8px;
-            right: 8px;
-            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-            padding: 10px 12px;
-            font-size: 0.72rem;
-            gap: 6px;
+            right: 6px;
+            max-width: 46vw;
+            padding: 6px 8px;
+            font-size: 0.62rem;
+            gap: 4px;
         }
     }
 </style>

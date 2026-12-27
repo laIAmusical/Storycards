@@ -14,10 +14,12 @@
     <style>
         body {
             font-family: 'Arial', sans-serif;
-            background-color: #0f172a;
-            background-image: url('./images/fondo3.png');
+            background-color: #050505;
+            background-image:
+                radial-gradient(ellipse 90% 42% at 50% -8%, rgba(217,119,6,0.55), rgba(120,53,15,0.28) 45%, rgba(0,0,0,0) 72%),
+                linear-gradient(180deg, #1a0f05 0%, #050505 34%, #000 100%);
             background-size: cover;
-            background-position: center;
+            background-position: center top;
             background-repeat: no-repeat;
             min-height: 100vh;
             color: white;
@@ -26,9 +28,10 @@
 
         /* ── Reward cards ── */
         .reward-card {
-            background: rgba(15, 23, 42, 0.75);
-            border: 2px solid #0d9488;
-            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(17,24,39,0.96), rgba(3,7,18,0.98));
+            border: 1.5px solid rgba(245,158,11,0.75);
+            box-shadow: 0 0 18px rgba(245,158,11,0.16), inset 0 0 24px rgba(245,158,11,0.04);
+            border-radius: 18px;
             padding: 1.75rem 1.5rem;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
             display: flex;
@@ -38,8 +41,8 @@
         }
         .reward-card:hover {
             transform: translateY(-4px);
-            border-color: #2dd4bf;
-            box-shadow: 0 12px 30px rgba(13, 148, 136, 0.35);
+            border-color: #fbbf24;
+            box-shadow: 0 12px 30px rgba(245,158,11,0.28), 0 0 22px rgba(245,158,11,0.22);
         }
         .reward-card.claimed {
             opacity: 0.55;
@@ -48,16 +51,30 @@
             box-shadow: none !important;
         }
         .reward-card .reward-icon {
-            font-size: 2.75rem;
+            font-size: 1.65rem;
             line-height: 1;
+            width: 3.4rem;
+            height: 3.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid rgba(245,158,11,0.8);
+            border-radius: 14px;
+            background: rgba(245,158,11,0.06);
+            box-shadow: 0 0 14px rgba(245,158,11,0.22);
         }
         .reward-card .reward-label {
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #cbd5e1;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1rem;
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            text-transform: none;
+            color: #fbbf24;
             text-align: center;
+            min-height: 2.6em;
+            display: flex;
+            align-items: center;
         }
         .reward-card .reward-btn {
             width: 100%;
@@ -144,7 +161,68 @@
 
         /* ── Section title glow ── */
         .section-title {
+            color: #fff;
             text-shadow: 0 0 24px rgba(251,191,36,0.35);
+        }
+        .section-title .fa-gift { color: #f59e0b; }
+
+        /* ── Menú de salas de «Haz una encuesta» ── */
+        .survey-modal-content {
+            background: linear-gradient(180deg, #111827 0%, #030712 100%);
+            border: 1.5px solid rgba(245,158,11,0.8);
+            box-shadow: 0 0 34px rgba(245,158,11,0.25);
+            border-radius: 18px;
+            padding: 1.6rem;
+            max-width: 760px;
+            width: 94%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.28s ease-out;
+        }
+        .survey-room-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            width: 100%;
+            text-align: left;
+            background: linear-gradient(180deg, rgba(17,24,39,0.96), rgba(3,7,18,0.98));
+            border: 1.5px solid rgba(245,158,11,0.65);
+            border-radius: 14px;
+            padding: 0.8rem 1rem;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .survey-room-btn:hover {
+            transform: translateY(-2px);
+            border-color: #fbbf24;
+            box-shadow: 0 8px 22px rgba(245,158,11,0.22);
+        }
+        .survey-room-num {
+            flex: 0 0 auto;
+            width: 2.1rem;
+            height: 2.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid rgba(245,158,11,0.85);
+            border-radius: 10px;
+            color: #fbbf24;
+            font-weight: 800;
+            background: rgba(245,158,11,0.07);
+        }
+        .survey-room-name {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 700;
+            color: #fbbf24;
+            display: block;
+        }
+        .survey-room-desc {
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            display: block;
+            margin-top: 0.1rem;
         }
     </style>
 </head>
@@ -242,6 +320,65 @@
         </div>
     </div>
 
+
+    <!-- ══════════════════ MENÚ DE SALAS: HAZ UNA ENCUESTA ══════════════════ -->
+    <div id="surveyModal" class="modal-overlay" onclick="closeSurveyMenu()">
+        <div class="survey-modal-content" onclick="event.stopPropagation()">
+            <div class="text-center mb-5">
+                <i class="fas fa-square-poll-vertical text-amber-400 text-4xl mb-3 block"></i>
+                <h3 class="text-2xl font-black text-white mb-1" data-i18n="perfil.encuesta">Haz una encuesta</h3>
+                <p class="text-gray-400 text-sm" data-i18n="encuesta.elige_sala">Elige una sala</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button class="survey-room-btn" onclick="claimSurveyReward('Literatura')">
+                    <span class="survey-room-num">1</span>
+                    <span><span class="survey-room-name" data-i18n="sala.1">Literatura</span><span class="survey-room-desc" data-i18n="sala.1_desc">Inspiraciones en grandes autores y novelas</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Cine')">
+                    <span class="survey-room-num">2</span>
+                    <span><span class="survey-room-name" data-i18n="sala.2">Cine</span><span class="survey-room-desc" data-i18n="sala.2_desc">Todo el género cinematográfico en tus manos</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Animación')">
+                    <span class="survey-room-num">3</span>
+                    <span><span class="survey-room-name" data-i18n="sala.3">Animación</span><span class="survey-room-desc" data-i18n="sala.3_desc">Clásicos y modernos para todos</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Ópera y conciertos')">
+                    <span class="survey-room-num">4</span>
+                    <span><span class="survey-room-name" data-i18n="sala.4">Ópera y conciertos</span><span class="survey-room-desc" data-i18n="sala.4_desc">Obras y funciones del arte</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Teatro y Musicales')">
+                    <span class="survey-room-num">5</span>
+                    <span><span class="survey-room-name" data-i18n="sala.5">Teatro y Musicales</span><span class="survey-room-desc" data-i18n="sala.5_desc">Broadway y espectáculos</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Series')">
+                    <span class="survey-room-num">6</span>
+                    <span><span class="survey-room-name" data-i18n="sala.6">Series</span><span class="survey-room-desc" data-i18n="sala.6_desc">Temas inspirados en series clásicas y modernas</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Anime')">
+                    <span class="survey-room-num">7</span>
+                    <span><span class="survey-room-name" data-i18n="sala.7">Anime</span><span class="survey-room-desc" data-i18n="sala.7_desc">Openings y OST japoneses</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Extra y documentales')">
+                    <span class="survey-room-num">8</span>
+                    <span><span class="survey-room-name" data-i18n="sala.8">Extra y documentales</span><span class="survey-room-desc" data-i18n="sala.8_desc">Ficciones y realidades de la Naturaleza, historia y ciencia</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Videojuegos')">
+                    <span class="survey-room-num">9</span>
+                    <span><span class="survey-room-name" data-i18n="sala.9">Videojuegos</span><span class="survey-room-desc" data-i18n="sala.9_desc">Historias inspiradas en videojuegos</span></span>
+                </button>
+                <button class="survey-room-btn" onclick="claimSurveyReward('Religión')">
+                    <span class="survey-room-num">10</span>
+                    <span><span class="survey-room-name" data-i18n="sala.10">Religión</span><span class="survey-room-desc" data-i18n="sala.10_desc">Temas relacionados con la Fe y la inspiración espiritual</span></span>
+                </button>
+            </div>
+            <div class="text-center mt-5">
+                <button onclick="closeSurveyMenu()"
+                        class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-8 rounded-xl text-sm transition"
+                        data-i18n="share.close">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ══════════════════════════ MAIN ══════════════════════════ -->
     <main class="max-w-5xl mx-auto p-4 mt-8">
 
@@ -331,6 +468,30 @@
                 <p id="spotifyStatus" class="reward-status text-green-400 hidden" data-i18n="perfil.completado_hoy">✓ Completado hoy</p>
             </div>
 
+            <!-- DUELO DE CARTAS -->
+            <div class="reward-card hidden" id="duelCard">
+                <i class="reward-icon fas fa-gamepad text-amber-400"></i>
+                <p class="reward-label" data-i18n="perfil.duelo">Duelo de Cartas de historia</p>
+                <button id="duelBtn" onclick="claimDuelReward()"
+                        class="reward-btn" style="background:#d97706; color:#fff;">
+                    <span data-i18n-btn="earn25">GANAR 25</span>
+                    <i class="fas fa-star text-yellow-300"></i>
+                </button>
+                <p id="duelStatus" class="reward-status text-amber-400" data-i18n="perfil.disponible_siempre">Disponible siempre</p>
+            </div>
+
+            <!-- HAZ UNA ENCUESTA -->
+            <div class="reward-card hidden" id="quizCard">
+                <i class="reward-icon fas fa-square-poll-vertical text-amber-400"></i>
+                <p class="reward-label" data-i18n="perfil.encuesta">Haz una encuesta</p>
+                <button id="quizBtn" onclick="showSurveyMenu()"
+                        class="reward-btn" style="background:#b45309; color:#fff;">
+                    <span data-i18n-btn="earn25">GANAR 25</span>
+                    <i class="fas fa-star text-yellow-300"></i>
+                </button>
+                <p id="quizStatus" class="reward-status text-amber-400 hidden" data-i18n="perfil.completado_hoy">✓ Completado hoy</p>
+            </div>
+
         </div>
 
         <!-- Info note -->
@@ -359,6 +520,29 @@
             "perfil.comparte_web":        "Comparte la Web",
             "perfil.tiktok":              "Nuestra página de TikTok",
             "perfil.spotify":             "Podcasts Spotify",
+            "perfil.duelo":               "Duelo de Cartas de historia",
+            "perfil.encuesta":            "Haz una encuesta",
+            "encuesta.elige_sala":        "Elige una sala",
+            "sala.1": "Literatura",
+            "sala.1_desc": "Inspiraciones en grandes autores y novelas",
+            "sala.2": "Cine",
+            "sala.2_desc": "Todo el género cinematográfico en tus manos",
+            "sala.3": "Animación",
+            "sala.3_desc": "Clásicos y modernos para todos",
+            "sala.4": "Ópera y conciertos",
+            "sala.4_desc": "Obras y funciones del arte",
+            "sala.5": "Teatro y Musicales",
+            "sala.5_desc": "Broadway y espectáculos",
+            "sala.6": "Series",
+            "sala.6_desc": "Temas inspirados en series clásicas y modernas",
+            "sala.7": "Anime",
+            "sala.7_desc": "Openings y OST japoneses",
+            "sala.8": "Extra y documentales",
+            "sala.8_desc": "Ficciones y realidades de la Naturaleza, historia y ciencia",
+            "sala.9": "Videojuegos",
+            "sala.9_desc": "Historias inspiradas en videojuegos",
+            "sala.10": "Religión",
+            "sala.10_desc": "Temas relacionados con la Fe y la inspiración espiritual",
             "perfil.reclamado_hoy":       "✓ Reclamado hoy",
             "perfil.completado_hoy":      "✓ Completado hoy",
             "perfil.disponible_siempre":  "Disponible siempre",
@@ -393,6 +577,8 @@
             "alert.youtube_ok":           "¡Has ganado 25 estrellas por visitar nuestro YouTube! 📺",
             "alert.tiktok_ok":            "¡Has ganado 25 estrellas por visitar nuestro TikTok! 🎵",
             "alert.spotify_ok":           "¡Has ganado 25 estrellas por escuchar nuestros podcasts en Spotify! 🎧",
+            "alert.duel_ok":              "¡Has ganado 25 estrellas por entrar al Duelo de Cartas de historia! 🎮",
+            "alert.quiz_ok":              "¡Has ganado 25 estrellas por hacer una encuesta! 📋",
             "alert.error":                "Error al reclamar el premio. Inténtalo de nuevo."
         },
         en: {
@@ -407,6 +593,29 @@
             "perfil.comparte_web":        "Share the Website",
             "perfil.tiktok":              "Our TikTok Page",
             "perfil.spotify":             "Spotify Podcasts",
+            "perfil.duelo":               "Storycard Duel",
+            "perfil.encuesta":            "Take a Survey",
+            "encuesta.elige_sala":        "Choose a room",
+            "sala.1": "Literature",
+            "sala.1_desc": "Inspirations from great authors and novels",
+            "sala.2": "Cinema",
+            "sala.2_desc": "The whole world of cinema in your hands",
+            "sala.3": "Animation",
+            "sala.3_desc": "Classics and modern for everyone",
+            "sala.4": "Opera & Concerts",
+            "sala.4_desc": "Art works and performances",
+            "sala.5": "Theatre & Musicals",
+            "sala.5_desc": "Broadway and shows",
+            "sala.6": "Series",
+            "sala.6_desc": "Themes inspired by classic and modern series",
+            "sala.7": "Anime",
+            "sala.7_desc": "Japanese openings and OSTs",
+            "sala.8": "Extra & Documentaries",
+            "sala.8_desc": "Fictions and realities of Nature, history and science",
+            "sala.9": "Video Games",
+            "sala.9_desc": "Stories inspired by video games",
+            "sala.10": "Religion",
+            "sala.10_desc": "Topics related to Faith and spiritual inspiration",
             "perfil.reclamado_hoy":       "✓ Claimed today",
             "perfil.completado_hoy":      "✓ Completed today",
             "perfil.disponible_siempre":  "Always available",
@@ -441,6 +650,8 @@
             "alert.youtube_ok":           "You earned 25 stars for visiting our YouTube page! 📺",
             "alert.tiktok_ok":            "You earned 25 stars for visiting our TikTok! 🎵",
             "alert.spotify_ok":           "You earned 25 stars for listening to our Spotify podcasts! 🎧",
+            "alert.duel_ok":              "You earned 25 stars for entering the Storycard Duel! 🎮",
+            "alert.quiz_ok":              "You earned 25 stars for taking a survey! 📋",
             "alert.error":                "Error claiming the reward. Please try again."
         }
     };
@@ -524,12 +735,44 @@
 
 
     // ════════════════════════════════════════════════════════════
-    //  Daily rewards rotation (deterministic by day)
+    //  Fecha en España (Europe/Madrid): el día cambia a las 00:00
+    // ════════════════════════════════════════════════════════════
+    function getMadridParts(date) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+        }).formatToParts(date || new Date());
+        const o = {};
+        parts.forEach(part => { if (part.type !== 'literal') o[part.type] = Number(part.value); });
+        return o;
+    }
+    function getTodaySpain() {
+        const p = getMadridParts();
+        return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
+    }
+    function msUntilMadridMidnight() {
+        const now = new Date();
+        const p = getMadridParts(now);
+        const wallAsUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+        let offset = wallAsUTC - Math.floor(now.getTime() / 1000) * 1000;
+        const nextMidnightWall = Date.UTC(p.year, p.month - 1, p.day + 1, 0, 0, 0);
+        let target = nextMidnightWall - offset;
+        // Recalcular el desfase en el destino (cambios de hora)
+        const p2 = getMadridParts(new Date(target));
+        const wall2 = Date.UTC(p2.year, p2.month - 1, p2.day, p2.hour, p2.minute, p2.second);
+        offset = wall2 - Math.floor(target / 1000) * 1000;
+        target = nextMidnightWall - offset;
+        return Math.max(0, target - now.getTime());
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  Daily rewards rotation (deterministic by day, Spain date)
+    //  8 premios en total, 4 visibles cada día
     // ════════════════════════════════════════════════════════════
     function getDailyRewards() {
-        const today     = new Date().toISOString().split('T')[0];
-        const dayNumber = Math.floor(new Date(today).getTime() / 86400000);
-        const allRewards = ['dailyCoins', 'podcast', 'youtube', 'share', 'tiktok', 'spotify'];
+        const today     = getTodaySpain();
+        const dayNumber = Math.floor(new Date(today + 'T00:00:00Z').getTime() / 86400000);
+        const allRewards = ['dailyCoins', 'podcast', 'youtube', 'share', 'tiktok', 'spotify', 'duel', 'quiz'];
 
         let seed = dayNumber;
         const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -549,7 +792,9 @@
             youtube:    'youtubeCard',
             share:      'shareCard',
             tiktok:     'tiktokCard',
-            spotify:    'spotifyCard'
+            spotify:    'spotifyCard',
+            duel:       'duelCard',
+            quiz:       'quizCard'
         };
         // Hide all first
         Object.values(map).forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -564,7 +809,7 @@
     function updateRewardButtons(data, lang) {
         lang = lang || getCurrentLanguage();
         window._userData = data;
-        const today = new Date().toISOString().split('T')[0];
+        const today = getTodaySpain();
 
         showDailyRewards();
 
@@ -626,6 +871,19 @@
             t('btn.completed', lang),
             `${t('btn.earn25', lang)} ${starIcon}`
         );
+
+        // Duelo: repetible, como Compartir la Web
+        const duelBtn = document.getElementById('duelBtn');
+        if (duelBtn) {
+            duelBtn.disabled = false;
+            duelBtn.innerHTML = `${t('btn.earn25', lang)} ${starIcon}`;
+        }
+
+        setState('quizBtn', 'quizStatus', 'quizCard',
+            data.lastQuizReward === today,
+            t('btn.completed', lang),
+            `${t('btn.earn25', lang)} ${starIcon}`
+        );
     }
 
 
@@ -633,10 +891,7 @@
     //  Countdown to midnight reset
     // ════════════════════════════════════════════════════════════
     function updateCountdown() {
-        const now       = new Date();
-        const midnight  = new Date(now);
-        midnight.setHours(24, 0, 0, 0);
-        const diff = midnight - now;
+        const diff = msUntilMadridMidnight();
         const h  = String(Math.floor(diff / 3600000)).padStart(2, '0');
         const m  = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
         const s  = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
@@ -652,7 +907,7 @@
     // ════════════════════════════════════════════════════════════
     async function claimDailyCoins() {
         const lang    = getCurrentLanguage();
-        const today   = new Date().toISOString().split('T')[0];
+        const today   = getTodaySpain();
         const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
 
         if (userProfileData.lastDailyCoins === today) {
@@ -675,7 +930,7 @@
 
     async function claimPodcastReward() {
         const lang    = getCurrentLanguage();
-        const today   = new Date().toISOString().split('T')[0];
+        const today   = getTodaySpain();
         const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
 
         if (userProfileData.lastPodcastReward === today) {
@@ -699,7 +954,7 @@
 
     async function claimYoutubeReward() {
         const lang    = getCurrentLanguage();
-        const today   = new Date().toISOString().split('T')[0];
+        const today   = getTodaySpain();
         const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
 
         if (userProfileData.lastYoutubeReward === today) {
@@ -723,7 +978,7 @@
 
     async function claimTiktokReward() {
         const lang    = getCurrentLanguage();
-        const today   = new Date().toISOString().split('T')[0];
+        const today   = getTodaySpain();
         const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
 
         if (userProfileData.lastTiktokReward === today) {
@@ -747,7 +1002,7 @@
 
     async function claimSpotifyReward() {
         const lang    = getCurrentLanguage();
-        const today   = new Date().toISOString().split('T')[0];
+        const today   = getTodaySpain();
         const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
 
         if (userProfileData.lastSpotifyReward === today) {
@@ -764,6 +1019,66 @@
                 })
             });
             alert(t('alert.spotify_ok', lang));
+        } catch (e) {
+            console.error(e); alert(t('alert.error', lang));
+        }
+    }
+
+
+    async function claimDuelReward() {
+        // Repetible: se puede hacer las veces que uno quiera, como Compartir la Web
+        const lang    = getCurrentLanguage();
+        const today   = getTodaySpain();
+        const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
+        try {
+            await userRef.update({
+                userStars:      firebase.firestore.FieldValue.increment(25),
+                lastDuelReward: today,
+                activityLog:    firebase.firestore.FieldValue.arrayUnion({
+                    type: 'reward', description: 'Entraste al Duelo de Cartas - +25⭐',
+                    timestamp: new Date().toISOString()
+                })
+            });
+            alert(t('alert.duel_ok', lang));
+            window.location.href = 'storycardjuego.html';
+        } catch (e) {
+            console.error(e); alert(t('alert.error', lang));
+        }
+    }
+
+    function showSurveyMenu() {
+        if (userProfileData.lastQuizReward === getTodaySpain()) {
+            alert(t('alert.already_reward', getCurrentLanguage())); return;
+        }
+        document.getElementById('surveyModal').style.display = 'flex';
+    }
+
+    function closeSurveyMenu() {
+        document.getElementById('surveyModal').style.display = 'none';
+    }
+
+    async function claimSurveyReward(topicName) {
+        const lang    = getCurrentLanguage();
+        const today   = getTodaySpain();
+        const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
+
+        if (userProfileData.lastQuizReward === today) {
+            closeSurveyMenu();
+            alert(t('alert.already_reward', lang)); return;
+        }
+        try {
+            await userRef.update({
+                userStars:      firebase.firestore.FieldValue.increment(25),
+                lastQuizReward: today,
+                activityLog:    firebase.firestore.FieldValue.arrayUnion({
+                    type: 'reward', description: 'Hiciste una encuesta - +25⭐',
+                    timestamp: new Date().toISOString()
+                })
+            });
+            closeSurveyMenu();
+            alert(t('alert.quiz_ok', lang));
+            localStorage.setItem('currentTopic', topicName);
+            window.location.href = 'reproductor.html';
         } catch (e) {
             console.error(e); alert(t('alert.error', lang));
         }

@@ -560,6 +560,7 @@
             "quiz.select_answer":    "Por favor, selecciona una respuesta.",
             "quiz.stars_correct":    "Estrellas (por aciertos)",
             "quiz.bonus_label":      "Estrellas (Bonificación)",
+            "quiz.survey_reward":    "Estrellas (Haz una encuesta)",
             "quiz.correct_suffix":   "Correctas",
             "quiz.correct_answer":   "Respuesta correcta",
             "quiz.option":           "Opción",
@@ -718,6 +719,7 @@
             "quiz.select_answer":    "Please select an answer.",
             "quiz.stars_correct":    "Stars (for correct answers)",
             "quiz.bonus_label":      "Stars (Bonus)",
+            "quiz.survey_reward":    "Stars (Take a Survey)",
             "quiz.correct_suffix":   "Correct",
             "quiz.correct_answer":   "Correct answer",
             "quiz.option":           "Option",
@@ -6120,6 +6122,19 @@ return;
                 }
             };
             
+            // Premio «Haz una encuesta»: +25 solo al terminar la encuesta, una vez al día
+            let surveyRewardStars = 0;
+            const todaySpain = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            if (localStorage.getItem('pendingSurveyReward') === todaySpain) {
+                const snap = await userRef.get();
+                if (!snap.exists || snap.data().lastQuizReward !== todaySpain) {
+                    surveyRewardStars = 25;
+                    updateData.userStars = firebase.firestore.FieldValue.increment(totalStarsGained + surveyRewardStars);
+                    updateData.lastQuizReward = todaySpain;
+                }
+                localStorage.removeItem('pendingSurveyReward');
+            }
+
             await userRef.update(updateData);
             
             await userRef.update({ 
@@ -6143,6 +6158,10 @@ return;
             if (score === 5) {
                 rewardHTML += `<p class="text-white"><i class="fas fa-gem text-blue-400 mr-2"></i>+1 Diamante</p>`;
                 rewardHTML += `<p class="text-white"><i class="fas fa-star text-yellow-400 mr-2"></i>+10 ${tr('quiz.bonus_label')}</p>`;
+            }
+            if (surveyRewardStars) {
+                userStars += surveyRewardStars;
+                rewardHTML += `<p class="text-white"><i class="fas fa-star text-yellow-400 mr-2"></i>+25 ${tr('quiz.survey_reward')}</p>`;
             }
 
             document.getElementById('quizScore').textContent = scoreText;

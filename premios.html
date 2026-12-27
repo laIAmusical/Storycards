@@ -1025,25 +1025,10 @@
     }
 
 
-    async function claimDuelReward() {
-        // Repetible: se puede hacer las veces que uno quiera, como Compartir la Web
-        const lang    = getCurrentLanguage();
-        const today   = getTodaySpain();
-        const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
-        try {
-            await userRef.update({
-                userStars:      firebase.firestore.FieldValue.increment(25),
-                lastDuelReward: today,
-                activityLog:    firebase.firestore.FieldValue.arrayUnion({
-                    type: 'reward', description: 'Entraste al Duelo de Cartas - +25⭐',
-                    timestamp: new Date().toISOString()
-                })
-            });
-            alert(t('alert.duel_ok', lang));
-            window.location.href = 'storycardjuego.html';
-        } catch (e) {
-            console.error(e); alert(t('alert.error', lang));
-        }
+    function claimDuelReward() {
+        // Repetible, pero las 25 estrellas se dan SOLO al terminar la partida de Duelo
+        localStorage.setItem('pendingDuelReward', getTodaySpain());
+        window.location.href = 'storycardjuego.html';
     }
 
     function showSurveyMenu() {
@@ -1057,31 +1042,16 @@
         document.getElementById('surveyModal').style.display = 'none';
     }
 
-    async function claimSurveyReward(topicName) {
-        const lang    = getCurrentLanguage();
-        const today   = getTodaySpain();
-        const userRef = db.collection(usersCollectionName()).doc(auth.currentUser.uid);
-
-        if (userProfileData.lastQuizReward === today) {
+    function claimSurveyReward(topicName) {
+        // Las 25 estrellas se dan SOLO al terminar la encuesta (quiz) en la sala elegida
+        if (userProfileData.lastQuizReward === getTodaySpain()) {
             closeSurveyMenu();
-            alert(t('alert.already_reward', lang)); return;
+            alert(t('alert.already_reward', getCurrentLanguage())); return;
         }
-        try {
-            await userRef.update({
-                userStars:      firebase.firestore.FieldValue.increment(25),
-                lastQuizReward: today,
-                activityLog:    firebase.firestore.FieldValue.arrayUnion({
-                    type: 'reward', description: 'Hiciste una encuesta - +25⭐',
-                    timestamp: new Date().toISOString()
-                })
-            });
-            closeSurveyMenu();
-            alert(t('alert.quiz_ok', lang));
-            localStorage.setItem('currentTopic', topicName);
-            window.location.href = 'reproductor.html';
-        } catch (e) {
-            console.error(e); alert(t('alert.error', lang));
-        }
+        localStorage.setItem('pendingSurveyReward', getTodaySpain());
+        localStorage.setItem('currentTopic', topicName);
+        closeSurveyMenu();
+        window.location.href = 'reproductor.html';
     }
 
 

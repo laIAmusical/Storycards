@@ -1023,6 +1023,7 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
   <div class="w-title" data-i18n="over.victory">¡VICTORIA!</div>
   <div class="w-name" id="w-name">Jugador</div>
   <div class="f-stats" id="f-stats"></div>
+  <div id="duel-reward-msg" style="display:none;color:#fbbf24;font-weight:800;margin:10px 0;font-size:1.05rem"></div>
   <button class="btn-p" style="width:200px" onclick="resetAll()" data-i18n="over.back">VOLVER AL LOBBY</button>
 </div>
 
@@ -2404,7 +2405,36 @@ function renderFinalStats(res){
   document.getElementById('f-stats').innerHTML=res.map(r=>`<div style="color:${r.color}"><strong>${r.name}</strong>: ${t('final.line',{cards:r.cards,stars:r.stars})}</div>`).join('');
 }
 
+async function grantDuelRewardIfPending(){
+  // Premio de Premios: 25 estrellas solo al terminar la partida (repetible desde Premios)
+  if (!localStorage.getItem('pendingDuelReward')) return;
+  localStorage.removeItem('pendingDuelReward');
+  const user = (typeof fbCurrentUser !== 'undefined' && fbCurrentUser) || auth.currentUser;
+  const msg = document.getElementById('duel-reward-msg');
+  if (!user) return;
+  const sid = localStorage.getItem('currentServerId');
+  const coll = sid === 'server2' ? 'users_server2' : (sid === 'server3' ? 'users_server3' : 'users');
+  const todaySpain = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  try {
+    await db.collection(coll).doc(user.uid).update({
+      userStars: firebase.firestore.FieldValue.increment(25),
+      lastDuelReward: todaySpain,
+      activityLog: firebase.firestore.FieldValue.arrayUnion({
+        type: 'reward', description: 'Terminaste una partida de Duelo - +25⭐',
+        timestamp: new Date().toISOString()
+      })
+    });
+    if (msg) {
+      msg.textContent = (localStorage.getItem('selectedLanguage') === 'en')
+        ? '⭐ +25 stars for finishing the Duel'
+        : '⭐ +25 estrellas por terminar el Duelo';
+      msg.style.display = 'block';
+    }
+  } catch(e) { console.error('Error al dar el premio del Duelo:', e); }
+}
+
 function finalScoring(){
+  grantDuelRewardIfPending();
   const res=G.players.map((p,i)=>({name:p.name,cards:G.wonPiles[i].length,stars:G.wonPiles[i].reduce((s,c)=>s+getStars(c),0),color:p.color}));
   res.sort((a,b)=>b.cards!==a.cards?b.cards-a.cards:b.stars-a.stars);
   G._finalRes = res;

@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>La Sinfonía Sísmica de Lyra en Orizon-Kael</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f8f3ea;
+    --cream-dark: #ede5d4;
+    --ink: #2a1f14;
+    --ink-light: #6b5a47;
+    --gold: #c8a96e;
+    --spine: #8b6e50;
+  }
+
+  html, body {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    background: radial-gradient(ellipse at center, #3a2a1a 0%, #1a1008 100%);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: 'Crimson Text', Georgia, serif;
+    overflow: hidden;
+    position: relative;
+    padding: 0;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── UI WRAPPER ── */
+  .ui-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100dvh;
+    position: relative;
+    z-index: 10;
+    padding: 10px 10px 8px;
+    gap: 8px;
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 440px;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .book-title-header {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── AUDIO CONTROLS BAR ── */
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+  }
+  .audio-bar.visible { opacity: 1; pointer-events: all; }
+
+  .audio-btn {
+    background: rgba(200,169,110,0.12);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: var(--gold);
+    padding: 0;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .audio-btn:active { background: rgba(200,169,110,0.25); }
+  .audio-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  .audio-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.46rem;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(200,169,110,0.55);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .audio-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(200,169,110,0.2);
+    flex-shrink: 0;
+    margin: 0 2px;
+  }
+
+  /* Voice indicator */
+  .voice-indicator {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .voice-indicator span {
+    display: block;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--gold);
+    opacity: 0;
+    animation: none;
+  }
+  .voice-indicator.playing span { opacity: 0.7; animation: voiceBar 1s ease-in-out infinite; }
+  .voice-indicator.playing span:nth-child(1) { animation-delay: 0s; }
+  .voice-indicator.playing span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-indicator.playing span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-indicator.playing span:nth-child(4) { animation-delay: 0.15s; }
+  @keyframes voiceBar {
+    0%, 100% { height: 4px; }
+    50%       { height: 13px; }
+  }
+
+  #musicVolume {
+    width: 44px;
+    accent-color: var(--gold);
+    cursor: pointer;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  /* ── BOOK WRAPPER ── */
+  .book-wrapper {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ── OPEN HINT ── */
+  .open-hint-badge {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,169,110,0.15);
+    border: 1px solid rgba(200,169,110,0.35);
+    backdrop-filter: blur(6px);
+    border-radius: 30px;
+    padding: 6px 16px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    animation: pulseHint 2.4s ease-in-out infinite;
+    transition: opacity 0.4s;
+    z-index: 30;
+    white-space: nowrap;
+  }
+  .open-hint-badge.hidden { opacity: 0; pointer-events: none; }
+  .open-hint-badge svg { opacity: 0.7; flex-shrink: 0; }
+  @keyframes pulseHint {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200,169,110,0); }
+    50%       { box-shadow: 0 0 0 6px rgba(200,169,110,0.12); }
+  }
+
+  /* ── BOOK CARD ── */
+  .book-card {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    box-shadow:
+      0 8px 32px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(255,255,255,0.05),
+      inset -3px 0 8px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+    -webkit-tap-highlight-color: transparent;
+    perspective: 1400px;
+  }
+
+  /* Lomo del libro */
+  .book-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 8px;
+    background: linear-gradient(to right, var(--spine), rgba(139,110,80,0.3));
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover-page {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .cover-page img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+  .cover-bg-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #4a3520, #1a1008);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    opacity: 0.5;
+  }
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px 24px;
+  }
+  .cover-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: #fff;
+    line-height: 1.2;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.8);
+    margin-bottom: 6px;
+  }
+  .cover-overlay .cover-frase {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: rgba(200, 169, 110, 0.95);
+    margin-bottom: 10px;
+    line-height: 1.35;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+  }
+  .cover-overlay .author {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.1em;
+  }
+
+  .cover-page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(200,169,110,0);
+    transition: background 0.3s;
+    pointer-events: none;
+  }
+  .cover-page:active::after { background: rgba(200,169,110,0.08); }
+
+  /* ── STORY PAGE ── */
+  .story-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    background: var(--cream);
+  }
+
+  .page-illustration {
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    background: var(--cream-dark);
+    line-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .page-illustration img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    padding: 40px 0;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .img-placeholder svg { opacity: 0.15; width: 70px; height: 70px; }
+
+  /* Sección de texto */
+  .page-text-section {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 22px 20px 26px;
+    position: relative;
+    background: var(--cream);
+  }
+  .chapter-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 14px;
+    opacity: 0.6;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .drop-cap {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.4rem;
+    font-weight: 700;
+    line-height: 0.75;
+    float: left;
+    margin-right: 6px;
+    margin-top: 4px;
+    color: var(--ink);
+  }
+
+  .page-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: var(--ink);
+    text-align: justify;
+    position: relative;
+    z-index: 1;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 30px,
+      rgba(180,160,130,0.13) 30px,
+      rgba(180,160,130,0.13) 31px
+    );
+    background-position: 0 4px;
+  }
+  .page-text p { margin-bottom: 0.8em; }
+  .page-text p::after { content: ''; display: table; clear: both; }
+
+  .page-number {
+    margin-top: 10px;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    opacity: 0.5;
+    position: relative;
+    z-index: 2;
+  }
+
+  .swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 14px 0 16px;
+    color: var(--ink-light);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: 'Playfair Display', serif;
+    opacity: 0.4;
+    flex-shrink: 0;
+    background: var(--cream);
+  }
+
+  /* ── NAVIGATION ARROWS ── */
+  @keyframes arrowPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(200,169,110,0.55), 0 0 10px 2px rgba(200,169,110,0.25);
+      background: rgba(200,169,110,0.22);
+      border-color: rgba(200,169,110,0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(200,169,110,0), 0 0 18px 4px rgba(200,169,110,0.45);
+      background: rgba(200,169,110,0.42);
+      border-color: var(--gold);
+    }
+  }
+
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 25;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(200,169,110,0.22);
+    border: 1.5px solid rgba(200,169,110,0.7);
+    border-radius: 50%;
+    color: var(--gold);
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.3s;
+    -webkit-tap-highlight-color: transparent;
+    backdrop-filter: blur(6px);
+    animation: arrowPulse 1.5s ease-in-out infinite;
+  }
+  .nav-arrow:active { background: rgba(200,169,110,0.55); }
+  .nav-arrow.hidden { opacity: 0; pointer-events: none; animation: none; }
+  .nav-arrow svg { width: 18px; height: 18px; filter: drop-shadow(0 0 3px rgba(200,169,110,0.6)); }
+  .nav-arrow-left  { left: 6px; }
+  .nav-arrow-right { right: 6px; }
+
+  /* ── END PAGE ── */
+  .end-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+  }
+  .end-page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 30px;
+    text-align: center;
+  }
+  .end-page-content .ornament { color: var(--gold); font-size: 1.8rem; opacity: 0.6; }
+  .end-page-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+  .end-page-content p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+  }
+  .back-btn {
+    margin-top: 6px;
+    padding: 10px 24px;
+    border: 1px solid var(--gold);
+    background: none;
+    color: var(--ink-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .back-btn:active { background: var(--gold); color: var(--cream); }
+
+  /* ── NAV DOTS ── */
+  .nav-dots {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 2px 0;
+    z-index: 10;
+    position: relative;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(200,169,110,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid rgba(200,169,110,0.4);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dot.active { background: var(--gold); transform: scale(1.3); }
+
+  /* ══════════════════════════════════════════════════════
+     PAGE FLIP ANIMATIONS
+  ══════════════════════════════════════════════════════ */
+  @keyframes pageFlipInForward {
+    0%   { transform: perspective(1400px) rotateY(-88deg); transform-origin: left center;  opacity: 0.4; filter: brightness(0.6); }
+    40%  { opacity: 0.85; filter: brightness(0.85); }
+    100% { transform: perspective(1400px) rotateY(0deg);   transform-origin: left center;  opacity: 1;   filter: brightness(1); }
+  }
+  @keyframes pageFlipInBackward {
+    0%   { transform: perspective(1400px) rotateY(88deg);  transform-origin: right center; opacity: 0.4; filter: brightness(0.6); }
+    40%  { opacity: 0.85; filter: brightness(0.85); }
+    100% { transform: perspective(1400px) rotateY(0deg);   transform-origin: right center; opacity: 1;   filter: brightness(1); }
+  }
+  @keyframes pageFlipOutForward {
+    0%   { transform: perspective(1400px) rotateY(0deg);   transform-origin: left center;  opacity: 1;   filter: brightness(1); }
+    60%  { opacity: 0.5; filter: brightness(0.7); }
+    100% { transform: perspective(1400px) rotateY(-88deg); transform-origin: left center;  opacity: 0;   filter: brightness(0.4); }
+  }
+  @keyframes pageFlipOutBackward {
+    0%   { transform: perspective(1400px) rotateY(0deg);  transform-origin: right center;  opacity: 1;   filter: brightness(1); }
+    60%  { opacity: 0.5; filter: brightness(0.7); }
+    100% { transform: perspective(1400px) rotateY(88deg); transform-origin: right center;  opacity: 0;   filter: brightness(0.4); }
+  }
+
+  .anim-in-forward   { animation: pageFlipInForward   0.42s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+  .anim-in-backward  { animation: pageFlipInBackward  0.42s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+  .anim-out-forward  { animation: pageFlipOutForward  0.22s cubic-bezier(0.4,0,1,1) both; }
+  .anim-out-backward { animation: pageFlipOutBackward 0.22s cubic-bezier(0.4,0,1,1) both; }
+
+  .page-shadow-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.18) 0%, transparent 40%);
+    animation: shadowSweepForward 0.55s ease-out forwards;
+  }
+  .page-shadow-overlay.backward {
+    background: linear-gradient(to left, rgba(0,0,0,0.18) 0%, transparent 40%);
+    animation: shadowSweepBackward 0.55s ease-out forwards;
+  }
+</style>
+</head>
+<body>
+<div class="ui-wrapper">
+
+  <div class="top-bar">
+    <p class="book-title-header">✦ La Sinfonía Sísmica de Lyra en Orizon-Kael ✦</p>
+
+    <div class="audio-bar" id="audioBar">
+      <div class="voice-indicator" id="voiceIndicator">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <span class="audio-label">NARRADOR</span>
+      <button class="audio-btn" id="btnVoicePause" title="Pausar/Reanudar narración" onclick="toggleVoicePause()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" id="iconVoicePause">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+      </button>
+      <button class="audio-btn" title="Detener narración" onclick="stopVoice()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="4" y="4" width="16" height="16" rx="1"/>
+        </svg>
+      </button>
+
+      <div class="audio-divider"></div>
+
+      <span class="audio-label">MÚSICA</span>
+      <button class="audio-btn" id="btnMusicPause" title="Pausar/Reanudar música" onclick="toggleMusicPause()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" id="iconMusicPause">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+      </button>
+      <button class="audio-btn" title="Silenciar música" onclick="toggleMusic()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" id="iconMusic">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+      </button>
+      <input type="range" id="musicVolume" min="0" max="1" step="0.05" value="0.4"
+        title="Volumen música" oninput="setMusicVolume(this.value)">
+    </div>
+  </div>
+
+  <div class="book-wrapper" id="bookWrapper">
+
+    <div class="open-hint-badge" id="openHintBadge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+      Toca para abrir
+    </div>
+
+    <div class="nav-arrow nav-arrow-left hidden" id="navLeft" onclick="prevPage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </div>
+    <div class="nav-arrow nav-arrow-right hidden" id="navRight" onclick="nextPage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </div>
+
+    <div class="book-card" id="bookCard"></div>
+  </div>
+
+  <div class="nav-dots" id="navDots"></div>
+
+</div>
+<script>
+const MUSIC_SRC = "storycard/lasinfoniasismicadelyraenorizonkael.mp3";
+const pages = [
+  {
+    type: 'cover',
+    coverImg: "storycard/lasinfoniasismicadelyraenorizonkael/portada.webp",
+    coverMobileImg: "storycard/lasinfoniasismicadelyraenorizonkael/portadamovil.webp",
+    title: "La Sinfonía Sísmica de Lyra en Orizon-Kael",
+    fraseInspiracion: "Cuando el abismo ruge, solo el pulso del coraje detiene la caída.",
+    author: "De LaIAmusical"
+  },
+  {
+    type: 'story',
+    pageNum: 1,
+    chapterTitle: "Capítulo 1 — El Despertar de las Grietas",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen1.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz1.mp3",
+    text: "Un estruendo sordo retumbó en las entrañas de Orizon-Kael, la majestuosa ciudad subterránea suspendida por cables de energía sobre un foso insondable. En la torre central de control, los monitores holográficos parpadearon violentamente, desplegando alarmas escarlatas. Lyra Sterling, la ingeniera jefa del complejo electromecánico, observó con horror cómo las lecturas de resonancia magnética superaban los umbrales de seguridad. El núcleo de gravedad cuántica, el corazón latente que mantenía a la metrópolis flotando dentro de la descomunal geoda de obsidiana, estaba sufriendo una fractura armónica irrecuperable.\n\nA su lado, las tuberías de contención comenzaron a crujir, expulsando chorros de vapor supercalentado y chispas de tono violeta eléctrico. Las vibraciones no eran simples sismos geotérmicos; eran espasmos de la propia gravedad desestabilizándose. Si la frecuencia del núcleo se desalineaba por completo, el campo gravitatorio de la ciudad se invertiría en cuestión de una hora, provocando que torres enteros de cristal y bronce cayeran al vacío del manto terrestre.\n\nLyra ajustó los guantes de su chaqueta de cuero broncíneo y sincronizó su consola portátil. Sabía que los protocolos de la superficie eran inútiles. La masa de la ciudad ya comenzaba a inclinarse dos grados hacia el este, provocando pánico masivo en los distritos residenciales. Sin perder un segundo, abrió el canal directo con el Mando de Defensa Central. El tiempo no solo se agotaba: se estaba desgarrando."
+  },
+  {
+    type: 'story',
+    pageNum: 2,
+    chapterTitle: "Capítulo 2 — Orden de Evacuación",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen2.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz2.mp3",
+    text: "Las sirenas de evacuación resonaron con un alarido metálico por toda la plaza central de Orizon-Kael. Miles de ciudadanos corrían presa del pánico hacia los transportes de emergencia, mientras la estructura de la ciudad crujía como el casco de un navío a punto de naufragar. El comandante Jaxen Vance mantenía la firmeza entre el caos, dirigiendo el flujo de personas con voz retumbante mientras bloques de cornisa cayeron violentamente a pocos metros de su posición.\n\nEl comunicador de Jaxen emitió un chasquido magnético y la voz decidida de Lyra irrumpió entre el ruido ensordecedor. Le informó que los transportes de evacuación solo podrían salvar a una fracción de la población antes de que el campo gravitatorio colapsara por completo y aplastara la estructura entera. La única oportunidad real no era huir, sino descender al epicentro de la falla y reiniciar manualmente el reactor antes de que alcanzara la masa crítica.\n\nJaxen contempló los rascacielos suspendidos, cuyas luces titilaban peligrosamente a medida que los cables tensores cedían bajo presiones desmedidas. Sabía que la misión equivalía a una sentencia de muerte, pero también que no permitiría que su ciudad se convirtiera en una tumba de escombros. Con una orden seca, traspasó el mando del perímetro a su segundo oficial y corrió hacia la plataforma del ascensor industrial que descendía directamente al abismo."
+  },
+  {
+    type: 'story',
+    pageNum: 3,
+    chapterTitle: "Capítulo 3 — Hacia las Profundidades",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen3.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz3.mp3",
+    text: "El ascensor industrial caía a una velocidad vertiginosa hacia las profundidades oscuras de la geoda. A medida que descendían, Lyra y Jaxen observaban cómo las paredes de obsidiana refractaban destellos de luz cian y violeta, revelando la colosal arquitectura mecánica que sostenía a Orizon-Kael. El aire se volvía denso, saturado de ozono y de una carga estática que hacía vibrar el metal bajo sus botas.\n\nLyra desplegó el plano holográfico del reactor principal. La falla se concentraba en la cámara de estabilización, donde los grandes engranajes de bronce armónico se habían trabado por la cristalización de residuos de masa pura. Si no lograban liberar el eje primario y realinear el cristal de pulso, la aceleración gravitatoria destrozaría la plataforma de contención. Jaxen revisó su rifle de choque magnético, consciente de que los sistemas de defensa automatizados del nivel inferior habrían entrado en modo de histeria defensiva por la brecha.\n\nDe pronto, un latido gravitacional sacudió la plataforma metálica. El ascensor frenó en seco con un crujido espantoso y las cadenas de suspensión colapsaron. Durante tres segundos agónicos, la gravedad pareció desaparecer, dejando a Lyra y a Jaxen flotando en la penumbra. Solo sus reflejos entrenados les permitieron sujetarse a las barandillas antes de que la caída libre los estrellara contra los niveles inferiores."
+  },
+  {
+    type: 'story',
+    pageNum: 4,
+    chapterTitle: "Capítulo 4 — El Puente Quebrado",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen4.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz4.mp3",
+    text: "El impacto resonó con el estruendo de un trueno subterráneo. El ascensor quedó encajado entre dos estructuras de soporte, suspendido sobre una sima sin fondo iluminada por el resplandor violeta del núcleo. Lyra escupió una brizna de hollín y comprobó el estado de su equipo. La consola portátil seguía operativa, pero el indicador de tiempo marcaba apenas veinticinco minutos antes de la inversión gravitacional total.\n\nPara alcanzar la cámara del reactor, debían cruzar el Gran Puente de Enlace, un pasillo metálico de cien metros que conectaba las torres de servicio con el núcleo central. Sin embargo, un nuevo choque sísmico fragmentó la estructura justo frente a sus ojos. Grandes secciones de acero se desprendieron y cayeron en la negrura, dejando un vacío infranqueable rugiendo de energía magnética descontrolada.\n\nJaxen actuó sin vacilar. Disparó su ancla de tracción hacia una viga superior resistente y aseguró el cable magnético a su cinturón. Agarró firmemente a Lyra por el arnés y se lanzó al vacío sobre la grieta ardiente. El viento magnético rugía con la fuerza de un huracán, amenazando con desmembrarlos. Con un esfuerzo muscular formidable, Jaxen logró balancearse hasta la plataforma opuesta, cayendo pesadamente sobre el suelo de rejilla metálica mientras el tramo de puente a sus espaldas se disolvía por completo."
+  },
+  {
+    type: 'story',
+    pageNum: 5,
+    chapterTitle: "Capítulo 5 — Guardianes Olvidados",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen5.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz5.mp3",
+    text: "El aire dentro de la antecámara del reactor era un horno de radiación azulada. Las paredes estaban cubiertas de gigantescos relés mecánicos que zumbaban con furia destructiva. Antes de que Lyra pudiera acercarse a la consola de la compuerta principal, una batería de luces rojas se encendió en las sombras de la cúpula. Los automatons de seguridad de Orizon-Kael, gigantes biomecánicos diseñados para proteger el núcleo, emergieron de sus nichos de sellado.\n\nLas máquinas, desprogramadas por las anomalías magnéticas, identificaron a los dos intrusos como amenazas destructivas. Con un rugido sintético, el primer autómata desplegó sus cuchillas de plasma y cargó contra ellos. Jaxen se interpuso inmediatamente, alzando su rifle de choque y descargando una ráfaga de pulsos concusivos directamente al torso de la unidad militar.\n\n—¡Sigue adelante, Lyra! —gritó Jaxen mientras esquivaba un zarpazo metálico que derribó una columna de bronce a su lado—. ¡No dejes que el temporizador llegue a cero!\n\nLyra corrió hacia el panel de acceso mientras Jaxen entablaba un combate encarnizado contra tres unidades autómatas. La destreza táctica del comandante mantenía a raya a las máquinas, pero la fuerza bruta de los defensores mecánicos acortaba el margen de maniobra. Entre chispas y metal rasgado, Lyra introdujo sus códigos de anulación en la consola principal, forzando la apertura de las gruesas compuertas blindadas de la cámara central."
+  },
+  {
+    type: 'story',
+    pageNum: 6,
+    chapterTitle: "Capítulo 6 — El Eje Cristalizado",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen6.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz6.mp3",
+    text: "La cámara del núcleo era un espectáculo sublime y aterrador. En el centro de la inmensa esfera de obsidiana flotaba el cristal de gravedad, un octaedro de energía cian pura de treinta metros de altura que giraba rítmicamente. Sin embargo, su movimiento era errático. Enormes formaciones de cristal purpúreo, nacidas del colapso térmico, habían crecido sobre los engranajes de ajuste de bronce, bloqueando el mecanismo de compensación.\n\nCada vez que los dientes de los engranajes tropezaban con las cristalizaciones, la ciudad entera sobre ellos se estremecía violentamente. El suelo bajo sus pies se inclinó bruscamente diez grados. Objetos sueltos y piezas de herramientas comenzaron a caer hacia el techo de la cámara debido a las anomalías de atracción. Quedaban menos de doce minutos antes del desastre definitivo.\n\nLyra trepó por la estructura exterior de la maquinaria, desafiando la gravedad inestable que amenazaba con arrojarla al vacío en cada paso. Ajustó su cortador de plasma de alta frecuencia para licuar los depósitos minerales de los dientes del engranaje. La radiación ultravioleta quemaba su piel a través de la visera protectora, pero continuó trabajando con precisión quirúrgica, disolviendo bloque tras bloque mientras el engranaje gigante crujía bajo la colosal tensión acumulada."
+  },
+  {
+    type: 'story',
+    pageNum: 7,
+    chapterTitle: "Capítulo 7 — La Vuelta Atrás",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen7.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz7.mp3",
+    text: "Un estallido magnético derribó a Lyra del pasamanos superior. Cayó sobre una plataforma intermedia, salvándose por milímetros de deslizarse hasta la llamarada central del reactor. Jaxen, ensangrentado pero victorioso tras destruir al último autómata, corrió a través de la pasarela y la ayudó a ponerse en pie. Las luces de la cámara cambiaron a un parpadeo estroboscópico de color amarillo de advertencia crítica.\n\n—El engranaje primario está libre —jadeó Lyra, señalando la maquinaria—, pero el estabilizador magnético ha perdido la alineación con la matriz del cristal. La computadora no puede reiniciar el pulso de forma automática si la diferencia angular es mayor a dos grados.\n\nEl holograma central desplegó una cuenta regresiva implacable: cinco minutos. La ciudad de Orizon-Kael estaba sufriendo desprendimientos masivos en la superficie; el sonido del metal retorciéndose y el impacto de los edificios distantes resonaba como un eco lejano a través de los conductos de ventilación.\n\nLa única forma de alinear la matriz era operar la palanca de acoplamiento manual ubicada en el puente suspendido, directamente bajo la masa flotante del cristal de gravedad. Quien estuviera en ese puente recibiría una dosis masiva de fricción magnética mientras el sistema se recalibraba. Jaxen miró a Lyra a los ojos y asintió con una firmeza serena. La decisión estaba tomada."
+  },
+  {
+    type: 'story',
+    pageNum: 8,
+    chapterTitle: "Capítulo 8 — El Salto al Vacío",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen8.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz8.mp3",
+    text: "Jaxen corrió hacia la plataforma del regulador manual, desafiando el campo de fuerza que distorsionaba el espacio a su alrededor. Los empujones de la fuerza gravitatoria variable intentaban aplastarlo contra el suelo metálico o lanzarlo por los aires. Con cada paso, sus botas de acero resonaban con pesado esfuerzo. Mientras tanto, Lyra se posicionó en la consola de inyección de potencia para coordinar la transmisión de energía exacta en el milisegundo preciso.\n\nEl puente de acceso a la palanca manual sufrió una fractura repentina cuando una onda electromagnética recorrió la sala. Un abismo de tres metros de aire distorsionado separaba ahora a Jaxen del mecanismo. Sin detener su carrera, el comandante concentró toda su fuerza física y saltó sobre la hendidura. La fuerza de marea del cristal intentó succionarlo hacia el vórtice, pero Jaxen extendió los brazos y logró aferrarse al borde de la plataforma del regulador.\n\nCon las manos sangrando por la abrasión del metal caliente, se levantó con un rugido de determinación. Frente a él se erigía la colosal palanca de hierro forjado, incrustada en el mecanismo de sintonía armónica. A través del comunicador, la voz de Lyra resonó impecable entre la tormenta estática: «¡A mi señal, Jaxen! ¡Tres... dos... uno... ahora!"
+  },
+  {
+    type: 'story',
+    pageNum: 9,
+    chapterTitle: "Capítulo 9 — Sobrecarga Armónica",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen9.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz9.mp3",
+    text: "Jaxen aferró la palanca manual con ambas manos y volcó todo el peso de su cuerpo sobre el mecanismo. Los engranajes de bronce, recién liberados por Lyra, protestaron con un chirrido ensordecedor a medida que las pesadas barras de control comenzaban a desplazarse milímetro a milímetro. La fricción magnética generó un arco eléctrico violeta que envolvió la armadura del comandante, quemando la pintura de sus hombreras y paralizando sus músculos con descargas brutales.\n\nEn la consola superior, Lyra activó los inyectores de energía cuántica. Insertó el cristal de sincronización secundario en el conducto principal, soportando el calor abrasador que derretía el borde de sus guantes de cuero. El cristal gigante suspendido en la cámara comenzó a frenar su rotación descontrolada, vibrando en una frecuencia aguda que amenazaba con reventar los cristales de la ciudad entera.\n\n—¡Resiste, Jaxen! —gritó Lyra ajustando los parámetros finales de modulación—. ¡Está enganchando! ¡Un último esfuerzo!\n\nJaxen dio un alarido visceral y empujó la palanca hasta el tope final. El mecanismo encajó con un chasquido metálico colosal. En ese instante, una onda de choque de energía cian pura brotó del cristal central, propagándose en una esfera perfecta que barrió toda la cámara y atravesó la estructura subterránea hasta las capas superiores de la metrópolis."
+  },
+  {
+    type: 'story',
+    pageNum: 10,
+    chapterTitle: "Capítulo 10 — Amanecer en Orizon-Kael",
+    illustrationSrc: "storycard/lasinfoniasismicadelyraenorizonkael/imagen10.webp",
+    voiceSrc: "storycard/lasinfoniasismicadelyraenorizonkael/voz10.mp3",
+    text: "La onda de choque no destruyó la ciudad; restauró el equilibrio. El rugido ensordecedor que había atormentado a Orizon-Kael cesó de golpe, reemplazado por un zumbido armónico, profundo y pacífico. La gravedad invertida cedió de inmediato, devolviendo a su posición correcta las estructuras y a los ciudadanos que se aferraban a las barandillas de la superficie. Los inmensos cables de energía de la metrópolis se tensaron de nuevo, brillando con una deslumbrante luz azul constante.\n\nEn la cámara del reactor, el colosal cristal de gravedad giraba suavemente dentro de su campo magnético perfectamente alineado. El calor sofocante dio paso a un aire fresco y purificado por los nuevos sistemas de ventilación. Lyra descendió rápidamente por la escalera de servicio hasta el puente del regulador, donde encontró a Jaxen apoyado contra la palanca de control, respirando agitadamente pero sonriendo a través de la visera de su casco manchado de hollín.\n\nAmbos subieron a la plataforma superior de observación. A través del cristal reforzado de la cúpula central, contemplaron el renacer de Orizon-Kael. La metrópolis subterránea emergía de la penumbra, iluminada por la sintonía dorada y azul de sus torres de obsidiana. La caída del abismo había sido detenida. La ciudad no solo había sobrevivido al colapso: había encontrado nuevamente su pulso eterno."
+  },
+  { type: 'end' }
+
+];
+const musicAudio  = new Audio();
+musicAudio.loop   = true;
+musicAudio.volume = 0.4;
+if (MUSIC_SRC) musicAudio.src = MUSIC_SRC;
+
+let voiceAudio   = null;
+let voicePaused  = false;
+let musicMuted   = false;
+let musicPaused  = false;
+let bookOpened   = false;
+
+function startMusic() {
+  if (!MUSIC_SRC || musicMuted) return;
+  musicAudio.currentTime = 0;
+  musicAudio.play().catch(() => {});
+  updateMusicPauseIcon(true);
+}
+
+function stopAllAudio() {
+  if (voiceAudio) { voiceAudio.pause(); voiceAudio.currentTime = 0; }
+  voicePaused = false;
+  setVoiceIndicator(false);
+  updateVoicePauseIcon(false);
+}
+
+function playPageVoice(src) {
+  stopAllAudio();
+  if (!src) return;
+  voiceAudio = new Audio(src);
+  voiceAudio.volume = 1;
+  voiceAudio.play().catch(() => {});
+  voiceAudio.onplay  = () => { setVoiceIndicator(true);  updateVoicePauseIcon(true); };
+  voiceAudio.onended = () => { setVoiceIndicator(false); updateVoicePauseIcon(false); voicePaused = false; };
+  voiceAudio.onpause = () => { setVoiceIndicator(false); };
+}
+
+function setVoiceIndicator(playing) {
+  const el = document.getElementById('voiceIndicator');
+  if (el) el.className = 'voice-indicator' + (playing ? ' playing' : '');
+}
+
+function updateVoicePauseIcon(isPlaying) {
+  const icon = document.getElementById('iconVoicePause');
+  if (!icon) return;
+  icon.innerHTML = isPlaying
+    ? `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`
+    : `<polygon points="5 3 19 12 5 21 5 3"/>`;
+}
+
+function toggleVoicePause() {
+  if (!voiceAudio) return;
+  if (voicePaused) {
+    voiceAudio.play().catch(() => {});
+    voicePaused = false;
+    setVoiceIndicator(true);
+    updateVoicePauseIcon(true);
+  } else {
+    voiceAudio.pause();
+    voicePaused = true;
+    setVoiceIndicator(false);
+    updateVoicePauseIcon(false);
+  }
+}
+
+function stopVoice() {
+  if (voiceAudio) {
+    voiceAudio.pause();
+    voiceAudio.currentTime = 0;
+    voicePaused = false;
+    setVoiceIndicator(false);
+    updateVoicePauseIcon(false);
+  }
+}
+
+function updateMusicPauseIcon(isPlaying) {
+  const icon = document.getElementById('iconMusicPause');
+  if (!icon) return;
+  icon.innerHTML = isPlaying
+    ? `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`
+    : `<polygon points="5 3 19 12 5 21 5 3"/>`;
+}
+
+function toggleMusicPause() {
+  if (musicMuted) return;
+  if (musicPaused) {
+    musicAudio.play().catch(() => {});
+    musicPaused = false;
+    updateMusicPauseIcon(true);
+  } else {
+    musicAudio.pause();
+    musicPaused = true;
+    updateMusicPauseIcon(false);
+  }
+}
+
+function setMusicVolume(val) {
+  musicAudio.volume = parseFloat(val);
+  if (parseFloat(val) === 0) {
+    musicMuted = true;
+    document.getElementById('iconMusic').innerHTML =
+      `<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+       <line x1="1" y1="1" x2="23" y2="23" stroke-width="2"/>`;
+    musicAudio.pause();
+    updateMusicPauseIcon(false);
+  } else if (musicMuted) {
+    musicMuted = false;
+    document.getElementById('iconMusic').innerHTML =
+      `<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>`;
+    musicAudio.play().catch(() => {});
+    updateMusicPauseIcon(true);
+  }
+}
+
+function toggleMusic() {
+  musicMuted = !musicMuted;
+  const icon   = document.getElementById('iconMusic');
+  const slider = document.getElementById('musicVolume');
+  if (musicMuted) {
+    musicAudio.pause();
+    musicPaused = false;
+    icon.innerHTML = `<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      <line x1="1" y1="1" x2="23" y2="23" stroke-width="2"/>`;
+    if (slider) slider.value = 0;
+    updateMusicPauseIcon(false);
+  } else {
+    musicAudio.volume = 0.4;
+    musicAudio.play().catch(() => {});
+    icon.innerHTML = `<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>`;
+    if (slider) slider.value = 0.4;
+    updateMusicPauseIcon(true);
+  }
+}
+
+// ── STATE ────────────────────────────────────────────────────
+let currentPage = 0;
+let animating   = false;
+
+const bookCard  = document.getElementById('bookCard');
+const navDotsEl = document.getElementById('navDots');
+const navLeft   = document.getElementById('navLeft');
+const navRight  = document.getElementById('navRight');
+
+function withDropCap(text) {
+  const t = text.trimStart();
+  if (!t.length) return text;
+  return `<span class="drop-cap">${t.charAt(0)}</span>${t.slice(1)}`;
+}
+
+function buildDots() {
+  navDotsEl.innerHTML = '';
+  pages.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === currentPage ? ' active' : '');
+    d.onclick = () => goToPage(i);
+    navDotsEl.appendChild(d);
+  });
+}
+
+function updateArrows() {
+  const p = pages[currentPage];
+  navLeft.classList.toggle('hidden',  !bookOpened || currentPage <= 0);
+  navRight.classList.toggle('hidden', !bookOpened || p.type === 'end' || currentPage >= pages.length - 1);
+}
+
+function buildPageElement(p) {
+  const el = document.createElement('div');
+
+  if (p.type === 'cover') {
+    el.className = 'cover-page';
+    const isMobile = window.innerWidth <= 767;
+    const imgSrc = (isMobile && p.coverMobileImg) ? p.coverMobileImg : p.coverImg;
+    const fraseHtml = p.fraseInspiracion ? `<p class="cover-frase">“${p.fraseInspiracion}”</p>` : '';
+
+    el.innerHTML = imgSrc
+      ? `<img src="${imgSrc}" alt="Portada: ${p.title}">`
+      : `<div class="cover-bg-placeholder">🎵</div>`;
+    el.innerHTML += `
+      <div class="cover-overlay">
+        <h1>${p.title}</h1>
+        ${fraseHtml}
+        <p class="author">${p.author}</p>
+      </div>`;
+    el.onclick = openBook;
+
+  } else if (p.type === 'end') {
+    el.className = 'end-page';
+    el.innerHTML = `
+      <div class="end-page-content">
+        <div class="ornament">✦ ✦ ✦</div>
+        <h2>Fin de la historia</h2>
+        <p>LaIAmusical</p>
+        <button class="back-btn" onclick="goToPage(0)">Volver al inicio</button>
+      </div>`;
+    stopAllAudio();
+
+  } else {
+    const imgHtml = p.illustrationSrc
+      ? `<img src="${p.illustrationSrc}" alt="${p.chapterTitle || 'Ilustración página ' + p.pageNum}">`
+      : `<div class="img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 15l5-5 4 4 3-3 6 6"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+          </svg>
+         </div>`;
+
+    el.className = 'story-page';
+    el.innerHTML = `
+      <div class="page-illustration">${imgHtml}</div>
+      <div class="page-text-section">
+        <div class="chapter-label">${p.chapterTitle || `Capítulo ${p.pageNum}`}</div>
+        <div class="page-text"><p>${withDropCap(p.text)}</p></div>
+        <div class="page-number">${p.pageNum}</div>
+      </div>
+      <div class="swipe-hint">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        Desliza para pasar
+      </div>`;
+  }
+
+  return el;
+}
+
+function renderBook(direction) {
+  const p = pages[currentPage];
+
+  const headerTitle = p.type === 'cover'
+    ? p.title
+    : p.type === 'end'
+      ? 'Fin de la historia'
+      : (p.chapterTitle || `Capítulo ${p.pageNum}`);
+  const headerEl = document.querySelector('.book-title-header');
+  if (headerEl) headerEl.textContent = headerTitle;
+
+  const newEl = buildPageElement(p);
+
+  if (direction && bookOpened) {
+    const inClass  = direction === 'forward' ? 'anim-in-forward'  : 'anim-in-backward';
+    const outClass = direction === 'forward' ? 'anim-out-forward' : 'anim-out-backward';
+
+    newEl.style.position = 'absolute';
+    newEl.style.inset    = '0';
+    newEl.style.zIndex   = '2';
+
+    const oldEl = bookCard.firstElementChild;
+    if (oldEl && !oldEl.classList.contains('page-shadow-overlay')) {
+      oldEl.style.position = 'absolute';
+      oldEl.style.inset    = '0';
+      oldEl.style.zIndex   = '1';
+      oldEl.classList.add(outClass);
+    }
+
+    const shadow = document.createElement('div');
+    shadow.className = 'page-shadow-overlay' + (direction === 'backward' ? ' backward' : '');
+    shadow.style.zIndex = '5';
+    bookCard.appendChild(shadow);
+
+    setTimeout(() => {
+      bookCard.appendChild(newEl);
+      newEl.classList.add(inClass);
+    }, 80);
+
+    setTimeout(() => {
+      while (bookCard.children.length > 1) bookCard.removeChild(bookCard.firstChild);
+      newEl.style.position = '';
+      newEl.style.inset    = '';
+      newEl.style.zIndex   = '';
+    }, 520);
+
+  } else {
+    bookCard.innerHTML = '';
+    bookCard.appendChild(newEl);
+  }
+
+  buildDots();
+  updateArrows();
+}
+
+function openBook() {
+  if (!bookOpened) {
+    bookOpened = true;
+    document.getElementById('openHintBadge').classList.add('hidden');
+    document.getElementById('audioBar').classList.add('visible');
+    startMusic();
+  }
+  nextPage();
+}
+
+function nextPage() {
+  if (currentPage < pages.length - 1) goToPage(currentPage + 1, 'forward');
+}
+function prevPage() {
+  if (currentPage > 0) goToPage(currentPage - 1, 'backward');
+}
+
+function goToPage(target, dir) {
+  if (animating || target === currentPage || target < 0 || target >= pages.length) return;
+  const forward = dir ? dir === 'forward' : target > currentPage;
+  animating = true;
+  stopAllAudio();
+  currentPage = target;
+  renderBook(forward ? 'forward' : 'backward');
+  setTimeout(() => {
+    animating = false;
+    const p = pages[currentPage];
+    if (p && p.voiceSrc) playPageVoice(p.voiceSrc);
+  }, 540);
+}
+
+// ── SWIPE GESTURES ───────────────────────────────────────────
+let touchStartX = 0;
+let touchStartY = 0;
+
+bookCard.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+bookCard.addEventListener('touchend', e => {
+  if (!bookOpened) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 45) {
+    if (dx < 0) nextPage();
+    else        prevPage();
+  }
+}, { passive: true });
+
+// ── KEYBOARD ─────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextPage();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prevPage();
+});
+
+// ── INIT ─────────────────────────────────────────────────────
+renderBook();
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* Añade el "notch"/safe-area de iOS al viewport si el <meta viewport>
+       de la página no lo incluye todavía. No pasa nada si ya lo tenía. */
+    #backToRoomBtn {
+        position: fixed;
+        z-index: 9999;
+        display: none; /* se muestra solo si venimos de reproductor.html */
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-width: calc(100vw - 24px);
+        box-sizing: border-box;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        /* Desktop / tablet */
+        bottom: 24px;
+        right: 24px;
+        padding: 12px 20px;
+        font-size: 0.85rem;
+
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #0d9488, #0891b2);
+        color: #fff;
+        font-weight: 700;
+        border: 1px solid rgba(45, 212, 191, 0.5);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 20px rgba(45,212,191,0.25);
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: transform .2s ease, box-shadow .2s ease;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    #backToRoomBtn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 28px rgba(45,212,191,0.4);
+    }
+    #backToRoomBtn:active { transform: translateY(-1px) scale(0.97); }
+    #backToRoomBtn i { font-size: 1rem; flex-shrink: 0; }
+    #backToRoomLabel {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* ── Móviles: pegado al borde inferior, respetando el "safe area"
+         del notch/barra de gestos, y sin desbordar horizontalmente ── */
+    @media (max-width: 640px) {
+        /* Botón volver: pequeño, centrado verticalmente y pegado a la
+           derecha, para no tapar el título de la portada */
+        #backToRoomBtn {
+            left: auto;
+            right: 8px;
+            bottom: auto;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            max-width: 42vw;
+            padding: 7px 10px;
+            font-size: 0.68rem;
+            gap: 5px;
+            justify-content: center;
+        }
+        #backToRoomBtn i { font-size: 0.75rem; }
+        #backToRoomBtn:hover { transform: translateY(-50%); }
+        #backToRoomBtn:active { transform: translateY(-50%) scale(0.97); }
+    }
+
+    /* Pantallas muy pequeñas (≤360px) */
+    @media (max-width: 360px) {
+        #backToRoomBtn {
+            right: 6px;
+            max-width: 46vw;
+            padding: 6px 8px;
+            font-size: 0.62rem;
+            gap: 4px;
+        }
+    }
+</style>
+<button id="backToRoomBtn" onclick="goBackToRoom()">
+    <i class="fas fa-arrow-left"></i>
+    <span id="backToRoomLabel">Volver a la sala</span>
+</button>
+<script>
+(function () {
+    // Asegura que el viewport respete el "notch"/barra de gestos en iPhone,
+    // para que env(safe-area-inset-bottom) funcione aunque la página no
+    // tuviera viewport-fit=cover configurado en su <meta viewport>.
+    var vp = document.querySelector('meta[name="viewport"]');
+    if (vp && vp.content.indexOf('viewport-fit') === -1) {
+        vp.content = vp.content + ', viewport-fit=cover';
+    } else if (!vp) {
+        var m = document.createElement('meta');
+        m.name = 'viewport';
+        m.content = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+        document.head.appendChild(m);
+    }
+
+    var returnUrl   = sessionStorage.getItem('lastRoomUrl');
+    var returnTopic = sessionStorage.getItem('lastRoomTopicLabel') || sessionStorage.getItem('lastRoomTopic');
+    var btn   = document.getElementById('backToRoomBtn');
+    var label = document.getElementById('backToRoomLabel');
+
+    // Solo mostrar el botón si llegamos aquí desde reproductor.html
+    if (returnUrl) {
+        btn.style.display = 'flex';
+        if (returnTopic) {
+            label.textContent = 'Volver a ' + returnTopic;
+        }
+    }
+
+    window.goBackToRoom = function () {
+        window.location.href = returnUrl || 'reproductor.html';
+    };
+})();
+</script>
+</body>
+</html>

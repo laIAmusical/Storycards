@@ -178,3 +178,21 @@ Sube cada archivo a su ruta exacta (voz y música). La storycard funciona sin el
 
 ## The Forbidden Song of Vael-Syrath (2026-12-21)
 - [ ] `storycard/theforbiddensongofvaelsyrath-en.mp3`
+
+## La Sinfonía Sísmica de Lyra en Orizon-Kael (2026-12-28)
+- [ ] `storycard/lasinfoniasismicadelyraenorizonkael.mp3`
+
+## The Seismic Symphony of Lyra in Orizon-Kael (2026-12-28)
+- [ ] `storycard/theseismicsymphonyoflyrainorizonkael-en.mp3`
+
+## El Réquiem Final de Val-Drakos (2026-12-28)
+- [ ] `storycard/elrequiemfinaldevaldrakos.mp3`
+
+## The Final Requiem of Val-Drakos (2026-12-28)
+- [ ] `storycard/thefinalrequiemofvaldrakos-en.mp3`
+
+## El Último Compás de Elowen en Thalia-Vane (2026-12-28)
+- [ ] `storycard/elultimocompasdeelowenenthaliavane.mp3`
+
+## Elowen's Final Beat in Thalia-Vane (2026-12-28)
+- [ ] `storycard/elowensfinalbeatinthaliavane-en.mp3`

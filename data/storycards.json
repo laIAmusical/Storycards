@@ -1,5 +1,737 @@
 [
   {
+    "id": 1798431932763,
+    "titulo": "La Sinfonía Sísmica de Lyra en Orizon-Kael",
+    "fraseInspiracion": "Cuando el abismo ruge, solo el pulso del coraje detiene la caída.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "En la metrópolis subterránea de Orizon-Kael, el núcleo gravitacional amenaza con colapsar y pulverizar la ciudad. La ingeniera Lyra y el comandante Jaxen emprenderán una carrera desesperada hacia el abismo para evitar el cataclismo final.",
+    "imagen": "imagenportada/lasinfoniasismicadelyraenorizonkael.webp",
+    "portada": "storycard/lasinfoniasismicadelyraenorizonkael/portada.webp",
+    "portadaMovil": "storycard/lasinfoniasismicadelyraenorizonkael/portadamovil.webp",
+    "slug": "lasinfoniasismicadelyraenorizonkael",
+    "storyPage": "lasinfoniasismicadelyraenorizonkael.html",
+    "secretosPage": "secretos/lasinfoniasismicadelyraenorizonkael-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué señal inicial de alerta confirma la gravedad de la falla en Orizon-Kael durante el primer capítulo?",
+        "a": [
+          "Las tuberías de contención explotan destruyendo por completo la plaza central de evacuación.",
+          "Los cables tensores de energía se rompen dejando a la metrópolis sumida en una oscuridad total.",
+          "Las lecturas de resonancia superan los umbrales de seguridad y la ciudad se inclina dos grados hacia el este.",
+          "El ascensor industrial se desprende de la torre central cayendo inmediatamente al manto terrestre."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cómo consiguen Lyra y Jaxen cruzar el abismo tras la destrucción del Gran Puente de Enlace?",
+        "a": [
+          "Jaxen improvisa un puente flotante desactivando temporalmente el campo gravitatorio del sector.",
+          "Utilizan una plataforma de carga automatizada que sobrevivió al colapso de la estructura.",
+          "Lyra activa los propulsores magnéticos de su consola portátil para elevarse sobre la grieta.",
+          "Jaxen dispara su ancla de tracción a una viga superior y se balancea al otro lado sujetando a Lyra."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué obstáculo físico bloqueaba los engranajes de ajuste del reactor en la cámara del núcleo?",
+        "a": [
+          "El cuerpo inutilizado de un autómata gigante de seguridad atrapado entre los dientes del eje.",
+          "La deformación de la cúpula de obsidiana que aplastaba el marco del octaedro de energía cian.",
+          "Una sobrecarga de plasma azulado que soldó permanentemente las barras metálicas de control.",
+          "Enormes acumulaciones de cristal purpúreo nacidas del colapso térmico de la masa pura."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Por qué debió Jaxen accionar la palanca de acoplamiento de manera manual en lugar de usar la computadora?",
+        "a": [
+          "Porque Lyra necesitaba quedarse en la superficie coordinando la evacuación de los distritos.",
+          "Porque la desalineación angular entre el estabilizador y el cristal era mayor a dos grados.",
+          "Porque los autómatas de seguridad habían destruido el panel de acceso digital en la consola superior.",
+          "Porque el cristal de sincronización secundario debía cargarse mecánicamente antes de inyectarse."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué ocurrió en Orizon-Kael inmediatamente después de que el mecanismo encajó y se activó la energía?",
+        "a": [
+          "El núcleo de gravedad se apagó por diez minutos, sumiendo a la ciudad en una flotación inerte.",
+          "La geoda de obsidiana se fracturó por completo, expulsando la metrópolis hacia la superficie exterior.",
+          "Los autómatas de seguridad se reprogramaron automáticamente y escoltaron a la población a las torres.",
+          "Una onda de choque de energía cian pura restauró el equilibrio gravitatorio y detuvo los rugidos sísmicos."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What initial warning signal confirms the severity of the fault in Orizon-Kael during the first chapter?",
+        "a": [
+          "Containment pipes explode, completely destroying the central evacuation plaza.",
+          "The energy tension cables snap, leaving the metropolis plunged into total darkness.",
+          "Resonance readings exceed safety thresholds and the city tilts two degrees to the east.",
+          "The industrial elevator detaches from the central tower, immediately falling into the Earth's mantle."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "How do Lyra and Jaxen manage to cross the abyss after the Great Link Bridge is destroyed?",
+        "a": [
+          "Jaxen improvises a floating bridge by temporarily disabling the sector's gravity field.",
+          "They use an automated cargo platform that survived the structure's collapse.",
+          "Lyra activates the magnetic thrusters on her portable console to hover over the chasm.",
+          "Jaxen fires his traction anchor at an upper beam and swings to the other side holding Lyra."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What physical obstacle was blocking the reactor's adjustment gears in the core chamber?",
+        "a": [
+          "The disabled body of a giant security automaton trapped between the gear teeth.",
+          "The warping of the obsidian dome crushing the frame of the cyan energy octahedron.",
+          "An overload of bluish plasma that permanently welded the metallic control rods.",
+          "Enormous accumulations of purplish crystal resulting from the thermal collapse of pure mass."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Why did Jaxen have to manually operate the coupling lever instead of using the computer?",
+        "a": [
+          "Because Lyra needed to stay on the surface coordinating the district evacuation.",
+          "Because the angular misalignment between the stabilizer and the crystal was greater than two degrees.",
+          "Because the security automatons had destroyed the digital access panel on the upper console.",
+          "Because the secondary synchronization crystal had to be mechanically charged before injection."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What happened in Orizon-Kael immediately after the mechanism engaged and the power was activated?",
+        "a": [
+          "The gravity core shut down for ten minutes, plunging the city into inert floating.",
+          "The obsidian geode fractured completely, ejecting the metropolis toward the outer surface.",
+          "The security automatons automatically reprogrammed and escorted the population to the towers.",
+          "A shockwave of pure cyan energy restored gravitational balance and stopped the seismic roars."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/lasinfoniasismicadelyraenorizonkael/voz1.mp3",
+    "musicaFondo": "storycard/lasinfoniasismicadelyraenorizonkael.mp3",
+    "fechaCreacion": "2026-12-28T04:45:21.696Z"
+  },
+  {
+    "id": 1798431942763,
+    "titulo": "The Seismic Symphony of Lyra in Orizon-Kael",
+    "fraseInspiracion": "When the abyss roars, only the pulse of courage stops the fall.",
+    "tematica": "Cine",
+    "tipo": "automatica-ia",
+    "descripcion": "In the subterranean metropolis of Orizon-Kael, the gravity core threatens to collapse and pulverize the city. Engineer Lyra and Commander Jaxen embark on a desperate race into the abyss to prevent total cataclysm.",
+    "imagen": "imagenportada/lasinfoniasismicadelyraenorizonkael.webp",
+    "portada": "storycard/lasinfoniasismicadelyraenorizonkael/portada.webp",
+    "portadaMovil": "storycard/lasinfoniasismicadelyraenorizonkael/portadamovil.webp",
+    "slug": "theseismicsymphonyoflyrainorizonkael-en",
+    "storyPage": "theseismicsymphonyoflyrainorizonkael-en.html",
+    "secretosPage": "secretos/theseismicsymphonyoflyrainorizonkael-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué señal inicial de alerta confirma la gravedad de la falla en Orizon-Kael durante el primer capítulo?",
+        "a": [
+          "Las tuberías de contención explotan destruyendo por completo la plaza central de evacuación.",
+          "Los cables tensores de energía se rompen dejando a la metrópolis sumida en una oscuridad total.",
+          "Las lecturas de resonancia superan los umbrales de seguridad y la ciudad se inclina dos grados hacia el este.",
+          "El ascensor industrial se desprende de la torre central cayendo inmediatamente al manto terrestre."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Cómo consiguen Lyra y Jaxen cruzar el abismo tras la destrucción del Gran Puente de Enlace?",
+        "a": [
+          "Jaxen improvisa un puente flotante desactivando temporalmente el campo gravitatorio del sector.",
+          "Utilizan una plataforma de carga automatizada que sobrevivió al colapso de la estructura.",
+          "Lyra activa los propulsores magnéticos de su consola portátil para elevarse sobre la grieta.",
+          "Jaxen dispara su ancla de tracción a una viga superior y se balancea al otro lado sujetando a Lyra."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Qué obstáculo físico bloqueaba los engranajes de ajuste del reactor en la cámara del núcleo?",
+        "a": [
+          "El cuerpo inutilizado de un autómata gigante de seguridad atrapado entre los dientes del eje.",
+          "La deformación de la cúpula de obsidiana que aplastaba el marco del octaedro de energía cian.",
+          "Una sobrecarga de plasma azulado que soldó permanentemente las barras metálicas de control.",
+          "Enormes acumulaciones de cristal purpúreo nacidas del colapso térmico de la masa pura."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Por qué debió Jaxen accionar la palanca de acoplamiento de manera manual en lugar de usar la computadora?",
+        "a": [
+          "Porque Lyra necesitaba quedarse en la superficie coordinando la evacuación de los distritos.",
+          "Porque la desalineación angular entre el estabilizador y el cristal era mayor a dos grados.",
+          "Porque los autómatas de seguridad habían destruido el panel de acceso digital en la consola superior.",
+          "Porque el cristal de sincronización secundario debía cargarse mecánicamente antes de inyectarse."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué ocurrió en Orizon-Kael inmediatamente después de que el mecanismo encajó y se activó la energía?",
+        "a": [
+          "El núcleo de gravedad se apagó por diez minutos, sumiendo a la ciudad en una flotación inerte.",
+          "La geoda de obsidiana se fracturó por completo, expulsando la metrópolis hacia la superficie exterior.",
+          "Los autómatas de seguridad se reprogramaron automáticamente y escoltaron a la población a las torres.",
+          "Una onda de choque de energía cian pura restauró el equilibrio gravitatorio y detuvo los rugidos sísmicos."
+        ],
+        "correct": 3
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "What initial warning signal confirms the severity of the fault in Orizon-Kael during the first chapter?",
+        "a": [
+          "Containment pipes explode, completely destroying the central evacuation plaza.",
+          "The energy tension cables snap, leaving the metropolis plunged into total darkness.",
+          "Resonance readings exceed safety thresholds and the city tilts two degrees to the east.",
+          "The industrial elevator detaches from the central tower, immediately falling into the Earth's mantle."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "How do Lyra and Jaxen manage to cross the abyss after the Great Link Bridge is destroyed?",
+        "a": [
+          "Jaxen improvises a floating bridge by temporarily disabling the sector's gravity field.",
+          "They use an automated cargo platform that survived the structure's collapse.",
+          "Lyra activates the magnetic thrusters on her portable console to hover over the chasm.",
+          "Jaxen fires his traction anchor at an upper beam and swings to the other side holding Lyra."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What physical obstacle was blocking the reactor's adjustment gears in the core chamber?",
+        "a": [
+          "The disabled body of a giant security automaton trapped between the gear teeth.",
+          "The warping of the obsidian dome crushing the frame of the cyan energy octahedron.",
+          "An overload of bluish plasma that permanently welded the metallic control rods.",
+          "Enormous accumulations of purplish crystal resulting from the thermal collapse of pure mass."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Why did Jaxen have to manually operate the coupling lever instead of using the computer?",
+        "a": [
+          "Because Lyra needed to stay on the surface coordinating the district evacuation.",
+          "Because the angular misalignment between the stabilizer and the crystal was greater than two degrees.",
+          "Because the security automatons had destroyed the digital access panel on the upper console.",
+          "Because the secondary synchronization crystal had to be mechanically charged before injection."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What happened in Orizon-Kael immediately after the mechanism engaged and the power was activated?",
+        "a": [
+          "The gravity core shut down for ten minutes, plunging the city into inert floating.",
+          "The obsidian geode fractured completely, ejecting the metropolis toward the outer surface.",
+          "The security automatons automatically reprogrammed and escorted the population to the towers.",
+          "A shockwave of pure cyan energy restored gravitational balance and stopped the seismic roars."
+        ],
+        "correct": 3
+      }
+    ],
+    "audioVoz": "storycard/theseismicsymphonyoflyrainorizonkael-en/voz1.mp3",
+    "musicaFondo": "storycard/theseismicsymphonyoflyrainorizonkael-en.mp3",
+    "fechaCreacion": "2026-12-28T04:45:21.696Z"
+  },
+  {
+    "id": 1798431932764,
+    "titulo": "El Réquiem Final de Val-Drakos",
+    "fraseInspiracion": "Cuando la última nota resuene, el imperio se convertirá en ceniza.",
+    "tematica": "Ópera y conciertos",
+    "tipo": "automatica-ia",
+    "descripcion": "En la catedral de Val-Drakos, el maestro Kaelen dirige una sinfonía fúnebre mientras los bárbaros derriban las puertas. La soprano Isolda entona el aria final que sellará el destino del reino para siempre.",
+    "imagen": "imagenportada/elrequiemfinaldevaldrakos.webp",
+    "portada": "storycard/elrequiemfinaldevaldrakos/portada.webp",
+    "portadaMovil": "storycard/elrequiemfinaldevaldrakos/portadamovil.webp",
+    "slug": "elrequiemfinaldevaldrakos",
+    "storyPage": "elrequiemfinaldevaldrakos.html",
+    "secretosPage": "secretos/elrequiemfinaldevaldrakos-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué instrumento musical entabló combate con la orquesta tocado por un viejo erudito de dedos ensangrentados?",
+        "a": [
+          "El arpa de concierto",
+          "Los timbales imperiales",
+          "El violonchelo principal",
+          "El gigantesco órgano de tubos"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo vestía la majestuosa soprano Isolda de Drakos cuando emergió en el escenario de mármol?",
+        "a": [
+          "Con una túnica de lino blanco y hilos de plata",
+          "Con un frac de terciopelo azul noche bordado en oro",
+          "Con un manto negro de pieles oscuras y broches de bronce",
+          "Con un vestido de terciopelo carmesí y mangas de encaje dorado"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo se titulaba la pieza central que interpretó Isolda y cuyo rango vocal desafiaba la física humana?",
+        "a": [
+          "'El Réquiem Final'",
+          "'El Último Ocaso'",
+          "'Obertura de Sombras'",
+          "'La Sinfonía del Asedio'"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué acción tomó el coro imperial apostado en la gradería alta tras el estruendo provocado por las puertas laterales que cedieron?",
+        "a": [
+          "Abandonaron las gradas para unirse a los soldados en la defensa de la entrada",
+          "Cincuenta voces se unieron en un contrapunto polifónico brutal cantando al unísono",
+          "Comenzaron a huir despavoridos por las claraboyas superiores de la catedral",
+          "Se detuvieron bruscamente para guardar un minuto de silencio solemne"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué sucedió finalmente con el reino de Drakos y su concierto final según la conclusión de la historia?",
+        "a": [
+          "Los invasores se retiraron pacíficamente al escuchar el último acorde y perdonaron la ciudad",
+          "El maestro Kaelen-Vane y la soprano Isolda escaparon hacia el norte antes del colapso total",
+          "El reino cayó conquistado por las armas, pero la leyenda de su concierto final jamás fue borrada",
+          "El reino resistió milagrosamente y la catedral fue restaurada a su antiguo esplendor imperial"
+        ],
+        "correct": 2
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "Which musical instrument engaged in combat with the orchestra, played by an old scholar with bloody fingers?",
+        "a": [
+          "The concert harp",
+          "The imperial timpanis",
+          "The principal cello",
+          "The gigantic pipe organ"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How was the majestic soprano Isolda de Drakos dressed when she emerged onto the marble stage?",
+        "a": [
+          "In a white linen tunic with silver threads",
+          "In a midnight blue velvet tailcoat embroidered in gold",
+          "With a black cloak of dark furs and bronze brooches",
+          "With a crimson velvet dress and gold lace sleeves"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What was the title of the central piece performed by Isolda whose vocal range defied human physics?",
+        "a": [
+          "'The Final Requiem'",
+          "'The Last Twilight'",
+          "'Overture of Shadows'",
+          "'The Siege Symphony'"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What action did the imperial choir stationed in the upper gallery take after the crash caused by the yielding side doors?",
+        "a": [
+          "They abandoned the stands to join the soldiers in defending the entrance",
+          "Fifty voices united in a brutal polyphonic counterpoint singing in unison",
+          "They began to flee in terror through the upper clerestories of the cathedral",
+          "They stopped abruptly to observe a minute of solemn silence"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What ultimately happened to the kingdom of Drakos and its final concert according to the story's conclusion?",
+        "a": [
+          "The invaders retreated peacefully upon hearing the final chord and spared the city",
+          "Maestro Kaelen-Vane and soprano Isolda escaped northward before the total collapse",
+          "The kingdom fell conquered by arms, but the legend of its final concert was never erased",
+          "The kingdom miraculously resisted and the cathedral was restored to its former imperial splendor"
+        ],
+        "correct": 2
+      }
+    ],
+    "audioVoz": "storycard/elrequiemfinaldevaldrakos/voz1.mp3",
+    "musicaFondo": "storycard/elrequiemfinaldevaldrakos.mp3",
+    "fechaCreacion": "2026-12-28T04:57:56.224Z"
+  },
+  {
+    "id": 1798431942764,
+    "titulo": "The Final Requiem of Val-Drakos",
+    "fraseInspiracion": "When the final note resonates, the empire will turn to ash.",
+    "tematica": "Ópera y conciertos",
+    "tipo": "automatica-ia",
+    "descripcion": "In the cathedral of Val-Drakos, Maestro Kaelen conducts a funeral symphony as barbarians batter down the gates. Soprano Isolda sings the final aria that will seal the kingdom's destiny forever.",
+    "imagen": "imagenportada/elrequiemfinaldevaldrakos.webp",
+    "portada": "storycard/elrequiemfinaldevaldrakos/portada.webp",
+    "portadaMovil": "storycard/elrequiemfinaldevaldrakos/portadamovil.webp",
+    "slug": "thefinalrequiemofvaldrakos-en",
+    "storyPage": "thefinalrequiemofvaldrakos-en.html",
+    "secretosPage": "secretos/thefinalrequiemofvaldrakos-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Qué instrumento musical entabló combate con la orquesta tocado por un viejo erudito de dedos ensangrentados?",
+        "a": [
+          "El arpa de concierto",
+          "Los timbales imperiales",
+          "El violonchelo principal",
+          "El gigantesco órgano de tubos"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo vestía la majestuosa soprano Isolda de Drakos cuando emergió en el escenario de mármol?",
+        "a": [
+          "Con una túnica de lino blanco y hilos de plata",
+          "Con un frac de terciopelo azul noche bordado en oro",
+          "Con un manto negro de pieles oscuras y broches de bronce",
+          "Con un vestido de terciopelo carmesí y mangas de encaje dorado"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo se titulaba la pieza central que interpretó Isolda y cuyo rango vocal desafiaba la física humana?",
+        "a": [
+          "'El Réquiem Final'",
+          "'El Último Ocaso'",
+          "'Obertura de Sombras'",
+          "'La Sinfonía del Asedio'"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué acción tomó el coro imperial apostado en la gradería alta tras el estruendo provocado por las puertas laterales que cedieron?",
+        "a": [
+          "Abandonaron las gradas para unirse a los soldados en la defensa de la entrada",
+          "Cincuenta voces se unieron en un contrapunto polifónico brutal cantando al unísono",
+          "Comenzaron a huir despavoridos por las claraboyas superiores de la catedral",
+          "Se detuvieron bruscamente para guardar un minuto de silencio solemne"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué sucedió finalmente con el reino de Drakos y su concierto final según la conclusión de la historia?",
+        "a": [
+          "Los invasores se retiraron pacíficamente al escuchar el último acorde y perdonaron la ciudad",
+          "El maestro Kaelen-Vane y la soprano Isolda escaparon hacia el norte antes del colapso total",
+          "El reino cayó conquistado por las armas, pero la leyenda de su concierto final jamás fue borrada",
+          "El reino resistió milagrosamente y la catedral fue restaurada a su antiguo esplendor imperial"
+        ],
+        "correct": 2
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "Which musical instrument engaged in combat with the orchestra, played by an old scholar with bloody fingers?",
+        "a": [
+          "The concert harp",
+          "The imperial timpanis",
+          "The principal cello",
+          "The gigantic pipe organ"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How was the majestic soprano Isolda de Drakos dressed when she emerged onto the marble stage?",
+        "a": [
+          "In a white linen tunic with silver threads",
+          "In a midnight blue velvet tailcoat embroidered in gold",
+          "With a black cloak of dark furs and bronze brooches",
+          "With a crimson velvet dress and gold lace sleeves"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What was the title of the central piece performed by Isolda whose vocal range defied human physics?",
+        "a": [
+          "'The Final Requiem'",
+          "'The Last Twilight'",
+          "'Overture of Shadows'",
+          "'The Siege Symphony'"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What action did the imperial choir stationed in the upper gallery take after the crash caused by the yielding side doors?",
+        "a": [
+          "They abandoned the stands to join the soldiers in defending the entrance",
+          "Fifty voices united in a brutal polyphonic counterpoint singing in unison",
+          "They began to flee in terror through the upper clerestories of the cathedral",
+          "They stopped abruptly to observe a minute of solemn silence"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What ultimately happened to the kingdom of Drakos and its final concert according to the story's conclusion?",
+        "a": [
+          "The invaders retreated peacefully upon hearing the final chord and spared the city",
+          "Maestro Kaelen-Vane and soprano Isolda escaped northward before the total collapse",
+          "The kingdom fell conquered by arms, but the legend of its final concert was never erased",
+          "The kingdom miraculously resisted and the cathedral was restored to its former imperial splendor"
+        ],
+        "correct": 2
+      }
+    ],
+    "audioVoz": "storycard/thefinalrequiemofvaldrakos-en/voz1.mp3",
+    "musicaFondo": "storycard/thefinalrequiemofvaldrakos-en.mp3",
+    "fechaCreacion": "2026-12-28T04:57:56.224Z"
+  },
+  {
+    "id": 1798431932765,
+    "titulo": "El Último Compás de Elowen en Thalia-Vane",
+    "fraseInspiracion": "La memoria del escenario despierta cuando el telón vuelve a cantar.",
+    "tematica": "Teatro y musicales",
+    "tipo": "automatica-ia",
+    "descripcion": "En el decadente Teatro Thalia-Vane, la directora Elowen descubre espectros atrapados entre tramoyas marchitas. Juntos ensayarán un musical inmortal para liberar las almas antes del amanecer final.",
+    "imagen": "imagenportada/elultimocompasdeelowenenthaliavane.webp",
+    "portada": "storycard/elultimocompasdeelowenenthaliavane/portada.webp",
+    "portadaMovil": "storycard/elultimocompasdeelowenenthaliavane/portadamovil.webp",
+    "slug": "elultimocompasdeelowenenthaliavane",
+    "storyPage": "elultimocompasdeelowenenthaliavane.html",
+    "secretosPage": "secretos/elultimocompasdeelowenenthaliavane-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Por qué razón necesitaban Valerius y su compañía espectral la ayuda de una directora viva como Elowen?",
+        "a": [
+          "Para que rompiera el hechizo que los mantenía encadenados a los camerinos del edificio.",
+          "Para que les marcara el tempo y dirigiera su última obra antes de la demolición del teatro al amanecer.",
+          "Para que encontrara la partitura de El Eclipse de Selene oculta en el foso de la orquesta.",
+          "Para que convenciera a las autoridades de suspender la destrucción definitiva del coliseo."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué corrección le hizo Elowen a Valerius cuando la voz del tenor se distorsionó durante el primer ensayo?",
+        "a": [
+          "Le ordenó bajarse del proscenio y cantar desde el foso para balancear la reverberación del anfiteatro.",
+          "Le pidió reducir su potencia vocal para permitir que el coro de sopranos liderara la melodía.",
+          "Le exigió usar la batuta de ébano para marcar el compás antes de iniciar su recitativo.",
+          "Le señaló que estaba cantando desde el rencor de su trágico final y no desde la verdad de su personaje."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo logró Elowen mantener el pulso de la orquesta cuando las campanadas de medianoche amenazaron con disolver a los espíritus?",
+        "a": [
+          "Recitó en voz alta las anotaciones del libreto de cuero hasta que los músicos recuperaron su forma.",
+          "Volvió a encender su linterna de latón para guiarlos mediante destellos de luz en medio de la penumbra.",
+          "Se subió al alféizar del proscenio y comenzó a marcar el ritmo golpeando el suelo con el tacón de sus botas.",
+          "Manipuló las sogas de la tramoya para reactivar las candilejas de hierro que iluminaban el escenario."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué ocurrió en el momento cumbre del crescendo final mientras Elowen dirigía la obra?",
+        "a": [
+          "Valerius alcanzó una nota alta y pura que desató una explosión de centellas cyan y doradas, liberando a las almas.",
+          "Las luces de la ciudad se apagaron por completo, sumergiendo el escenario en una oscuridad impenetrable.",
+          "La batuta de ébano de Elowen se partió a la mitad al intentar marcar la última dinámica de la obra.",
+          "El techo agrietado del teatro se derrumbó por la fuerza de la música, interrumpiendo el dúo final."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué hizo Elowen justo después de que la compañía espectral se disolviera en los rayos del sol matutino?",
+        "a": [
+          "Guardó su batuta en el bolsillo de su abrigo de terciopelo verde y caminó despacio hacia la salida del teatro.",
+          "Se sentó en una de las butacas de terciopelo del patio para esperar la siguiente aparición espectral.",
+          "Intentó detener a las picas de demolición que ya comenzaban a golpear la fachada del Thalia-Vane.",
+          "Recogió su carpeta de libretos abandonada y la dejó sobre el atril central como recuerdo para el teatro."
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "Why did Valerius and his spectral company need the help of a living conductor like Elowen?",
+        "a": [
+          "To break the spell that kept them chained to the building's dressing rooms.",
+          "To set their tempo and direct their final work before the theatre's demolition at dawn.",
+          "To find the score of El Eclipse de Selene hidden inside the orchestra pit.",
+          "To convince the authorities to cancel the final destruction of the coliseum."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What correction did Elowen make to Valerius when the tenor's voice distorted during the first rehearsal?",
+        "a": [
+          "She ordered him to step off the proscenium and sing from the pit to balance the amphitheatre's reverberation.",
+          "She asked him to reduce his vocal power to allow the soprano choir to lead the melody.",
+          "She required him to use the ebony baton to set the tempo before starting his recitative.",
+          "She pointed out that he was singing from the resentment of his tragic end rather than the truth of his character."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Elowen manage to keep the orchestra's pulse when the midnight chimes threatened to dissolve the spirits?",
+        "a": [
+          "She recited the notes from the leather score out loud until the musicians regained their form.",
+          "She relit her brass lantern to guide them through flashes of light in the middle of the darkness.",
+          "She climbed onto the proscenium ledge and began marking the rhythm by striking the floor with the heel of her boots.",
+          "She manipulated the fly system ropes to reactivate the iron footlights illuminating the stage."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What happened at the climax of the final crescendo while Elowen was conducting the performance?",
+        "a": [
+          "Valerius reached a high, pure note that triggered an explosion of cyan and golden sparks, releasing the souls.",
+          "The city lights went out completely, plunging the stage into impenetrable darkness.",
+          "Elowen's ebony baton snapped in half as she tried to mark the work's final dynamic change.",
+          "The theatre's cracked roof collapsed from the force of the music, interrupting the final duet."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Elowen do right after the spectral company dissolved into the morning sunlight?",
+        "a": [
+          "She stored her baton in the pocket of her green velvet coat and walked slowly toward the theatre exit.",
+          "She sat down in one of the velvet seats in the auditorium to wait for the next spectral appearance.",
+          "She tried to stop the wrecking cranes that were already starting to strike the facade of the Thalia-Vane.",
+          "She picked up her abandoned score folder and left it on the main music stand as a keepsake for the theatre."
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/elultimocompasdeelowenenthaliavane/voz1.mp3",
+    "musicaFondo": "storycard/elultimocompasdeelowenenthaliavane.mp3",
+    "fechaCreacion": "2026-12-28T05:04:35.197Z"
+  },
+  {
+    "id": 1798431942765,
+    "titulo": "Elowen's Final Beat in Thalia-Vane",
+    "fraseInspiracion": "The memory of the stage awakens when the curtain sings again.",
+    "tematica": "Teatro y musicales",
+    "tipo": "automatica-ia",
+    "descripcion": "In the decaying Thalia-Vane Theater, director Elowen discovers specters trapped among withered stage rigging. Together they will rehearse an immortal musical to free the souls before the final dawn.",
+    "imagen": "imagenportada/elultimocompasdeelowenenthaliavane.webp",
+    "portada": "storycard/elultimocompasdeelowenenthaliavane/portada.webp",
+    "portadaMovil": "storycard/elultimocompasdeelowenenthaliavane/portadamovil.webp",
+    "slug": "elowensfinalbeatinthaliavane-en",
+    "storyPage": "elowensfinalbeatinthaliavane-en.html",
+    "secretosPage": "secretos/elowensfinalbeatinthaliavane-en-secretos.html",
+    "esIA": true,
+    "quiz": [
+      {
+        "q": "¿Por qué razón necesitaban Valerius y su compañía espectral la ayuda de una directora viva como Elowen?",
+        "a": [
+          "Para que rompiera el hechizo que los mantenía encadenados a los camerinos del edificio.",
+          "Para que les marcara el tempo y dirigiera su última obra antes de la demolición del teatro al amanecer.",
+          "Para que encontrara la partitura de El Eclipse de Selene oculta en el foso de la orquesta.",
+          "Para que convenciera a las autoridades de suspender la destrucción definitiva del coliseo."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "¿Qué corrección le hizo Elowen a Valerius cuando la voz del tenor se distorsionó durante el primer ensayo?",
+        "a": [
+          "Le ordenó bajarse del proscenio y cantar desde el foso para balancear la reverberación del anfiteatro.",
+          "Le pidió reducir su potencia vocal para permitir que el coro de sopranos liderara la melodía.",
+          "Le exigió usar la batuta de ébano para marcar el compás antes de iniciar su recitativo.",
+          "Le señaló que estaba cantando desde el rencor de su trágico final y no desde la verdad de su personaje."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "¿Cómo logró Elowen mantener el pulso de la orquesta cuando las campanadas de medianoche amenazaron con disolver a los espíritus?",
+        "a": [
+          "Recitó en voz alta las anotaciones del libreto de cuero hasta que los músicos recuperaron su forma.",
+          "Volvió a encender su linterna de latón para guiarlos mediante destellos de luz en medio de la penumbra.",
+          "Se subió al alféizar del proscenio y comenzó a marcar el ritmo golpeando el suelo con el tacón de sus botas.",
+          "Manipuló las sogas de la tramoya para reactivar las candilejas de hierro que iluminaban el escenario."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "¿Qué ocurrió en el momento cumbre del crescendo final mientras Elowen dirigía la obra?",
+        "a": [
+          "Valerius alcanzó una nota alta y pura que desató una explosión de centellas cyan y doradas, liberando a las almas.",
+          "Las luces de la ciudad se apagaron por completo, sumergiendo el escenario en una oscuridad impenetrable.",
+          "La batuta de ébano de Elowen se partió a la mitad al intentar marcar la última dinámica de la obra.",
+          "El techo agrietado del teatro se derrumbó por la fuerza de la música, interrumpiendo el dúo final."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "¿Qué hizo Elowen justo después de que la compañía espectral se disolviera en los rayos del sol matutino?",
+        "a": [
+          "Guardó su batuta en el bolsillo de su abrigo de terciopelo verde y caminó despacio hacia la salida del teatro.",
+          "Se sentó en una de las butacas de terciopelo del patio para esperar la siguiente aparición espectral.",
+          "Intentó detener a las picas de demolición que ya comenzaban a golpear la fachada del Thalia-Vane.",
+          "Recogió su carpeta de libretos abandonada y la dejó sobre el atril central como recuerdo para el teatro."
+        ],
+        "correct": 0
+      }
+    ],
+    "quizEn": [
+      {
+        "q": "Why did Valerius and his spectral company need the help of a living conductor like Elowen?",
+        "a": [
+          "To break the spell that kept them chained to the building's dressing rooms.",
+          "To set their tempo and direct their final work before the theatre's demolition at dawn.",
+          "To find the score of El Eclipse de Selene hidden inside the orchestra pit.",
+          "To convince the authorities to cancel the final destruction of the coliseum."
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What correction did Elowen make to Valerius when the tenor's voice distorted during the first rehearsal?",
+        "a": [
+          "She ordered him to step off the proscenium and sing from the pit to balance the amphitheatre's reverberation.",
+          "She asked him to reduce his vocal power to allow the soprano choir to lead the melody.",
+          "She required him to use the ebony baton to set the tempo before starting his recitative.",
+          "She pointed out that he was singing from the resentment of his tragic end rather than the truth of his character."
+        ],
+        "correct": 3
+      },
+      {
+        "q": "How did Elowen manage to keep the orchestra's pulse when the midnight chimes threatened to dissolve the spirits?",
+        "a": [
+          "She recited the notes from the leather score out loud until the musicians regained their form.",
+          "She relit her brass lantern to guide them through flashes of light in the middle of the darkness.",
+          "She climbed onto the proscenium ledge and began marking the rhythm by striking the floor with the heel of her boots.",
+          "She manipulated the fly system ropes to reactivate the iron footlights illuminating the stage."
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What happened at the climax of the final crescendo while Elowen was conducting the performance?",
+        "a": [
+          "Valerius reached a high, pure note that triggered an explosion of cyan and golden sparks, releasing the souls.",
+          "The city lights went out completely, plunging the stage into impenetrable darkness.",
+          "Elowen's ebony baton snapped in half as she tried to mark the work's final dynamic change.",
+          "The theatre's cracked roof collapsed from the force of the music, interrupting the final duet."
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Elowen do right after the spectral company dissolved into the morning sunlight?",
+        "a": [
+          "She stored her baton in the pocket of her green velvet coat and walked slowly toward the theatre exit.",
+          "She sat down in one of the velvet seats in the auditorium to wait for the next spectral appearance.",
+          "She tried to stop the wrecking cranes that were already starting to strike the facade of the Thalia-Vane.",
+          "She picked up her abandoned score folder and left it on the main music stand as a keepsake for the theatre."
+        ],
+        "correct": 0
+      }
+    ],
+    "audioVoz": "storycard/elowensfinalbeatinthaliavane-en/voz1.mp3",
+    "musicaFondo": "storycard/elowensfinalbeatinthaliavane-en.mp3",
+    "fechaCreacion": "2026-12-28T05:04:35.197Z"
+  },
+  {
     "id": 1797824383072,
     "titulo": "El Vuelo Carmesí de Alastor en Nemesis-Varn",
     "fraseInspiracion": "En el abismo del deber florece la verdadera libertad de los cielos.",

@@ -4867,7 +4867,19 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
   }
   aplicarTextos(); cargarSemana();
   window.addEventListener('languageChanged',function(){aplicarTextos();cargarSemana();});
-  /* Sale todas las veces que se entra o se recarga la página principal.
+  /* Si el usuario está registrado (con sesión iniciada), el modal no se
+     muestra. Se espera a que Firebase confirme el estado de la sesión
+     antes de abrirlo, para que nunca se vea ni un instante con sesión;
+     y si la sesión se inicia con el modal abierto, se cierra. */
+  var usuarioRegistrado=null;
+  try{
+    firebase.auth().onAuthStateChanged(function(user){
+      usuarioRegistrado=!!user;
+      if(user)cerrar();
+    },function(){usuarioRegistrado=false;});
+  }catch(e){usuarioRegistrado=false;}
+  /* Sale todas las veces que se entra o se recarga la página principal,
+     solo para visitantes sin sesión.
      Espera a que la intro corta termine o se salte, como el modal del vídeo.
      Si es la primera visita y sale el vídeo explicativo, no se apilan:
      la presentación sale en esta misma entrada al cerrarse el vídeo. */
@@ -4883,8 +4895,12 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
         var vr=document.getElementById('videoExplicativoReproductor');
         var videoPendiente=!localStorage.getItem('videoExplicativoVisto');
         var videoAbierto=!!((vm&&vm.classList.contains('abierto'))||(vr&&vr.classList.contains('abierto')));
-        if(videoPendiente||videoAbierto){setTimeout(esperarVideo,500);return;}
-        setTimeout(function(){aplicarTextos();cargarImagenAno();modal.classList.add('abierto');},700);
+        if(usuarioRegistrado===true)return;
+        if(usuarioRegistrado===null||videoPendiente||videoAbierto){setTimeout(esperarVideo,500);return;}
+        setTimeout(function(){
+          if(usuarioRegistrado)return;
+          aplicarTextos();cargarImagenAno();modal.classList.add('abierto');
+        },700);
       })();
       return;
     }

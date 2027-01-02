@@ -4782,14 +4782,7 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
 (function(){
   var URL_WEB='https://laiamusical.github.io/Storycards/';
   function idioma(){return localStorage.getItem('selectedLanguage')==='en'?'en':'es';}
-  function semanaClave(){
-    var d=new Date(), dia=(d.getDay()+6)%7;
-    d.setDate(d.getDate()-dia+3);
-    var jueves=new Date(d.getFullYear(),0,4);
-    var semana=1+Math.round(((d-jueves)/86400000-3+((jueves.getDay()+6)%7))/7);
-    return d.getFullYear()+'-W'+String(semana).padStart(2,'0');
-  }
-  var CLAVE='modalPresentacion2027-'+semanaClave();
+  /* Sin clave de guardado: sale en cada entrada/recarga de la portada. */
   var modal=document.getElementById('modalPresentacion');
   var tarjetas=Array.prototype.slice.call(modal.querySelectorAll('.mp-tarjeta'));
   /* La tarjeta de Año Nuevo solo en enero; el resto del año quedan semana + compartir. */
@@ -4836,7 +4829,7 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
     document.getElementById('mpAnterior').style.display=actual===0?'none':'';
     document.getElementById('mpSiguiente').textContent=actual===tarjetas.length-1?textos[idioma()].entrar:textos[idioma()].siguiente;
   }
-  function cerrar(){modal.classList.remove('abierto');localStorage.setItem(CLAVE,'1');}
+  function cerrar(){modal.classList.remove('abierto');}
   document.getElementById('modalPresentacionCerrar').addEventListener('click',cerrar);
   document.getElementById('mpSaltar').addEventListener('click',cerrar);
   document.getElementById('mpAnterior').addEventListener('click',function(){mostrar(actual-1);});
@@ -4874,24 +4867,29 @@ document.addEventListener('DOMContentLoaded', cmApplyLanguage);
   }
   aplicarTextos(); cargarSemana();
   window.addEventListener('languageChanged',function(){aplicarTextos();cargarSemana();});
-  if(!localStorage.getItem(CLAVE)){
-    /* Espera a que la intro corta termine o se salte, como el modal del vídeo.
-       Si el vídeo explicativo aún no se ha visto, no se apilan dos modales:
-       la presentación saldrá en la siguiente entrada. */
-    if(!localStorage.getItem('videoExplicativoVisto'))return;
-    var espera=0,introVista=false;
-    (function esperarIntro(){
-      var intro=document.getElementById('introOverlay');
-      var introVisible=!!(intro&&intro.classList.contains('intro-visible')&&!intro.classList.contains('intro-fade-out'));
-      if(introVisible)introVista=true;
-      espera+=500;
-      if(!intro||(introVista&&!introVisible)||(!introVista&&espera>=20000)||espera>=90000){
+  /* Sale todas las veces que se entra o se recarga la página principal.
+     Espera a que la intro corta termine o se salte, como el modal del vídeo.
+     Si es la primera visita y sale el vídeo explicativo, no se apilan:
+     la presentación sale en esta misma entrada al cerrarse el vídeo. */
+  var espera=0,introVista=false;
+  (function esperarIntro(){
+    var intro=document.getElementById('introOverlay');
+    var introVisible=!!(intro&&intro.classList.contains('intro-visible')&&!intro.classList.contains('intro-fade-out'));
+    if(introVisible)introVista=true;
+    espera+=500;
+    if(!intro||(introVista&&!introVisible)||(!introVista&&espera>=20000)||espera>=90000){
+      (function esperarVideo(){
+        var vm=document.getElementById('videoExplicativoModal');
+        var vr=document.getElementById('videoExplicativoReproductor');
+        var videoPendiente=!localStorage.getItem('videoExplicativoVisto');
+        var videoAbierto=!!((vm&&vm.classList.contains('abierto'))||(vr&&vr.classList.contains('abierto')));
+        if(videoPendiente||videoAbierto){setTimeout(esperarVideo,500);return;}
         setTimeout(function(){aplicarTextos();cargarImagenAno();modal.classList.add('abierto');},700);
-        return;
-      }
-      setTimeout(esperarIntro,500);
-    })();
-  }
+      })();
+      return;
+    }
+    setTimeout(esperarIntro,500);
+  })();
 })();
 </script>
 
